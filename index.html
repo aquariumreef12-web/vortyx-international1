@@ -1297,9 +1297,11 @@ async function vxPrepare(type) {
     status.textContent = "VORTYX AI: Video is generating...";
 
     let completed = false;
+    let pollDelayMs = 30000;
+    let rateLimitRetries = 0;
 
-    for (let i = 0; i < 90; i++) {
-      await new Promise(resolve => setTimeout(resolve, 2000));
+    for (let i = 0; i < 60; i++) {
+      await new Promise(resolve => setTimeout(resolve, pollDelayMs));
 
       const check = await fetch(
         VORTYX_AI_API + "/api/video-status",
@@ -1321,8 +1323,27 @@ async function vxPrepare(type) {
       const progress = unwrap(rawProgress);
 
       if (!check.ok) {
-        throw new Error(getErrorText(rawProgress) || "Could not check video status.");
+        const errorText = getErrorText(rawProgress);
+        const rateLimited = check.status === 429 || /1015|rate.?limit/i.test(errorText);
+        if (rateLimited && rateLimitRetries < 4) {
+          rateLimitRetries++;
+          const retryAfter = Number(check.headers.get("Retry-After")) || 0;
+          pollDelayMs = Math.max(
+            retryAfter * 1000,
+            Math.min(120000, 30000 * Math.pow(2, rateLimitRetries - 1))
+          );
+          status.textContent = "Agnes AI is temporarily rate-limiting checks. Retrying in " +
+            Math.ceil(pollDelayMs / 1000) + " seconds...";
+          i--;
+          continue;
+        }
+        throw new Error(rateLimited
+          ? "Agnes/Cloudflare is still rate-limiting requests (1015). Wait a few minutes before starting another video."
+          : errorText || "Could not check video status.");
       }
+
+      rateLimitRetries = 0;
+      pollDelayMs = 30000;
 
       const videoUrl = getVideoUrl(rawProgress);
       const progressStatus = String(progress.status || progress.state || "processing").toLowerCase();
@@ -1349,12 +1370,15 @@ async function vxPrepare(type) {
 
     if (!completed) {
       status.textContent =
-        "Generation is taking longer. Please try again later.";
+        "The video is still processing. Wait a little before starting another generation.";
     }
 
   } catch (error) {
     console.error("VORTYX VIDEO:", error);
-    status.textContent = "Video error: " + error.message;
+    const message = /1015|rate.?limit/i.test(error.message)
+      ? "Agnes/Cloudflare is temporarily rate-limiting requests (1015). Wait at least 30 seconds before trying again."
+      : error.message;
+    status.textContent = "Video error: " + message;
   } finally {
     if (button) button.disabled = false;
   }
