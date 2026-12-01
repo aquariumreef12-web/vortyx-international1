@@ -687,16 +687,20 @@ creatorsSnap.docs.map(doc=>doc.data()).forEach(c=>{
 const firestoreCreators=Array.from(firestoreCreatorMap.values());
 const videos = videosSnap.docs.map(doc => doc.data());
 let featuredCreators=[];
+let liveFeaturedListLoaded=false;
 try{
-  const featuredResponse=await fetch("./featured-creators.json",{cache:"no-store"});
-  if(featuredResponse.ok){
-    const featuredData=await featuredResponse.json();
-    if(Array.isArray(featuredData))featuredCreators=featuredData.filter(c=>c&&c.name);
+  try{
+    const liveResponse=await fetch("https://vortyx-ai-engine-2026.aquarium-reef12.workers.dev/api/featured-creators",{cache:"no-store"});
+    if(liveResponse.ok){const liveData=await liveResponse.json();if(Array.isArray(liveData.creators)){featuredCreators=liveData.creators.filter(c=>c&&c.name);liveFeaturedListLoaded=true;}}
+  }catch(error){console.info("Live featured creator list is unavailable; trying the local list.",error.message);}
+  if(!featuredCreators.length){
+    const featuredResponse=await fetch("./featured-creators.json",{cache:"no-store"});
+    if(featuredResponse.ok){const featuredData=await featuredResponse.json();if(Array.isArray(featuredData))featuredCreators=featuredData.filter(c=>c&&c.name);}
   }
 }catch(error){
   console.info("Using the existing VORTYX Firestore creator list.",error.message);
 }
-const isFeaturedList=featuredCreators.length>0;
+const isFeaturedList=liveFeaturedListLoaded||featuredCreators.length>0;
 const creators=isFeaturedList
   ?featuredCreators.slice().sort((a,b)=>(Number(b.activityScore)||0)-(Number(a.activityScore)||0))
   :firestoreCreators;
@@ -1147,6 +1151,22 @@ async function vortyxAskAI(message) {
   <button id="vx-assistant-submit" type="button" onclick="vxGenerateText()">ASK VORTYX AI</button>
 </article>
 
+<article class="vx-card">
+  <h3>🎨 Photo studio</h3>
+  <p>Create an image from a description, or upload a photo and describe how you want to transform it.</p>
+  <label for="vx-image-prompt">Image description or edit instructions</label>
+  <textarea id="vx-image-prompt" maxlength="1500" placeholder="Example: elegant purple and gold portrait background, premium studio lighting..."></textarea>
+  <label for="vx-image-size">Format</label>
+  <select id="vx-image-size"><option value="square">Square post</option><option value="portrait">Portrait</option><option value="story">Story / TikTok</option><option value="landscape">Landscape</option></select>
+  <label for="vx-image-upload">Photo to edit (optional)</label>
+  <input id="vx-image-upload" type="file" accept="image/png,image/jpeg,image/webp">
+  <button id="vx-image-submit" type="button">CREATE / EDIT IMAGE</button>
+  <div id="vx-image-output" style="display:none;margin-top:16px;text-align:center">
+    <img id="vx-image-result" alt="Created image" style="width:100%;max-width:560px;border-radius:14px">
+    <p><a id="vx-image-download" download="vortyx-creation.png">DOWNLOAD IMAGE</a></p>
+  </div>
+</article>
+
 </div>
 
 <p id="vx-studio-status" class="vx-status">
@@ -1169,6 +1189,29 @@ Choose a tool and describe what you need.
     </a>
   </p>
 </div>
+
+<script>
+(()=>{
+  const api="https://vortyx-ai-engine-2026.aquarium-reef12.workers.dev";
+  const button=document.getElementById("vx-image-submit");if(!button)return;
+  const photoToDataUrl=file=>new Promise((resolve,reject)=>{
+    const objectUrl=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{const scale=Math.min(1,512/Math.max(img.naturalWidth,img.naturalHeight));const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(objectUrl);resolve(canvas.toDataURL("image/jpeg",.82));};
+    img.onerror=()=>{URL.revokeObjectURL(objectUrl);reject(new Error("Could not read the selected photo."));};img.src=objectUrl;
+  });
+  button.addEventListener("click",async()=>{
+    const prompt=document.getElementById("vx-image-prompt").value.trim(),file=document.getElementById("vx-image-upload").files[0],status=document.getElementById("vx-studio-status");
+    if(!prompt){status.textContent="Describe the image or photo change first.";return;}
+    button.disabled=true;status.textContent="Creating image… this can take a little while.";
+    try{
+      const image=file?await photoToDataUrl(file):undefined;
+      const response=await fetch(api+"/api/image-create",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt,image,size:document.getElementById("vx-image-size").value})});
+      const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||"Image creation failed.");
+      const img=document.getElementById("vx-image-result"),link=document.getElementById("vx-image-download");img.src=result.image;link.href=result.image;document.getElementById("vx-image-output").style.display="block";status.textContent="Your image is ready. Download it or create another version.";
+    }catch(error){status.textContent=error.message||"Image studio is temporarily unavailable.";}finally{button.disabled=false;}
+  });
+})();
+</script>
 
 
 </div>
