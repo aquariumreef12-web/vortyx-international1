@@ -273,15 +273,6 @@ tr:last-child td{border-bottom:0}
 .vortyx-official-brand .brand-sub{letter-spacing:.34em;margin-left:5px}
 @media(max-width:700px){.vortyx-official-logo{width:150px;height:58px}}
 
-/* Video Studio */
-.video-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:16px;align-items:start}
-.video-prompt{width:100%;min-height:180px;resize:vertical;line-height:1.55}
-.video-preview{width:100%;min-height:280px;max-height:70vh;background:#08070b;border:1px solid var(--border);border-radius:13px;object-fit:contain}
-.video-help{font-size:12px;line-height:1.65;color:var(--muted)}
-.video-status{min-height:22px;margin-top:12px;color:#d4c6ee;font-size:12px;line-height:1.5}
-.video-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
-.video-actions .btn:disabled{opacity:.55;cursor:wait}
-@media(max-width:850px){.video-layout{grid-template-columns:1fr}.video-preview{min-height:220px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
@@ -328,9 +319,6 @@ tr:last-child td{border-bottom:0}
   </button>
   <button class="nav-btn" data-module="academy">
     <span class="nav-icon">✧</span> Academy
-  </button>
-  <button class="nav-btn" data-module="video-studio">
-    <span class="nav-icon">▶</span> Video Studio
   </button>
   <button class="nav-btn" data-module="settings">
     <span class="nav-icon">⚙</span> Settings
@@ -731,40 +719,6 @@ tr:last-child td{border-bottom:0}
       </div>
     </section>
 
-    <!-- VIDEO STUDIO -->
-    <section class="module" id="module-video-studio">
-      <div class="section">
-        <div class="section-title">VORTYX Video Studio</div>
-        <div class="page-sub">Creează un videoclip vertical cu Agnes AI și urmărește generarea aici.</div>
-        <div class="video-layout" style="margin-top:18px">
-          <div class="card">
-            <label for="vxVideoPrompt" class="stat-label">Descrierea videoclipului</label>
-            <textarea id="vxVideoPrompt" class="field video-prompt" maxlength="3000" placeholder="Exemplu: Un videoclip vertical elegant pentru promovarea unui creator TikTok LIVE, lumini violet și aurii, atmosferă premium, mișcare cinematică și fără text pe ecran."></textarea>
-            <div class="toolbar" style="margin-top:13px">
-              <label class="stat-label" for="vxVideoSeconds" style="align-self:center">Durată</label>
-              <select id="vxVideoSeconds" class="field" aria-label="Durata videoclipului">
-                <option value="5">5 secunde</option><option value="8">8 secunde</option><option value="10">10 secunde</option><option value="12">12 secunde</option>
-              </select>
-              <span class="tag">Vertical · 720P</span>
-              <span class="tag">Agnes Video 2.5 Flash</span>
-            </div>
-            <div class="video-help">Scrie scena, stilul și mișcarea dorită. Generarea este procesată de contul Agnes configurat în Worker. Costurile și limitele depind de contul Agnes.</div>
-            <div class="video-actions">
-              <button id="vxCreateVideo" class="btn" type="button" onclick="vortyxCreateVideo()">Creează videoclip</button>
-              <button id="vxCancelPoll" class="btn secondary" type="button" onclick="vortyxStopVideoPolling()" style="display:none">Oprește verificarea</button>
-              <a id="vxDownloadVideo" class="btn secondary" href="#" download="vortyx-video.mp4" style="display:none;text-decoration:none">Descarcă videoclipul</a>
-            </div>
-            <div id="vxVideoStatus" class="video-status" role="status" aria-live="polite">Pregătit pentru o nouă generare.</div>
-          </div>
-          <div class="card">
-            <div class="section-title" style="margin-bottom:12px">Previzualizare</div>
-            <video id="vxVideoPreview" class="video-preview" controls playsinline style="display:none"></video>
-            <div id="vxVideoPlaceholder" class="empty">Videoclipul generat va apărea aici.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- SETTINGS -->
     <section class="module" id="module-settings">
       <div class="section">
@@ -825,7 +779,6 @@ const titles = {
   datacenter:["Data Center","Import și administrare date"],
   competitions:["Competitions","Campanii și competiții"],
   academy:["Academy","Pregătirea creatorilor și managerilor"],
-  "video-studio":["Video Studio","Creare videoclipuri cu Agnes AI"],
   settings:["Settings","Configurarea aplicației"]
 };
 
@@ -4640,105 +4593,5 @@ renderAll();
 
 console.log("VORTYX AGENCY modules loaded.");
 
-</script>
-<script>
-/* VORTYX VIDEO STUDIO — calls the Cloudflare Worker; the Agnes key stays server-side. */
-const VORTYX_VIDEO_WORKER = "https://vortyx-ai-engine-2026.aquarium-reef12.workers.dev";
-let vortyxVideoPolling = false;
-let vortyxVideoRequestActive = false;
-let vortyxActiveVideoId = localStorage.getItem("vortyx_active_video_id") || "";
-const vxVideoModel = "agnes-video-2.5-flash";
-if(vortyxActiveVideoId){
-  document.getElementById("vxCreateVideo").textContent="Reia verificarea clipului";
-  document.getElementById("vxVideoStatus").textContent="Există o generare pornită anterior. Apasă butonul pentru a-i verifica starea, fără să trimiți o cerere nouă.";
-}
-
-function vortyxStopVideoPolling(){
-  vortyxVideoPolling=false;
-  document.getElementById("vxCancelPoll").style.display="none";
-  if(vortyxVideoRequestActive)document.getElementById("vxVideoStatus").textContent="Verificarea s-a oprit. Dacă Agnes procesează deja clipul, acesta poate continua în contul Agnes.";
-}
-function vxVideoUnwrap(value){
-  let current=value;
-  for(let i=0;i<5;i++){
-    if(!current||typeof current!=="object"||Array.isArray(current))break;
-    const next=current.data||current.result||current.output||current.video||current.job||current.task;
-    if(!next||typeof next!=="object")break;
-    current=next;
-  }
-  return current||{};
-}
-async function vxVideoRead(response){
-  const raw=await response.text();
-  try{return raw?JSON.parse(raw):{};}catch(_){return {error:raw||"Workerul a trimis un răspuns gol."};}
-}
-function vxVideoId(payload){
-  const d=vxVideoUnwrap(payload);
-  return d.video_id||d.videoId||d.task_id||d.taskId||d.job_id||d.jobId||d.id||payload?.video_id||payload?.videoId||payload?.task_id||payload?.taskId||payload?.job_id||payload?.jobId||payload?.id||"";
-}
-function vxVideoUrl(payload){
-  const d=vxVideoUnwrap(payload);
-  return d.url||d.video_url||d.download_url||d.videoUrl||payload?.url||payload?.video_url||payload?.download_url||payload?.videoUrl||"";
-}
-function vxVideoError(payload){
-  const d=vxVideoUnwrap(payload),e=d.error||payload?.error||d.message||payload?.message;
-  if(typeof e==="string")return e;
-  return e?.message||e?.detail||d.details?.detail||payload?.details?.detail||"Workerul nu a putut porni generarea.";
-}
-async function vxVideoApi(path,body){
-  const response=await fetch(VORTYX_VIDEO_WORKER+path,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(body)});
-  const payload=await vxVideoRead(response);
-  if(!response.ok)throw new Error(vxVideoError(payload)+" (HTTP "+response.status+")");
-  return payload;
-}
-function vxVideoShow(url){
-  const video=document.getElementById("vxVideoPreview"),placeholder=document.getElementById("vxVideoPlaceholder"),download=document.getElementById("vxDownloadVideo");
-  video.src=url;video.style.display="block";placeholder.style.display="none";download.href=url;download.style.display="inline-block";video.load();
-}
-async function vortyxCreateVideo(){
-  if(vortyxVideoRequestActive)return;
-  const prompt=document.getElementById("vxVideoPrompt").value.trim(),status=document.getElementById("vxVideoStatus"),button=document.getElementById("vxCreateVideo");
-  if(!prompt){status.textContent="Scrie mai întâi o descriere a videoclipului.";document.getElementById("vxVideoPrompt").focus();return;}
-  vortyxVideoRequestActive=true;vortyxVideoPolling=true;button.disabled=true;document.getElementById("vxCancelPoll").style.display="inline-block";document.getElementById("vxDownloadVideo").style.display="none";
-  status.textContent="Conectare la Agnes AI… Cererea se trimite o singură dată.";
-  try{
-    let id=vortyxActiveVideoId;
-    if(!id){
-      const created=await vxVideoApi("/api/video-create",{model:vxVideoModel,prompt,mode:"text",seconds:String(document.getElementById("vxVideoSeconds").value),size:"720P",aspect_ratio:"9:16",n:1});
-      id=vxVideoId(created);
-      const initialUrl=vxVideoUrl(created);
-      if(initialUrl){vxVideoShow(initialUrl);status.textContent="Videoclipul este gata.";return;}
-      if(!id){
-        const fields=Object.keys(vxVideoUnwrap(created)).join(", ")||"niciunul",healthKeys=["company","officialBotConfigured","webhook","telegramDeduplication"];
-        const health=healthKeys.some(key=>key in (created||{}));
-        throw new Error(health?"Workerul a trimis informații de stare, nu răspunsul Agnes. Verifică dacă versiunea nouă a Workerului este publicată și dacă AGNES_API_URL este https://apihub.agnes-ai.com.":"Agnes nu a returnat ID-ul videoclipului. Câmpuri primite: "+fields+". Cererea nu va fi retrimisă automat.");
-      }
-      vortyxActiveVideoId=id;
-      localStorage.setItem("vortyx_active_video_id",id);
-    }else{
-      status.textContent="Reiau verificarea videoclipului deja trimis; nu creez o cerere nouă.";
-    }
-    status.textContent="Agnes procesează videoclipul. Prima verificare începe peste 60 de secunde.";
-    let delay=60000,retries=0;
-    for(let i=0;i<60&&vortyxVideoPolling;i++){
-      await new Promise(resolve=>setTimeout(resolve,delay));if(!vortyxVideoPolling)break;
-      let response,progress;
-      try{
-        response=await fetch(VORTYX_VIDEO_WORKER+"/api/video-status",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({video_id:id,model_name:vxVideoModel})});progress=await vxVideoRead(response);
-      }catch(err){status.textContent="Verificarea conexiunii a eșuat; reîncerc peste un minut. "+err.message;await new Promise(resolve=>setTimeout(resolve,60000));i--;continue;}
-      if(!response.ok){
-        const message=vxVideoError(progress),limited=response.status===429||/1015|rate.?limit/i.test(message);
-        if(limited&&retries<5){retries++;delay=Math.max(Number(response.headers.get("Retry-After")||0)*1000,Math.min(300000,60000*Math.pow(2,retries-1)));status.textContent="Agnes limitează temporar verificările. Reîncerc peste "+Math.ceil(delay/60000)+" min.";i--;continue;}
-        throw new Error(message+" (HTTP "+response.status+"). Generarea nu va fi retrimisă automat.");
-      }
-      retries=0;delay=60000;const d=vxVideoUnwrap(progress),state=String(d.status||d.state||"processing").toLowerCase(),url=vxVideoUrl(progress);
-      if(["completed","complete","succeeded","success","ready"].includes(state)&&url){vxVideoShow(url);status.textContent="Videoclip gata — îl poți previzualiza sau descărca.";vortyxActiveVideoId="";localStorage.removeItem("vortyx_active_video_id");button.textContent="Creează alt videoclip";return;}
-      if(["failed","error","cancelled","canceled"].includes(state)){vortyxActiveVideoId="";localStorage.removeItem("vortyx_active_video_id");button.textContent="Creează videoclip";throw new Error(d.error?.message||d.message||"Agnes a raportat că generarea a eșuat. Verifică detaliile în contul Agnes.");}
-      const pct=d.progress??d.percent;status.textContent="Generare în curs — "+state+(pct!==undefined?" · "+pct+"%":"")+". Verific din nou peste un minut.";
-    }
-    if(vortyxVideoPolling)status.textContent="Generarea durează mai mult. Verificarea automată s-a încheiat; verifică în Agnes înainte să trimiți o altă cerere.";
-  }catch(error){status.textContent="Eroare video: "+error.message;console.error("VORTYX Video Studio:",error);}
-  finally{vortyxVideoRequestActive=false;button.disabled=false;document.getElementById("vxCancelPoll").style.display="none";vortyxVideoPolling=false;}
-}
 </script>
 </html>
