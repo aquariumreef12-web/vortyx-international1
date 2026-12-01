@@ -1297,7 +1297,7 @@ async function vxPrepare(type) {
     status.textContent = "VORTYX AI: Video is generating...";
 
     let completed = false;
-    let pollDelayMs = 30000;
+    let pollDelayMs = 60000;
     let rateLimitRetries = 0;
 
     for (let i = 0; i < 60; i++) {
@@ -1330,7 +1330,7 @@ async function vxPrepare(type) {
           const retryAfter = Number(check.headers.get("Retry-After")) || 0;
           pollDelayMs = Math.max(
             retryAfter * 1000,
-            Math.min(120000, 30000 * Math.pow(2, rateLimitRetries - 1))
+            Math.min(300000, 60000 * Math.pow(2, rateLimitRetries - 1))
           );
           status.textContent = "Agnes AI is temporarily rate-limiting checks. Retrying in " +
             Math.ceil(pollDelayMs / 1000) + " seconds...";
@@ -1343,7 +1343,7 @@ async function vxPrepare(type) {
       }
 
       rateLimitRetries = 0;
-      pollDelayMs = 30000;
+      pollDelayMs = 60000;
 
       const videoUrl = getVideoUrl(rawProgress);
       const progressStatus = String(progress.status || progress.state || "processing").toLowerCase();
@@ -1376,7 +1376,7 @@ async function vxPrepare(type) {
   } catch (error) {
     console.error("VORTYX VIDEO:", error);
     const message = /1015|rate.?limit/i.test(error.message)
-      ? "Agnes/Cloudflare is temporarily rate-limiting requests (1015). Wait at least 30 seconds before trying again."
+      ? "Agnes/Cloudflare is temporarily rate-limiting requests (1015). Pause for a few minutes before trying again; do not start another video while a previous task may still be processing."
       : error.message;
     status.textContent = "Video error: " + message;
   } finally {
