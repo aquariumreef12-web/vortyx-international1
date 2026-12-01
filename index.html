@@ -985,7 +985,7 @@ const VORTYX_AI_API = "https://vortyx-ai-engine-2026.aquarium-reef12.workers.dev
 
 async function vortyxAskAI(message) {
   try {
-    const response = await fetch(VORTYX_AI_API, {
+    const response = await fetch(VORTYX_AI_API + "/api/chat", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -995,11 +995,16 @@ async function vortyxAskAI(message) {
       })
     });
 
-    if (!response.ok) {
-      throw new Error("AI connection error");
+    const result = await response.json();
+    if (!response.ok || result.ok === false) {
+      throw new Error(result.error || "AI connection error");
     }
 
-    return await response.json();
+    return {
+      ...result,
+      reply: result.reply || result.answer ||
+        result.choices?.[0]?.message?.content || "No response received."
+    };
 
   } catch (error) {
     console.error("VORTYX AI:", error);
@@ -1243,15 +1248,20 @@ async function vxPrepare(type) {
 
   try {
     const response = await fetch(
-      "https://vortyx-ai-engine-2026.aquarium-reef12.workers.dev",
+      VORTYX_AI_API + "/api/video-create",
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          action: "video_create",
-          prompt: prompt.value.trim()
+          model: "agnes-video-2.5-flash",
+          prompt: prompt.value.trim(),
+          mode: "text",
+          seconds: "5",
+          size: "720P",
+          aspect_ratio: "9:16",
+          n: 1
         })
       }
     );
@@ -1292,17 +1302,17 @@ async function vxPrepare(type) {
       await new Promise(resolve => setTimeout(resolve, 2000));
 
       const check = await fetch(
-        "https://vortyx-ai-engine-2026.aquarium-reef12.workers.dev",
+        VORTYX_AI_API + "/api/video-status",
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            action: "video_status",
             video_id: videoId,
             task_id: videoId,
-            job_id: videoId
+            job_id: videoId,
+            model_name: data.model || "agnes-video-2.5-flash"
           })
         }
       );
