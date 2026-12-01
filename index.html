@@ -1354,9 +1354,14 @@ async function vxPrepare(type) {
     if (!completed) status.textContent = "The video is still processing. Press CREATE VIDEO later to resume checking this same generation.";
   } catch (error) {
     console.error("VORTYX VIDEO:", error);
-    const message = /1015|rate.?limit/i.test(error.message)
-      ? "Agnes/Cloudflare is rate-limiting requests (1015). Wait a few minutes. The saved video ID lets you resume status checks without sending a second generation request."
-      : error.message;
+    const queueFull = /video.?queue.?full|video queue is full/i.test(error.message);
+    const requestId = error.message.match(/request id:\s*([A-Za-z0-9_-]+)/i)?.[1];
+    const message = queueFull
+      ? "Agnes video queue is full (HTTP 503). No video task ID was returned, so there is nothing to poll. Wait before submitting again."
+        + (requestId ? " Agnes request ID: " + requestId + "." : "")
+      : /1015|rate.?limit/i.test(error.message)
+        ? "Agnes/Cloudflare is rate-limiting requests (1015). Wait a few minutes. The saved video ID lets you resume status checks without sending a second generation request."
+        : error.message;
     status.textContent = "Video error: " + message;
   } finally {
     if (button) button.disabled = false;
