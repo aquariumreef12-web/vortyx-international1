@@ -543,6 +543,16 @@ document.addEventListener("DOMContentLoaded",()=>{
  matchMedia("(min-width:761px)").addEventListener("change",e=>{if(e.matches)setOpen(false);});
 });
 </script>
+<style>
+.vc-extra-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;align-items:start}
+.vc-studio .vc-extra-panel{display:block!important;min-width:0;margin:0;padding:16px!important;background:#17161d!important;border:1px solid #ffffff20!important;border-radius:14px}
+.vc-studio .vc-extra-panel summary{cursor:pointer;list-style-position:inside;color:#f5efff}
+.vc-extra-panel summary strong{display:block;margin:5px 0;font-size:19px}
+.vc-extra-panel textarea{min-height:80px}
+.vc-extra-panel video{display:block;width:100%;max-height:420px;margin:12px auto;border-radius:10px;background:#09080d}
+#vx-writing-result{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border:1px solid #ffffff20;border-radius:9px;color:#e5dcef}
+@media(max-width:760px){.vc-extra-grid{grid-template-columns:1fr}}
+</style>
 </head>
 
 <body>
@@ -1381,6 +1391,30 @@ async function vortyxAskAI(message) {
     <aside class="vc-preview"><div class="vc-eyebrow">PREVIZUALIZARE GIF</div><img id="vc-gif-preview" alt="Previzualizare GIF" hidden><a id="vc-gif-save" download="vortyx-animatie.gif" hidden>Descarcă GIF</a></aside>
    </article>
   </div>
+  <div class="vc-extra-grid">
+   <details class="vc-panel vc-extra-panel">
+    <summary><span class="vc-eyebrow">03 · VIDEO AI</span><strong>Generare video din text</strong></summary>
+    <p>Descrie un clip vertical de 5 secunde. Generarea folosește serviciul Agnes și depinde de disponibilitatea acestuia.</p>
+    <label for="vx-text-prompt">Descriere video</label>
+    <textarea id="vx-text-prompt" maxlength="3000" placeholder="Descrie scena, mișcarea camerei și lumina…"></textarea>
+    <button type="button" onclick="vxPrepare('text')">Generează / reia verificarea</button>
+    <p id="vx-studio-status" class="vc-status" role="status" aria-live="polite"></p>
+    <div id="vx-video-result" style="display:none">
+     <video id="vx-generated-video" controls playsinline preload="metadata"></video>
+     <a id="vx-video-download" download="vortyx-video.mp4">Descarcă video</a>
+    </div>
+   </details>
+   <details class="vc-panel vc-extra-panel">
+    <summary><span class="vc-eyebrow">04 · TEXT AI</span><strong>Asistent pentru texte</strong></summary>
+    <label for="vx-assistant-type">Tip de text</label>
+    <select id="vx-assistant-type"><option value="caption">Descriere pentru postare</option><option value="LIVE announcement">Anunț LIVE</option><option value="video script">Scenariu video</option><option value="creator biography">Biografie creator</option></select>
+    <label for="vx-assistant-prompt">Detalii</label>
+    <textarea id="vx-assistant-prompt" maxlength="1500" placeholder="Adaugă tema, numele și detaliile importante…"></textarea>
+    <button id="vx-assistant-submit" type="button" onclick="vxGenerateText()">Generează text</button>
+    <p id="vx-writing-status" class="vc-status" role="status" aria-live="polite"></p>
+    <div id="vx-writing-result" style="display:none"></div>
+   </details>
+  </div>
  </div>
 </section>
 <script id="vc-gif-encoder">
@@ -1751,8 +1785,8 @@ async function vxPrepare(type) {
 
   const prompt = document.getElementById("vx-text-prompt");
   let activeVideoId = localStorage.getItem(VX_VIDEO_ID_KEY) || "";
-  if (!activeVideoId && (!prompt || !prompt.value.trim())) { status.textContent = "Please enter your video description."; return; }
-  if (prompt?.value.trim().length > 3000) { status.textContent = "Keep the video description under 3,000 characters."; return; }
+  if (!activeVideoId && (!prompt || !prompt.value.trim())) { status.textContent = "Scrie descrierea videoclipului."; return; }
+  if (prompt?.value.trim().length > 3000) { status.textContent = "Descrierea trebuie să aibă maximum 3.000 de caractere."; return; }
 
   resultBox.style.display = "none";
   const button = document.querySelector("button[onclick=\"vxPrepare('text')\"]");
@@ -1760,7 +1794,7 @@ async function vxPrepare(type) {
 
   try {
     if (!activeVideoId) {
-      status.textContent = "VORTYX AI: Sending one video request to Agnes...";
+      status.textContent = "Trimit cererea către Agnes…";
       const response = await fetch(VORTYX_AI_API + "/api/video-create", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
@@ -1776,7 +1810,7 @@ async function vxPrepare(type) {
       activeVideoId = vxVideoFind(rawData, ["video_id", "videoId", "task_id", "taskId", "job_id", "jobId", "id"]);
       if (initialUrl) {
         video.src = initialUrl; download.href = initialUrl; resultBox.style.display = "block";
-        status.textContent = "VORTYX AI: Video ready!"; return;
+        status.textContent = "Videoclipul este gata!"; return;
       }
       if (!activeVideoId) {
         const data = vxVideoUnwrap(rawData);
@@ -1787,7 +1821,7 @@ async function vxPrepare(type) {
       }
       localStorage.setItem(VX_VIDEO_ID_KEY, activeVideoId);
     } else {
-      status.textContent = "Resuming status checks for the existing video. No new video request will be sent.";
+      status.textContent = "Reiau verificarea videoclipului existent.";
     }
 
     let completed = false, pollDelayMs = 60000, rateLimitRetries = 0;
@@ -1814,14 +1848,14 @@ async function vxPrepare(type) {
       status.textContent = "VORTYX AI: " + (progress.progress ?? progress.percent ?? "") + " " + progressStatus;
       if (["completed", "complete", "succeeded", "success", "ready"].includes(progressStatus) && videoUrl) {
         video.src = videoUrl; download.href = videoUrl; resultBox.style.display = "block";
-        status.textContent = "VORTYX AI: Video ready!"; completed = true;
+        status.textContent = "Videoclipul este gata!"; completed = true;
         localStorage.removeItem(VX_VIDEO_ID_KEY); break;
       }
       if (["failed", "error", "cancelled", "canceled"].includes(progressStatus)) {
         localStorage.removeItem(VX_VIDEO_ID_KEY); throw new Error(vxVideoError(rawProgress));
       }
     }
-    if (!completed) status.textContent = "The video is still processing. Press CREATE VIDEO later to resume checking this same generation.";
+    if (!completed) status.textContent = "Videoclipul este încă în procesare. Revino și apasă pentru a relua verificarea.";
   } catch (error) {
     console.error("VORTYX VIDEO:", error);
     const queueFull = /video.?queue.?full|video queue is full/i.test(error.message);
@@ -1843,10 +1877,10 @@ async function vxGenerateText(){
   const typeField=document.getElementById("vx-assistant-type");
   const button=document.getElementById("vx-assistant-submit");
   const resultBox=document.getElementById("vx-writing-result");
-  const status=document.getElementById("vx-studio-status");
+  const status=document.getElementById("vx-writing-status");
   const details=promptField.value.trim();
   if(!details){
-    status.textContent="Add a name, topic or a few details first.";
+    status.textContent="Adaugă un nume, o temă sau câteva detalii.";
     promptField.focus();
     return;
   }
@@ -1855,16 +1889,16 @@ async function vxGenerateText(){
   const request="Create a "+typeField.value+" for VORTYX INTERNATIONAL. Reply in "+languageName+". Details: "+details;
   button.disabled=true;
   resultBox.style.display="block";
-  resultBox.textContent="VORTYX AI is preparing your text...";
-  status.textContent="Connecting to VORTYX AI...";
+  resultBox.textContent="VORTYX AI pregătește textul…";
+  status.textContent="Mă conectez la VORTYX AI…";
   try{
     const result=await vortyxAskAI(request);
     const answer=result.reply||result.error||"No response received.";
     resultBox.textContent=answer;
-    status.textContent=result.error?"AI could not complete the request.":"Your text is ready.";
+    status.textContent=result.error?"Textul nu a putut fi generat.":"Textul este gata.";
   }catch(error){
-    resultBox.textContent="VORTYX AI is temporarily unavailable. Please try again.";
-    status.textContent="AI connection failed.";
+    resultBox.textContent="VORTYX AI este momentan indisponibil. Încearcă din nou.";
+    status.textContent="Conectarea a eșuat.";
     console.error("VORTYX writing assistant:",error);
   }finally{
     button.disabled=false;
