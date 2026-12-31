@@ -702,6 +702,21 @@ VORTYX INTERNATIONAL este o re&#539;ea dedicat&#259; creatorilor TikTok LIVE. Co
 @media(max-width:600px){#vx-creators{gap:16px}#vx-creators .vx-creator-photo{aspect-ratio:4/4.6}#vx-creators .vx-featured-copy{padding:17px}}
 </style>
 
+<style id="vx-creator-rank-layout">
+#vx-creators .vx-featured-copy .vx-featured-rank,
+#vx-creators .vx-featured-copy .vx-creator-label{
+ position:static!important;z-index:auto!important;display:inline-flex;align-self:flex-start;
+ width:max-content;max-width:100%;margin:0 0 13px;padding:7px 12px;
+ box-sizing:border-box;white-space:normal;
+}
+#vx-creators .vx-featured-copy{gap:0}
+#vx-creators .vx-creator-photo{aspect-ratio:4/4.15!important}
+@media(max-width:600px){
+ #vx-creators .vx-creator-photo{aspect-ratio:4/4.35!important}
+ #vx-creators .vx-featured-copy{padding:16px!important}
+}
+</style>
+
 <!-- VORTYX VIDEOS -->
 <section id="videos">
   <div class="container">
@@ -793,7 +808,7 @@ VORTYX INTERNATIONAL este o re&#539;ea dedicat&#259; creatorilor TikTok LIVE. Co
   });
  }
  const upcomingHost=document.getElementById("vx-birthday-upcoming");
- if(upcomingHost)fetch("https://vortyx-ai-engine-2026.aquarium-reef12.workers.dev/api/public-creator-birthdays/upcoming",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("feed");return r.json();}).then(data=>{upcomingHost.replaceChildren();if(!data.ok||!Array.isArray(data.birthdays))throw Error("feed");if(!data.birthdays.length){upcomingHost.append(el("p","section-sub","Nu sunt încă aniversări publicate."));return;}data.birthdays.forEach(person=>{const card=el("article","vx-birthday-card"),media=el("div","vx-birthday-media"),copy=el("div","vx-birthday-copy"),when=person.daysUntil===0?"Astăzi":person.daysUntil===1?"Mâine":"Peste "+person.daysUntil+" zile";copy.append(el("div","vx-birthday-date",when),el("h3","",person.name));if(person.username)copy.append(el("p","vx-birthday-date","@"+String(person.username).replace(/^@/,"")));copy.append(el("p","vx-birthday-message",String(person.day)+"/"+String(person.month)+" · în fiecare an"));if(person.message)copy.append(el("p","vx-birthday-message",person.message.replaceAll("{nume}",person.name)));const clips=Array.isArray(person.clips)?person.clips:[];if(clips.length){const list=el("div","vx-birthday-clips");clips.forEach((clip,i)=>{const b=el("button","","▶ Redă clipul "+(i+1));b.type="button";b.onclick=()=>{let u;try{u=new URL(clip);}catch{const a=el("a","vx-birthday-play","Deschide clipul pe TikTok ↗");a.href=String(clip);a.target="_blank";a.rel="noopener noreferrer";media.replaceChildren(a);return;}const id=u.pathname.match(/\\/video\\/(\\d+)/)?.[1];if(id){const frame=el("iframe");frame.src="https://www.tiktok.com/player/v1/"+id+"?autoplay=0";frame.title="Clip TikTok · "+person.name;frame.allow="encrypted-media; fullscreen; picture-in-picture";frame.allowFullscreen=true;media.replaceChildren(frame);const link=el("a","vx-birthday-play","Dacă playerul nu pornește, deschide pe TikTok ↗");link.href="https://www.tiktok.com/@"+encodeURIComponent(String(person.username||"").replace(/^@/,""))+"/video/"+id;link.target="_blank";link.rel="noopener noreferrer";media.append(link);}else{const a=el("a","vx-birthday-play","Deschide clipul pe TikTok ↗");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";media.replaceChildren(a);}};list.append(b);});copy.append(list);}card.append(media,copy);upcomingHost.append(card);});}).catch(()=>upcomingHost.replaceChildren(el("p","section-sub","Aniversările viitoare nu pot fi încărcate momentan.")));
+ if(upcomingHost)fetch("https://vortyx-ai-engine-2026.aquarium-reef12.workers.dev/api/public-creator-birthdays/upcoming",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("feed");return r.json();}).then(data=>{upcomingHost.replaceChildren();if(!data.ok||!Array.isArray(data.birthdays))throw Error("feed");if(!data.birthdays.length){upcomingHost.append(el("p","section-sub","Nu sunt încă aniversări publicate."));return;}data.birthdays.forEach(person=>{const card=el("article","vx-birthday-card"),media=el("div","vx-birthday-media"),copy=el("div","vx-birthday-copy"),when=person.daysUntil===0?"Astăzi":person.daysUntil===1?"Mâine":"Peste "+person.daysUntil+" zile";copy.append(el("div","vx-birthday-date",when),el("h3","",person.name));if(person.username)copy.append(el("p","vx-birthday-date","@"+String(person.username).replace(/^@/,"")));copy.append(el("p","vx-birthday-message",String(person.day)+"/"+String(person.month)+" · în fiecare an"));if(person.message)copy.append(el("p","vx-birthday-message",person.message.replaceAll("{nume}",person.name)));const clips=Array.isArray(person.clips)?person.clips:[];if(clips.length){const list=el("div","vx-birthday-clips");clips.forEach((clip,i)=>{const b=el("button","","▶ Redă clipul "+(i+1));b.type="button";b.onclick=()=>{let u;try{u=new URL(clip);}catch{const a=el("a","vx-birthday-play","Deschide clipul pe TikTok ↗");a.href=String(clip);a.target="_blank";a.rel="noopener noreferrer";media.replaceChildren(a);return;}const id=u.pathname.match(/\/video\/(\d+)/)?.[1];if(id){const frame=el("iframe");frame.src="https://www.tiktok.com/player/v1/"+id+"?autoplay=0";frame.title="Clip TikTok · "+person.name;frame.allow="encrypted-media; fullscreen; picture-in-picture";frame.allowFullscreen=true;media.replaceChildren(frame);const link=el("a","vx-birthday-play","Dacă playerul nu pornește, deschide pe TikTok ↗");link.href="https://www.tiktok.com/@"+encodeURIComponent(String(person.username||"").replace(/^@/,""))+"/video/"+id;link.target="_blank";link.rel="noopener noreferrer";media.append(link);}else{const a=el("a","vx-birthday-play","Deschide clipul pe TikTok ↗");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";media.replaceChildren(a);}};list.append(b);});copy.append(list);}card.append(media,copy);upcomingHost.append(card);});}).catch(()=>upcomingHost.replaceChildren(el("p","section-sub","Aniversările viitoare nu pot fi încărcate momentan.")));
  fetch("https://vortyx-ai-engine-2026.aquarium-reef12.workers.dev/api/public-creator-birthdays",{cache:"no-store"})
   .then(r=>{if(!r.ok)throw Error("feed");return r.json();})
   .then(data=>{if(!data.ok||!Array.isArray(data.birthdays))throw Error("feed");render(data.birthdays);})
@@ -950,9 +965,8 @@ const creators=isFeaturedList
           const rankLabel={ro:"ACTIV · #",en:"MOST ACTIVE · #",de:"AKTIV · #"}[document.documentElement.lang]||"MOST ACTIVE · #";
           badge.textContent=rankLabel+(index+1);
         }else badge.textContent="VORTYX CREATOR";
-        item.appendChild(badge);
-
         const copy=document.createElement("div");copy.className="vx-featured-copy";
+        copy.appendChild(badge);
         const name=document.createElement("h3");name.textContent=creatorName;copy.appendChild(name);
         if(username){const handle=document.createElement("p");handle.className="vx-username";handle.textContent="@"+username;copy.appendChild(handle);}
 
