@@ -415,32 +415,73 @@ a:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(
 .vx-live-dates{font-size:13px;color:#bfa6f3!important}
 .vx-live-message{grid-column:1/-1;color:#b5b1c0;text-align:center;padding:12px}
 </style>
+<style id="vx-site-refinement">
+html{scroll-padding-top:90px}
+.vx-site-header{position:sticky!important;top:0;z-index:1000}
+.vx-site-nav{display:flex!important;align-items:center;justify-content:space-between!important;max-width:1320px;margin:auto;padding:12px clamp(16px,4vw,60px)!important;gap:18px!important}
+.vx-site-header .vx-main-links{display:flex!important;align-items:center;gap:clamp(12px,1.8vw,26px)!important;overflow:visible!important;width:auto!important;flex-wrap:nowrap!important;padding:0!important}
+.vx-site-header .vx-main-links>a,.vx-more summary{font-size:14px!important;font-weight:650;letter-spacing:0!important;color:#ded9e9!important;text-decoration:none;white-space:nowrap;cursor:pointer}
+.vx-more{position:relative}
+.vx-more summary{list-style:none;display:flex;align-items:center;gap:7px}
+.vx-more summary::-webkit-details-marker{display:none}
+.vx-more summary:after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+.vx-more[open] summary:after{transform:rotate(225deg);margin-top:4px}
+.vx-more-panel{position:absolute;right:0;top:calc(100% + 15px);min-width:210px;padding:8px;background:#17121f;border:1px solid #554069;border-radius:12px;box-shadow:0 12px 32px #0009;display:grid;gap:2px}
+.vx-more-panel a{padding:10px 12px;border-radius:7px;font-size:14px!important;letter-spacing:0!important;text-decoration:none}
+.vx-more-panel a:hover{background:#30213f}
+.vx-site-header .vx-main-links .vx-nav-join{background:#6535a8;color:white!important;border:1px solid #8959c3;border-radius:9px;padding:9px 14px}
+.vx-site-header a:focus-visible,.vx-more summary:focus-visible,.vx-site-header select:focus-visible{outline:2px solid #e3c88e;outline-offset:4px}
+.vx-cover{padding-top:clamp(30px,5vw,70px)!important;padding-bottom:clamp(30px,5vw,70px)!important}
+.vx-cover .vx-original-emblem{max-width:440px!important}
+.vx-cover h1{max-width:620px;font-size:clamp(44px,6.5vw,88px)!important}
+#vx-events{scroll-margin-top:12px}
+#vx-events .section-sub{max-width:680px}
+#vx-events .vx-premium-grid{margin-top:22px}
+@media(max-width:760px){
+ html{scroll-padding-top:125px}
+ .vx-site-nav{flex-wrap:wrap!important;gap:10px!important;padding:10px 14px!important}
+ .vx-site-header .vx-main-links{width:100%!important;gap:10px!important;justify-content:space-between;flex-wrap:wrap!important}
+ .vx-site-header .vx-main-links>a,.vx-more summary{font-size:13px!important}
+ .vx-more-panel{left:0;right:auto;top:calc(100% + 9px)}
+ .vx-site-header .vx-main-links .vx-nav-join{padding:6px 9px}
+ .vx-cover .vx-original-emblem{max-width:235px!important}
+}
+@media(max-width:380px){.vx-site-header .vx-main-links{gap:7px!important}.vx-site-header .vx-main-links>a,.vx-more summary{font-size:12px!important}}
+</style>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const menu=document.querySelector(".vx-more");
+ if(!menu)return;
+ document.addEventListener("click",e=>{if(!menu.contains(e.target)||e.target.closest("a"))menu.open=false;});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.open){menu.open=false;menu.querySelector("summary").focus();}});
+});
+</script>
 </head>
 
 <body>
 
-<header>
-<nav>
-<a class="logo vx-brand" href="#home"><img src="./vortyx-logo.jpeg" alt="" width="42" height="42">VORTYX AGENCY</a>
-
-<div class="navlinks">
-<a href="#about">ABOUT</a>
-<a href="#creators">CREATORS</a>
-<a href="#managers">INVITAȚII</a>
- <a href="#join">JOIN</a>
- <a href="#birthdays">BIRTHDAYS</a>
- <a href="#vx-video-wall">VIDEO</a>
- <a href="#vx-ranking-section">TOP 10</a>
- <a href="#vx-experience">EXPERIENCE</a>
- <a href="#vx-apply">APPLY</a>
-
-<select id="language" onchange="setLanguage(this.value)">
-<option value="ro">RO</option>
-<option value="en">EN</option>
-<option value="de">DE</option>
-<option value="it">IT</option>
-</select>
-</div>
+<header class="vx-site-header">
+<nav class="vx-site-nav" aria-label="Navigare principală">
+ <a class="logo vx-brand" href="#home"><img src="./vortyx-logo.jpeg" alt="" width="42" height="42">VORTYX AGENCY</a>
+ <div class="navlinks vx-main-links">
+  <a href="#about" data-ro="Agenția" data-en="Agency" data-de="Agentur" data-it="Agenzia">Agenția</a>
+  <a href="#creators" data-ro="Creatori" data-en="Creators" data-de="Creator" data-it="Creator">Creatori</a>
+  <a href="#vx-events" data-ro="Campanii" data-en="Campaigns" data-de="Kampagnen" data-it="Campagne">Campanii</a>
+  <details class="vx-more"><summary data-ro="Mai multe" data-en="More" data-de="Mehr" data-it="Altro">Mai multe</summary>
+   <div class="vx-more-panel">
+    <a href="#managers" data-ro="Invitații" data-en="Invitations" data-de="Einladungen" data-it="Inviti">Invitații</a>
+    <a href="#birthdays" data-ro="Aniversări" data-en="Birthdays" data-de="Geburtstage" data-it="Compleanni">Aniversări</a>
+    <a href="#vx-video-wall" data-ro="Video" data-en="Video" data-de="Video" data-it="Video">Video</a>
+    <a href="#vx-ranking-section">Top 10</a>
+    <a href="#vx-experience">VORTYX Experience</a>
+    <a href="#vx-apply" data-ro="Formular de aplicare" data-en="Application form" data-de="Bewerbungsformular" data-it="Modulo di candidatura">Formular de aplicare</a>
+   </div>
+  </details>
+  <a class="vx-nav-join" href="#join" data-ro="Înscriere" data-en="Join" data-de="Beitreten" data-it="Iscriviti">Înscriere</a>
+  <select id="language" aria-label="Limbă / Language" onchange="setLanguage(this.value)">
+   <option value="ro">RO</option><option value="en">EN</option><option value="de">DE</option><option value="it">IT</option>
+  </select>
+ </div>
 </nav>
 </header>
 
@@ -454,12 +495,19 @@ a:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(
       <div class="vx-cover-eyebrow">VORTYX AGENCY · CREATOR NETWORK</div>
       <h1 data-ro="Talentul tău. Scena ta." data-en="Your talent. Your stage." data-de="Dein Talent. Deine Bühne.">Talentul tău. Scena ta.</h1>
       <p data-ro="O comunitate de creatori LIVE din România și Germania. Descoperă sprijinul, strategia și oportunitățile VORTYX." data-en="A LIVE creator community in Romania and Germany. Discover VORTYX support, strategy and opportunities." data-de="Eine LIVE Creator Community in Rumänien und Deutschland. Entdecke Unterstützung, Strategie und Möglichkeiten.">O comunitate de creatori LIVE din România și Germania. Descoperă sprijinul, strategia și oportunitățile VORTYX.</p>
-      <div class="vx-cover-actions"><a class="btn primary" href="#join" data-ro="Înscrie-te ca creator" data-en="Join as a creator" data-de="Als Creator beitreten">Înscrie-te ca creator</a><a class="btn secondary" href="#vx-programs" data-ro="Explorează programele" data-en="Explore programs" data-de="Programme entdecken">Explorează programele</a></div>
+      <div class="vx-cover-actions"><a class="btn primary" href="#join" data-ro="Înscrie-te ca creator" data-en="Join as a creator" data-de="Als Creator beitreten">Înscrie-te ca creator</a><a class="btn secondary" href="#vx-events" data-ro="Vezi campaniile" data-en="View campaigns" data-de="Kampagnen ansehen" data-it="Vedi le campagne">Vezi campaniile</a></div>
       <div class="vx-cover-markets"><span>ROMÂNIA</span><i></i><span>DEUTSCHLAND</span></div>
     </div>
     <div class="vx-cover-art vx-emblem vx-original-emblem"><img src="./vortyx-logo.jpeg" alt="Emblema originală VORTYX AGENCY" width="640" height="640"></div>
   </div>
 </section>
+<section class="vx-premium" id="vx-events"><div class="container"><div class="vx-kicker">VORTYX COMMUNITY</div><h2 class="section-title" data-ro="Campanii și evenimente" data-en="Campaigns and events" data-de="Kampagnen und Events" data-it="Campagne ed eventi">Campanii și evenimente</h2>
+<p class="section-sub">Campanii de gaming și evenimente confirmate de echipa VORTYX.</p>
+<div id="vx-live-campaigns" class="vx-live-campaigns" aria-live="polite">
+ <p class="vx-live-message">Se încarcă activitățile VORTYX…</p>
+</div>
+<div class="vx-premium-grid"><article class="vx-premium-card"><h3>VORTYX BATTLEZONE</h3><p>Anunțurile battle-urilor și înscrierile vor fi publicate în comunitatea oficială.</p></article>
+<article class="vx-premium-card"><h3>VORTYX RISING STARS</h3><p>Program de dezvoltare pentru creatorii aflați la început de drum.</p></article></div></div></section>
 <section id="vx-programs" class="vx-programs">
   <div class="vx-programs-inner">
     <div class="vx-cover-eyebrow">THE VORTYX NETWORK</div>
@@ -1487,13 +1535,6 @@ function vxGifBuilder(width,height,delayMs){
 <article class="vx-premium-card"><h3>🇩🇪 GERMANY</h3><p>VORTYX AGENCY · Piața activă</p></article>
 <article class="vx-premium-card vx-country-soon"><h3>🇮🇹 ITALY</h3><p class="vx-coming">COMING SOON</p></article>
 <article class="vx-premium-card vx-country-soon"><h3>🇬🇧 UNITED KINGDOM</h3><p class="vx-coming">COMING SOON</p></article></div></div></section>
-<section class="vx-premium" id="vx-events"><div class="container"><div class="vx-kicker">VORTYX COMMUNITY</div><h2 class="section-title">Evenimente și battle-uri</h2>
-<p class="section-sub">Campanii de gaming și evenimente confirmate de echipa VORTYX.</p>
-<div id="vx-live-campaigns" class="vx-live-campaigns" aria-live="polite">
- <p class="vx-live-message">Se încarcă activitățile VORTYX…</p>
-</div>
-<div class="vx-premium-grid"><article class="vx-premium-card"><h3>VORTYX BATTLEZONE</h3><p>Anunțurile battle-urilor și înscrierile vor fi publicate în comunitatea oficială.</p></article>
-<article class="vx-premium-card"><h3>VORTYX RISING STARS</h3><p>Program de dezvoltare pentru creatorii aflați la început de drum.</p></article></div></div></section>
 <section id="vx-news"><div class="container"><div class="vx-kicker">VORTYX NEWS</div><h2 class="section-title">Newsroom</h2>
 <p class="section-sub">Noutățile oficiale vor fi publicate după verificarea sursei. Nu afișăm știri sau statistici inventate.</p>
 <div class="vx-premium-grid"><article class="vx-premium-card"><h3>OFFICIAL UPDATES</h3><p>VORTYX AGENCY announcements and verified creator updates.</p></article><article class="vx-premium-card"><h3>CREATOR EDUCATION</h3><p>Practical guidance for safer, stronger LIVE communities.</p></article></div></div></section>
