@@ -592,6 +592,31 @@ document.addEventListener("DOMContentLoaded",()=>{
 @media(max-width:720px){#creators .vx-featured-paths{grid-template-columns:1fr;gap:10px}#creators .vx-featured-path{min-height:0;padding:16px}#vx-agency-film{padding:10px}#vx-agency-film iframe{min-height:200px}}
 </style>
 
+<style id="vx-creator-conversion-style">
+.vx-creator-value{padding:clamp(42px,6vw,82px) clamp(18px,4vw,60px);background:#101014;border-top:1px solid #ffffff12;border-bottom:1px solid #ffffff12}
+.vx-value-wrap{max-width:1200px;margin:auto}.vx-value-wrap>h2{font-size:clamp(30px,4vw,52px);margin:10px 0}.vx-value-wrap>.section-sub{max-width:680px;margin:0 0 26px}
+.vx-value-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.vx-value-grid article{padding:22px;border:1px solid #ffffff1b;border-radius:14px;background:linear-gradient(145deg,#1b1823,#141419);min-width:0}
+.vx-value-grid article span{font-size:10px;letter-spacing:.14em;color:#d6b77a;font-weight:800}
+.vx-value-grid h3{margin:14px 0 9px;color:#f5efff;font-size:19px;line-height:1.25}
+.vx-value-grid p{margin:0;color:#bdb5c8;font-size:14px;line-height:1.65}
+.vx-ai-tools-shell{margin:34px auto;max-width:1200px;border:1px solid #8a64b366;border-radius:16px;background:linear-gradient(145deg,#1c1525,#111015);overflow:hidden}
+.vx-ai-tools-shell>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 24px;cursor:pointer}
+.vx-ai-tools-shell>summary::-webkit-details-marker{display:none}
+.vx-ai-tools-shell>summary span{display:grid;gap:5px}.vx-ai-tools-shell>summary small{font-size:10px;letter-spacing:.18em;color:#d6b77a;font-weight:800}
+.vx-ai-tools-shell>summary strong{font-size:clamp(18px,2.4vw,25px);color:#f5efff}.vx-ai-tools-shell>summary em{font-size:13px;font-style:normal;color:#bdb5c8}
+.vx-ai-tools-shell>summary>b{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid #8b67b0;border-radius:50%;color:#e6d3ff;font-size:24px;font-weight:400}
+.vx-ai-tools-shell[open]>summary{border-bottom:1px solid #ffffff1c;background:#21182c}
+.vx-ai-tools-shell[open]>summary>b{transform:rotate(45deg)}
+.vx-ai-tools-intro{padding:14px 24px 0;color:#bdb5c8;font-size:13px;line-height:1.6}
+.vx-ai-tools-shell #vortyx-studio{padding-top:26px}
+.vx-creator-journey{padding:clamp(42px,6vw,76px) 18px;background:#0b0b0e}
+.vx-journey-wrap{max-width:1100px;margin:auto}.vx-journey-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.vx-journey-grid article{padding:18px;border:1px solid #ffffff1a;border-radius:12px;background:#15141a}
+.vx-journey-grid b{color:#d6b77a;font-size:11px;letter-spacing:.12em}.vx-journey-grid h3{font-size:17px;margin:10px 0 6px}.vx-journey-grid p{font-size:13px;line-height:1.55;color:#bdb5c8;margin:0}
+@media(max-width:850px){.vx-value-grid,.vx-journey-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.vx-value-grid,.vx-journey-grid{grid-template-columns:1fr}.vx-ai-tools-shell>summary{padding:17px}.vx-ai-tools-intro{padding:12px 17px 0}}
+</style>
 </head>
 
 <body>
@@ -608,7 +633,7 @@ document.addEventListener("DOMContentLoaded",()=>{
    <div class="vx-more-panel">
     <a href="#managers" data-ro="Invitații" data-en="Invitations" data-de="Einladungen" data-it="Inviti">Invitații</a>
     <a href="#birthdays" data-ro="Aniversări" data-en="Birthdays" data-de="Geburtstage" data-it="Compleanni">Aniversări</a>
-    <a href="#vortyx-studio" data-ro="Studio AI" data-en="AI Studio" data-de="KI-Studio" data-it="Studio AI">Studio AI</a>
+    <a href="#vx-ai-tools" data-ro="Instrumente AI" data-en="AI Tools" data-de="KI-Tools" data-it="Strumenti AI">Instrumente AI</a>
     <a href="#vx-video-wall" data-ro="Video" data-en="Video" data-de="Video" data-it="Video">Video</a>
     <a href="#vx-ranking-section">Top 10</a>
     <a href="#vx-experience">VORTYX Experience</a>
@@ -639,13 +664,26 @@ document.addEventListener("DOMContentLoaded",()=>{
   <div class="vx-cover-inner">
     <div class="vx-cover-copy">
       <div class="vx-cover-eyebrow">VORTYX AGENCY · CREATOR NETWORK</div>
-      <h1 data-ro="Talentul tău. Scena ta." data-en="Your talent. Your stage." data-de="Dein Talent. Deine Bühne.">Talentul tău. Scena ta.</h1>
-      <p data-ro="O comunitate de creatori LIVE din România și Germania. Descoperă sprijinul, strategia și oportunitățile VORTYX." data-en="A LIVE creator community in Romania and Germany. Discover VORTYX support, strategy and opportunities." data-de="Eine LIVE Creator Community in Rumänien und Deutschland. Entdecke Unterstützung, Strategie und Möglichkeiten.">O comunitate de creatori LIVE din România și Germania. Descoperă sprijinul, strategia și oportunitățile VORTYX.</p>
-      <div class="vx-cover-actions"><a class="btn primary" href="#join" data-ro="Înscrie-te ca creator" data-en="Join as a creator" data-de="Als Creator beitreten">Înscrie-te ca creator</a><a class="btn secondary" href="#vx-events" data-ro="Vezi campaniile" data-en="View campaigns" data-de="Kampagnen ansehen" data-it="Vedi le campagne">Vezi campaniile</a></div>
+      <h1 data-ro="Nu crește singur. Construiește-ți scena cu VORTYX." data-en="Don't grow alone. Build your stage with VORTYX." data-de="Wachse nicht allein. Baue deine Bühne mit VORTYX.">Nu crește singur. Construiește-ți scena cu VORTYX.</h1>
+      <p data-ro="Sprijin pentru activitatea LIVE, strategie de dezvoltare, promovare și o comunitate de creatori din România și Germania. Descoperă ce ți se potrivește și fă următorul pas." data-en="LIVE support, growth strategy, promotion and a creator community across Romania and Germany. Find your path and take the next step." data-de="LIVE-Unterstützung, Wachstumsstrategie, Promotion und eine Creator-Community in Rumänien und Deutschland. Finde deinen Weg und mach den nächsten Schritt.">Sprijin pentru activitatea LIVE, strategie de dezvoltare, promovare și o comunitate de creatori din România și Germania. Descoperă ce ți se potrivește și fă următorul pas.</p>
+      <div class="vx-cover-actions"><a class="btn primary" href="#join" data-ro="Vreau să devin creator" data-en="I want to join" data-de="Ich möchte beitreten">Vreau să devin creator</a><a class="btn secondary" href="#vx-experience" data-ro="Ce primesc în VORTYX?" data-en="What do I get?" data-de="Was bekomme ich?">Ce primesc în VORTYX?</a></div>
       <div class="vx-cover-markets"><span>ROMÂNIA</span><i></i><span>DEUTSCHLAND</span></div>
     </div>
     <div class="vx-cover-art vx-emblem vx-original-emblem"><img src="./vortyx-logo.jpeg" alt="Emblema originală VORTYX AGENCY" width="640" height="640"></div>
   </div>
+</section>
+<section id="vx-creator-value" class="vx-creator-value">
+ <div class="vx-value-wrap">
+  <div class="vx-kicker">MAI MULT DECÂT O ÎNSCRIERE</div>
+  <h2 class="section-title">Ce construim împreună</h2>
+  <p class="section-sub">Un parteneriat util începe cu sprijin concret, obiective clare și comunicare.</p>
+  <div class="vx-value-grid">
+   <article><span>01 · STRATEGIE</span><h3>Un plan pentru următorul pas</h3><p>Recomandări practice pentru formatul LIVE, consecvență, interacțiune și dezvoltarea comunității — adaptate nivelului și obiectivelor tale.</p></article>
+   <article><span>02 · VIZIBILITATE</span><h3>O scenă pentru talentul tău</h3><p>Posibilitatea de a fi prezentat în Creator Spotlight și în campaniile VORTYX, cu acordul tău și în funcție de selecțiile editoriale.</p></article>
+   <article><span>03 · COMUNITATE</span><h3>Oameni și oportunități</h3><p>Acces la inițiative, evenimente, gaming și schimb de experiență în comunitatea VORTYX.</p></article>
+   <article><span>04 · ÎNDRUMARE</span><h3>Sprijin pe parcurs</h3><p>Un cadru de comunicare pentru întrebări, feedback și următorii pași. Fără promisiuni nerealiste de rezultate sau câștiguri.</p></article>
+  </div>
+ </div>
 </section>
 <section class="vx-premium" id="vx-events"><div class="container"><div class="vx-kicker">VORTYX COMMUNITY</div><h2 class="section-title" data-ro="Campanii și evenimente" data-en="Campaigns and events" data-de="Kampagnen und Events" data-it="Campagne ed eventi">Campanii și evenimente</h2>
 <p class="section-sub" data-ro="Campanii de gaming și evenimente confirmate de echipa VORTYX." data-en="Gaming campaigns and events confirmed by the VORTYX team." data-de="Gaming-Kampagnen und Events, die vom VORTYX-Team bestätigt wurden." data-it="Campagne gaming ed eventi confermati dal team VORTYX.">Campanii de gaming și evenimente confirmate de echipa VORTYX.</p>
@@ -667,12 +705,25 @@ document.addEventListener("DOMContentLoaded",()=>{
 </section>
 <style id="vx-creator-filter-style">.vx-creator-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:0 auto 24px}.vx-creator-filters button{border:1px solid #624b80;background:#17121f;color:#e8def6;border-radius:999px;padding:10px 16px;font:600 13px Inter,sans-serif;cursor:pointer}.vx-creator-filters button:hover,.vx-creator-filters button.is-active{background:#59358a;border-color:#c3a0f1;color:#fff}#vx-creators .vx-creator-card[hidden]{display:none!important}.vx-creators-toggle{display:block;margin:18px auto 0;padding:11px 22px;border:1px solid #8661b1;border-radius:999px;background:#21172d;color:#f5edff;font:600 14px Inter,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}.vx-creators-toggle:hover{background:#59358a;border-color:#c3a0f1}.vx-creators-toggle[hidden]{display:none!important}#vx-creators .vx-creator-card[hidden]{display:none!important}
 </style>
+<section class="vx-creator-journey" id="vx-creator-journey">
+ <div class="vx-journey-wrap">
+  <div class="vx-kicker">PRIMII PAȘI ÎN VORTYX</div>
+  <h2 class="section-title">Cum începe colaborarea</h2>
+  <p class="section-sub">Un parcurs simplu, cu așteptări clare de la prima discuție.</p>
+  <div class="vx-journey-grid">
+   <article><b>01 · APLICI</b><h3>Ne spui cine ești</h3><p>Completezi formularul cu profilul TikTok, țara și tipul de conținut.</p></article>
+   <article><b>02 · DISCUTĂM</b><h3>Înțelegem obiectivele</h3><p>Discutăm despre experiența ta, program și ce vrei să dezvolți.</p></article>
+   <article><b>03 · PLANIFICĂM</b><h3>Stabilim următorii pași</h3><p>Primești îndrumare inițială și recomandări potrivite nivelului tău.</p></article>
+   <article><b>04 · EVOLUĂM</b><h3>Urmărim progresul</h3><p>Revizuim ce funcționează și ajustăm planul pe parcurs.</p></article>
+  </div>
+ </div>
+</section>
 <!-- FEATURED CREATOR GALLERY -->
 <section id="creators">
   <div class="container">
     <div class="creator-eyebrow">VORTYX TALENT</div>
     <h2 class="section-title" data-ro="CREATORI ÎN PRIM-PLAN" data-en="FEATURED CREATORS" data-de="CREATOR IM FOKUS">CREATORI ÎN PRIM-PLAN</h2>
-    <p class="section-sub" data-ro="Creatorii care duc energia VORTYX mai departe. O selecție a celor mai activi membri ai comunității." data-en="Meet the creators shaping the VORTYX community. A curated showcase of our most active talent." data-de="Lerne die Creator kennen, die die VORTYX-Community prägen. Eine Auswahl unserer aktivsten Talente.">Creatorii care duc energia VORTYX mai departe. O selecție a celor mai activi membri ai comunității.</p>
+    <p class="section-sub" data-ro="Descoperă membrii comunității, profilurile și conținutul publicat. Selecția și etichetele reflectă informațiile disponibile în profilurile prezentate." data-en="Meet the creators shaping the VORTYX community. A curated showcase of our most active talent." data-de="Lerne die Creator kennen, die die VORTYX-Community prägen. Eine Auswahl unserer aktivsten Talente.">Creatorii care duc energia VORTYX mai departe. O selecție a celor mai activi membri ai comunității.</p>
 
     <div class="vx-featured-paths" aria-label="Descoperă creatorii VORTYX">
       <button type="button" class="vx-featured-path" data-vx-filter="live"><span class="vx-path-icon">LIVE</span><strong>Creatorii LIVE</strong><small>Descoperă gazdele și comunitățile active.</small><b>Vezi creatorii →</b></button>
@@ -1474,7 +1525,10 @@ async function vortyxAskAI(message) {
 }
 </style>
 
-<section id="vortyx-studio" class="vc-studio">
+<details id="vx-ai-tools" class="vx-ai-tools-shell">
+ <summary><span><small>VORTYX CREATOR TOOLS</small><strong>Instrumente pentru imagine, video și conținut</strong><em>Deschide spațiul de creație</em></span><b aria-hidden="true">＋</b></summary>
+ <div class="vx-ai-tools-intro">Instrumentele sunt opționale. Unele funcții folosesc servicii externe și pot depinde de disponibilitate; instrumentele locale de design și GIF rulează în browser.</div>
+ <section id="vortyx-studio" class="vc-studio">
  <div class="vc-wrap">
   <div class="vc-eyebrow">VORTYX CREATOR STUDIO</div>
   <h2>Video · Creare imagini</h2>
@@ -1582,7 +1636,9 @@ async function vortyxAskAI(message) {
    </details>
   </div>
  </div>
-</section>
+
+</details>
+
 <script id="vc-gif-encoder">
 function vxGifBuilder(width,height,delayMs){
  const parts=[];let buf=new Uint8Array(65536),pos=0,finished=false;
