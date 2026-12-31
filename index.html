@@ -644,6 +644,19 @@ document.addEventListener("DOMContentLoaded",()=>{
 @media(max-width:760px){.vx-trust-inner{grid-template-columns:1fr;gap:0}.vx-trust-inner>div{border-right:0;border-bottom:1px solid #ffffff12;padding:13px 2px}.vx-trust-inner>div:last-child{border-bottom:0}.vx-pathway-card{min-height:0}.vx-event-community{align-items:flex-start;flex-direction:column;padding:18px}.vx-mobile-join{display:block;position:fixed;z-index:999;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:0;pointer-events:none}.vx-mobile-join a{display:block;pointer-events:auto;text-align:center;padding:14px 18px;border:1px solid #a98ae8;border-radius:12px;background:linear-gradient(100deg,#6236aa,#7548c8);box-shadow:0 8px 30px #000b;color:#fff;font-size:14px;font-weight:800;letter-spacing:.02em}.legal-links{padding-bottom:76px}}
 @media(prefers-reduced-motion:reduce){.vx-mobile-join a{transition:none}}
 </style>
+<style id="vx-final-conversion-pass">
+.vx-cover-copy>p{max-width:620px}.vx-cover-actions{display:flex;flex-wrap:wrap;gap:12px}
+#vx-apply{scroll-margin-top:96px}#vx-apply .vx-form{max-width:820px;margin-inline:auto}
+#vx-apply .vx-form-grid{gap:16px}
+#vx-apply input:focus-visible,#vx-apply select:focus-visible,#vx-apply button:focus-visible{outline:2px solid #c6a45c;outline-offset:3px}
+#vx-next-steps{background:#0b0b0e;border-top:1px solid #ffffff12}
+#vx-next-steps .vx-journey-grid article{min-height:170px}
+#creators .vx-featured-paths{margin-bottom:20px}
+#vx-creator-value,#vx-creator-journey,#vx-next-steps{scroll-margin-top:84px}
+.vx-ai-tools-shell{margin:28px auto;opacity:.96}
+@media(max-width:620px){.vx-cover-actions .btn{width:100%;text-align:center}#vx-next-steps .vx-journey-grid{grid-template-columns:1fr}#vx-next-steps .vx-journey-grid article{min-height:0}#vx-apply{padding-bottom:32px}}
+</style>
+
 </head>
 
 <body>
@@ -675,7 +688,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     <a href="#vx-apply" data-ro="Formular de aplicare" data-en="Application form" data-de="Bewerbungsformular" data-it="Modulo di candidatura">Formular de aplicare</a>
    </div>
   </details>
-  <a class="vx-nav-join" href="#join" data-ro="Înscriere" data-en="Join" data-de="Beitreten" data-it="Iscriviti">Înscriere</a>
+  <a class="vx-nav-join" href="#vx-apply" data-ro="Înscriere" data-en="Join" data-de="Beitreten" data-it="Iscriviti">Înscriere</a>
   <select id="language" aria-label="Limbă / Language" onchange="setLanguage(this.value)">
    <option value="ro">RO</option><option value="en">EN</option><option value="de">DE</option><option value="it">IT</option>
   </select>
@@ -692,9 +705,9 @@ document.addEventListener("DOMContentLoaded",()=>{
     <div class="vx-cover-copy">
       <div class="vx-cover-eyebrow">VORTYX AGENCY · CREATOR NETWORK</div>
       <h1 data-ro="Nu crește singur. Construiește-ți scena cu VORTYX." data-en="Don't grow alone. Build your stage with VORTYX." data-de="Wachse nicht allein. Baue deine Bühne mit VORTYX.">Nu crește singur. Construiește-ți scena cu VORTYX.</h1>
-      <p data-ro="Sprijin pentru activitatea LIVE, strategie de dezvoltare, promovare și o comunitate de creatori din România și Germania. Descoperă ce ți se potrivește și fă următorul pas." data-en="LIVE support, growth strategy, promotion and a creator community across Romania and Germany. Find your path and take the next step." data-de="LIVE-Unterstützung, Wachstumsstrategie, Promotion und eine Creator-Community in Rumänien und Deutschland. Finde deinen Weg und mach den nächsten Schritt.">Sprijin pentru activitatea LIVE, strategie de dezvoltare, promovare și o comunitate de creatori din România și Germania. Descoperă ce ți se potrivește și fă următorul pas.</p>
-      <div class="vx-cover-actions"><a class="btn primary" href="#join" data-ro="Vreau să devin creator" data-en="I want to join" data-de="Ich möchte beitreten">Vreau să devin creator</a><a class="btn secondary" href="#vx-experience" data-ro="Ce primesc în VORTYX?" data-en="What do I get?" data-de="Was bekomme ich?">Ce primesc în VORTYX?</a></div>
-      <div class="vx-cover-markets"><span>ROMÂNIA</span><i></i><span>DEUTSCHLAND</span></div>
+      <p data-ro="Agenție pentru creatorii TikTok LIVE din România. Primești îndrumare, strategie și acces la o comunitate construită pentru dezvoltare. Vezi cum funcționează colaborarea și aplică." data-en="An agency for TikTok LIVE creators in Romania. Get guidance, strategy and access to a community focused on growth. Discover how it works and apply." data-de="LIVE-Unterstützung, Wachstumsstrategie, Promotion und eine Creator-Community in Rumänien und Deutschland. Finde deinen Weg und mach den nächsten Schritt.">Sprijin pentru activitatea LIVE, strategie de dezvoltare, promovare și o comunitate de creatori din România și Germania. Descoperă ce ți se potrivește și fă următorul pas.</p>
+      <div class="vx-cover-actions"><a class="btn primary" href="#vx-apply" data-ro="Aplică pentru VORTYX" data-en="Apply to VORTYX" data-de="Ich möchte beitreten">Aplică pentru VORTYX</a><a class="btn secondary" href="#vx-creator-journey" data-ro="Ce primesc în VORTYX?" data-en="What do I get?" data-de="Was bekomme ich?">Ce primesc în VORTYX?</a></div>
+      <div class="vx-cover-markets"><span>ROMÂNIA · PIAȚA PRINCIPALĂ</span><i></i><span>GERMANIA · RECRUTARE</span></div>
     </div>
     <div class="vx-cover-art vx-emblem vx-original-emblem"><img src="./vortyx-logo.jpeg" alt="Emblema originală VORTYX AGENCY" width="640" height="640"></div>
   </div>
@@ -750,6 +763,20 @@ document.addEventListener("DOMContentLoaded",()=>{
    <article><b>03 · PLANIFICĂM</b><h3>Stabilim următorii pași</h3><p>Primești îndrumare inițială și recomandări potrivite nivelului tău.</p></article>
    <article><b>04 · EVOLUĂM</b><h3>Urmărim progresul</h3><p>Revizuim ce funcționează și ajustăm planul pe parcurs.</p></article>
   </div>
+ </div>
+</section>
+<section class="vx-creator-journey vx-after-apply" id="vx-next-steps">
+ <div class="vx-journey-wrap">
+  <div class="vx-kicker">FĂRĂ SURPRIZE</div>
+  <h2 class="section-title">Ce se întâmplă după ce aplici?</h2>
+  <p class="section-sub">Îți explicăm procesul înainte să iei o decizie. Trimiterea formularului nu te obligă să accepți o colaborare.</p>
+  <div class="vx-journey-grid">
+   <article><b>01 · CONFIRMARE</b><h3>Înregistrăm cererea</h3><p>Primești confirmarea trimiterii, iar echipa poate analiza datele profilului tău.</p></article>
+   <article><b>02 · CONTACT</b><h3>Discutăm cu tine</h3><p>Clarificăm experiența, obiectivele și întrebările tale despre colaborare.</p></article>
+   <article><b>03 · POTRIVIRE</b><h3>Prezentăm condițiile</h3><p>Îți explicăm pașii și condițiile aplicabile înainte de orice decizie.</p></article>
+   <article><b>04 · ONBOARDING</b><h3>Începem organizat</h3><p>Dacă ambele părți sunt de acord, stabilim comunicarea și primii pași de dezvoltare.</p></article>
+  </div>
+  <div class="vx-cover-actions" style="justify-content:center;margin-top:24px"><a class="btn primary" href="#vx-apply">Aplică pentru VORTYX</a><a class="btn secondary" href="https://www.tiktok.com/t/ZSqTWLUsm/" target="_blank" rel="noopener noreferrer">Înscriere directă TikTok ↗</a></div>
  </div>
 </section>
 <!-- FEATURED CREATOR GALLERY -->
@@ -1963,7 +1990,7 @@ function vxGifBuilder(width,height,delayMs){
 <label data-ro="TikTok username" data-en="TikTok username" data-de="TikTok-Benutzername" data-it="Username TikTok">TikTok username<input name="tiktok_username" required minlength="2" maxlength="50" placeholder="@username"></label>
 <label data-ro="Link profil TikTok" data-en="TikTok profile link" data-de="TikTok-Profillink" data-it="Link del profilo TikTok">Link profil TikTok<input name="tiktok_url" type="url" placeholder="https://www.tiktok.com/@username"></label>
 <label data-ro="WhatsApp" data-en="WhatsApp" data-de="WhatsApp" data-it="WhatsApp">WhatsApp<input name="whatsapp" maxlength="40" autocomplete="tel"></label>
-<label data-ro="Țara" data-en="Country" data-de="Land" data-it="Paese">Țara<select name="country_code" required><option value="RO" data-ro="România" data-en="Romania" data-de="Rumänien" data-it="Romania">România</option><option value="DE" data-ro="Germania" data-en="Germany" data-de="Deutschland" data-it="Germania">Germany</option><option value="IT" data-ro="Italia" data-en="Italy" data-de="Italien" data-it="Italia">Italia</option><option value="GB" data-ro="Regatul Unit" data-en="United Kingdom" data-de="Vereinigtes Königreich" data-it="Regno Unito">United Kingdom</option></select></label>
+<label data-ro="Țara" data-en="Country" data-de="Land" data-it="Paese">Țara<select name="country_code" required><option value="RO" data-ro="România" data-en="Romania" data-de="Rumänien" data-it="Romania">România</option><option value="DE" data-ro="Germania" data-en="Germany" data-de="Deutschland" data-it="Germania">Germany</option></select></label>
 <label data-ro="Tip solicitare" data-en="Application type" data-de="Art der Anfrage" data-it="Tipo di richiesta">Tip solicitare<select name="application_type" required><option value="creator" data-ro="Creator" data-en="Creator" data-de="Creator" data-it="Creator">Creator</option><option value="manager" data-ro="Manager / Agent" data-en="Manager / Agent" data-de="Manager / Agent" data-it="Manager / Agente">Manager / Agent</option></select></label>
 <label class="vx-full" data-ro="Limba preferată" data-en="Preferred language" data-de="Bevorzugte Sprache" data-it="Lingua preferita">Limba preferată<select name="language"><option value="ro">Română</option><option value="en">English</option><option value="de">Deutsch</option><option value="it">Italiano</option></select></label>
 <label class="vx-full" style="position:absolute;left:-10000px" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><input type="hidden" name="referral_code"><input type="hidden" name="referral_source"><input type="hidden" name="campaign_tag">
@@ -2280,7 +2307,7 @@ async function vxGenerateText(){
    if(item.result)body.append(el("p","","Rezultat · "+item.result));
    if(item.status==="published")body.append(el("p","vx-live-state","● Publicat"));
    if(item.status!=="cancelled"){
-    const link=el("a","vx-live-join","Înscriere creator →");link.href="#join";body.append(link);
+    const link=el("a","vx-live-join","Înscriere creator →");link.href="#vx-apply";body.append(link);
    }
    card.append(cover,body);host.append(card);
   }
