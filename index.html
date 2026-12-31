@@ -456,6 +456,62 @@ document.addEventListener("DOMContentLoaded",()=>{
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.open){menu.open=false;menu.querySelector("summary").focus();}});
 });
 </script>
+<style id="vx-elite-finish">
+:root{--vx-ink:#0c0b10;--vx-panel:#17151e;--vx-line:#ffffff1f;--vx-accent:#a678f1;--vx-foil:#d7b87d;--vx-copy:#c6c1d0}
+body{background:var(--vx-ink)!important;color:#f5f2fa}
+.vx-cover{background:radial-gradient(ellipse at 82% 32%,#2d1946 0%,#15101f 35%,#0b0b0e 74%)!important}
+.vx-cover .vx-cover-copy{position:relative}
+.vx-cover .vx-cover-eyebrow:before{content:"";display:inline-block;width:25px;height:2px;vertical-align:middle;margin-right:10px;background:var(--vx-foil)}
+.vx-cover .vx-original-emblem{border-color:#b895ee48!important;box-shadow:0 24px 70px #0008,0 0 42px #7536bc23!important}
+.vx-cover .btn.primary,.vx-country-card .btn.primary{background:linear-gradient(115deg,#6434aa,#7849bd)!important;border:1px solid #a477dc!important;color:white!important}
+.vx-cover .btn.secondary{border:1px solid #ffffff36!important;background:#ffffff09!important;color:#f7f3ff!important}
+.vx-site-header a:hover,.vx-more summary:hover{color:#fff!important}
+.vx-programs,.vc-studio{background:#101014!important}
+.vx-program-grid article,.vx-premium-card,.vx-country-card,.vx-live-card{border:1px solid var(--vx-line)!important;background:linear-gradient(150deg,#1b1823,#121217)!important;border-radius:16px!important;box-shadow:0 12px 30px #0003!important}
+.vx-program-grid article,.vx-country-card,.vx-live-card{transition:border-color .2s ease}
+.vx-program-grid article:hover,.vx-country-card:hover,.vx-live-card:hover{border-color:#a678f169!important}
+#vx-events{background:linear-gradient(180deg,#100d17,#0d0c12)!important}
+#vx-events .section-title,#join .section-title,#creators .section-title{letter-spacing:-.045em!important}
+.vx-live-campaigns{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))!important}
+.vx-live-cover{border-bottom:1px solid #ffffff16}
+.vx-live-body{padding:20px!important}
+.vx-live-body h3{font-size:clamp(21px,2.4vw,27px)!important}
+.vx-live-state{font-size:12px;font-weight:700;color:#c7b5ee!important}
+.vx-live-join{display:inline-flex;margin-top:8px;color:#d0b4ff;font-size:14px;font-weight:700;text-decoration:none}
+.vx-live-join:hover{text-decoration:underline}
+#join .vx-country-cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px!important;max-width:850px;margin:20px auto 0}
+#join .vx-country-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left!important;padding:clamp(18px,3vw,30px)!important}
+#join .vx-country-card .btn{margin-top:auto!important}
+#join .vx-country-card p{color:var(--vx-copy);margin:8px 0 18px}
+#vx-creators{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))!important;gap:16px!important}
+#vx-creators .vx-creator-card{border-color:var(--vx-line)!important;border-radius:16px!important;box-shadow:0 10px 24px #0004!important}
+#vx-creators .vx-creator-photo{aspect-ratio:4/4.5!important}
+#vx-creators .vx-profile-btn{background:#282033!important;border-color:#7854a2!important;color:#eee3ff!important}
+.vc-studio .vc-wrap{max-width:1160px!important}
+.vc-studio .vc-panel{background:#17161d!important;border-color:#ffffff20!important}
+.vc-ai-panel{padding:16px;margin-top:14px;border:1px solid #8051b5;border-radius:12px;background:linear-gradient(145deg,#281a3b,#17131f)}
+.vc-ai-panel h4{font-size:20px;letter-spacing:-.03em;margin:5px 0;color:#f5efff}
+.vc-ai-panel p{font-size:13px;line-height:1.55;margin:5px 0 10px}
+.vc-ai-panel .vc-status{margin:8px 0 0;color:#ded0f5}
+.vc-ai-panel #vc-ai{background:#713db3!important;border-color:#aa80e0!important}
+.vc-preview-tabs{display:flex;gap:6px;margin:8px 0}
+.vc-preview-tabs button{margin:0!important;background:#1a1721!important;border-color:#ffffff25!important;color:#d7cde5!important}
+.vc-preview-tabs button[aria-pressed=true]{background:#533285!important;border-color:#a678f1!important;color:#fff!important}
+.vc-preview-stage{min-height:120px!important;background:repeating-conic-gradient(#15131a 0% 25%,#111016 0% 50%) 50% / 20px 20px!important}
+.vc-studio .vc-preview img#vc-ai-image{display:block;max-height:440px!important;max-width:100%!important;object-fit:contain}
+.vc-studio [hidden]{display:none!important}
+.vc-studio :is(button,input,select,textarea,a,summary):focus-visible,.vx-live-join:focus-visible{outline:2px solid #e1bf80!important;outline-offset:3px}
+.vc-studio .vc-control-group{background:#111016!important}
+.vc-studio .vc-panel button{min-height:36px}
+@media(max-width:760px){
+ #join .vx-country-cards{grid-template-columns:1fr}
+ .vc-studio .vc-panel{grid-template-columns:1fr!important;gap:12px!important}
+ .vc-studio .vc-preview img#vc-ai-image,.vc-studio .vc-preview canvas{max-height:360px!important}
+ .vc-ai-panel{padding:12px}
+ .vx-cover .vx-original-emblem{max-width:210px!important}
+}
+@media(prefers-reduced-motion:reduce){.vx-program-grid article,.vx-country-card,.vx-live-card{transition:none!important}}
+</style>
 </head>
 
 <body>
@@ -471,6 +527,7 @@ document.addEventListener("DOMContentLoaded",()=>{
    <div class="vx-more-panel">
     <a href="#managers" data-ro="Invitații" data-en="Invitations" data-de="Einladungen" data-it="Inviti">Invitații</a>
     <a href="#birthdays" data-ro="Aniversări" data-en="Birthdays" data-de="Geburtstage" data-it="Compleanni">Aniversări</a>
+    <a href="#vortyx-studio" data-ro="Studio AI" data-en="AI Studio" data-de="KI-Studio" data-it="Studio AI">Studio AI</a>
     <a href="#vx-video-wall" data-ro="Video" data-en="Video" data-de="Video" data-it="Video">Video</a>
     <a href="#vx-ranking-section">Top 10</a>
     <a href="#vx-experience">VORTYX Experience</a>
@@ -574,8 +631,8 @@ VORTYX INTERNATIONAL este o re&#539;ea dedicat&#259; creatorilor TikTok LIVE. Co
 <h2 class="section-title" data-ro="ALEGE-ȚI COMUNITATEA" data-en="CHOOSE YOUR COMMUNITY" data-de="WÄHLE DEINE COMMUNITY">ALEGE-ȚI COMUNITATEA</h2>
 <p class="section-sub" data-ro="Alege invitația pentru țara ta." data-en="Choose your country invitation." data-de="Wähle die Einladung für dein Land.">Alege invitația pentru țara ta.</p>
 <div class="cards vx-country-cards">
-<article class="card country vx-country-card"><div class="vx-country-flag vx-ro" aria-hidden="true"></div><h3>România</h3><p>VORTYX AGENCY Romania</p><a class="btn primary" href="https://www.tiktok.com/t/ZSqTWLUsm/" target="_blank" rel="noopener noreferrer" data-ro="INVITAȚIE ROMÂNIA ↗" data-en="JOIN ROMANIA ↗" data-de="RUMÄNIEN BEITRETEN ↗">INVITAȚIE ROMÂNIA ↗</a></article>
-<article class="card country vx-country-card"><div class="vx-country-flag vx-de" aria-hidden="true"></div><h3>Germania</h3><p>VORTYX AGENCY Germany</p><a class="btn primary" href="https://www.tiktok.com/t/ZSggE3nym/" target="_blank" rel="noopener noreferrer" data-ro="INVITAȚIE GERMANIA ↗" data-en="JOIN GERMANY ↗" data-de="DEUTSCHLAND BEITRETEN ↗">INVITAȚIE GERMANIA ↗</a></article>
+<article class="card country vx-country-card"><div class="vx-country-flag vx-ro" aria-hidden="true"></div><h3>România</h3><p>Invitație pentru creatorii din România.</p><a class="btn primary" href="https://www.tiktok.com/t/ZSqTWLUsm/" target="_blank" rel="noopener noreferrer" data-ro="INVITAȚIE ROMÂNIA ↗" data-en="JOIN ROMANIA ↗" data-de="RUMÄNIEN BEITRETEN ↗">INVITAȚIE ROMÂNIA ↗</a></article>
+<article class="card country vx-country-card"><div class="vx-country-flag vx-de" aria-hidden="true"></div><h3>Germania</h3><p>Invitație pentru creatorii din Germania.</p><a class="btn primary" href="https://www.tiktok.com/t/ZSggE3nym/" target="_blank" rel="noopener noreferrer" data-ro="INVITAȚIE GERMANIA ↗" data-en="JOIN GERMANY ↗" data-de="DEUTSCHLAND BEITRETEN ↗">INVITAȚIE GERMANIA ↗</a></article>
 </div></div></section>
 
 
@@ -1245,20 +1302,33 @@ async function vortyxAskAI(message) {
       <button id="vc-live-create" type="button">Creează Kit LIVE</button>
       <p id="vc-live-status" class="vc-status" role="status"></p><div id="vc-live-results" class="vc-live-results"></div>
      </details>
-     <details><summary>Generare AI din descriere</summary>
-      <p>Necesită serviciul Cloudflare și cotă disponibilă. Editorul local rămâne disponibil.</p>
-      <label for="vc-ai-prompt">Descriere AI</label><textarea id="vc-ai-prompt" maxlength="1500" placeholder="Descrie imaginea dorită…"></textarea>
+     <section class="vc-ai-panel" aria-labelledby="vc-ai-heading">
+      <div class="vc-eyebrow">AI · GENERARE FOTO</div>
+      <h4 id="vc-ai-heading">Creează o imagine din text</h4>
+      <p>Descrie subiectul, lumina și atmosfera. Formatul și culorile selectate mai sus sunt folosite la generare.</p>
+      <label for="vc-ai-style">Stil vizual</label>
+      <select id="vc-ai-style"><option value="cinematic">Cinematic</option><option value="photo">Fotografie realistă</option><option value="illustration">Ilustrație</option><option value="minimal">Minimalist</option></select>
+      <label for="vc-ai-prompt">Descriere AI</label>
+      <textarea id="vc-ai-prompt" maxlength="1300" placeholder="Exemplu: fundal violet și auriu, lumină cinematică, fără text…"></textarea>
       <button id="vc-ai" type="button">Generează cu AI</button>
-      <p id="vc-ai-status" class="vc-status" role="status"></p>
-     </details>
+      <p id="vc-ai-status" class="vc-status" role="status" aria-live="polite"></p>
+     </section>
     </div>
     <aside class="vc-preview" aria-label="Previzualizare imagini">
      <div class="vc-eyebrow">PREVIZUALIZARE</div>
-     <div class="vc-preview-stage"><canvas id="vc-canvas" aria-label="Previzualizare imagine"></canvas></div>
-     <div class="vc-actions"><a id="vc-save" href="#" download="vortyx-imagine.png" hidden>Descarcă PNG</a><button id="vc-add-canvas" type="button" disabled>Adaugă la GIF</button></div>
-     <p id="vc-image-status" class="vc-status" role="status"></p>
-     <img id="vc-ai-image" alt="Imagine generată cu AI" hidden>
-     <div class="vc-actions"><a id="vc-ai-save" download="vortyx-ai.jpg" hidden>Descarcă imaginea AI</a><button id="vc-add-ai" type="button" disabled>Adaugă la GIF</button></div>
+     <div class="vc-preview-tabs" aria-label="Alege previzualizarea">
+      <button id="vc-tab-local" type="button" aria-pressed="true">Design local</button>
+      <button id="vc-tab-ai" type="button" aria-pressed="false" disabled>Imagine AI</button>
+     </div>
+     <div id="vc-local-preview">
+      <div class="vc-preview-stage"><canvas id="vc-canvas" aria-label="Previzualizare imagine"></canvas></div>
+      <div class="vc-actions"><a id="vc-save" href="#" download="vortyx-imagine.png" hidden>Descarcă PNG</a><button id="vc-add-canvas" type="button" disabled>Adaugă la GIF</button></div>
+      <p id="vc-image-status" class="vc-status" role="status"></p>
+     </div>
+     <div id="vc-ai-preview" hidden>
+      <div class="vc-preview-stage"><img id="vc-ai-image" alt="Imagine generată cu AI" hidden></div>
+      <div class="vc-actions"><a id="vc-ai-save" download="vortyx-ai.png" hidden>Descarcă imaginea AI</a><button id="vc-add-ai" type="button" disabled>Adaugă la GIF</button></div>
+     </div>
     </aside>
    </article>
    <article class="vc-panel vc-gif-editor">
@@ -1323,6 +1393,14 @@ function vxGifBuilder(width,height,delayMs){
  const loadImage=src=>new Promise((resolve,reject)=>{
   const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error("Imaginea nu poate fi citită."));img.src=src;
  });
+ function previewMode(mode){
+  const ai=mode==="ai"&&Boolean(aiSource);
+  $("vc-local-preview").hidden=ai;$("vc-ai-preview").hidden=!ai;
+  $("vc-tab-local").setAttribute("aria-pressed",String(!ai));
+  $("vc-tab-ai").setAttribute("aria-pressed",String(ai));
+ }
+ $("vc-tab-local").onclick=()=>previewMode("local");
+ $("vc-tab-ai").onclick=()=>previewMode("ai");
  const blobOf=c=>new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error("Exportul nu a reușit.")),"image/png"));
  const cover=(ctx,img,w,h)=>{
   const scale=Math.max(w/img.naturalWidth,h/img.naturalHeight);
@@ -1379,7 +1457,7 @@ function vxGifBuilder(width,height,delayMs){
   }catch(e){status.textContent=e.message||"Imaginea nu a putut fi creată.";}
   finally{if(url)URL.revokeObjectURL(url);renderBusy=false;$("vc-render").disabled=false;}
  }
- $("vc-render").onclick=render;
+ $("vc-render").onclick=()=>{previewMode("local");render();};
  $("vc-save").onclick=async e=>{
   e.preventDefault();if(!rendered)return;
   try{const blob=await blobOf(canvas),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="vortyx-imagine.png";a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);}
@@ -1387,17 +1465,31 @@ function vxGifBuilder(width,height,delayMs){
  };
  $("vc-ai").onclick=async()=>{
   const prompt=$("vc-ai-prompt").value.trim(),status=$("vc-ai-status"),button=$("vc-ai");
-  if(!prompt){status.textContent="Scrie descrierea imaginii.";return;}
-  button.disabled=true;status.textContent="Generez imaginea AI…";
+  if(!prompt){status.textContent="Scrie descrierea imaginii."; $("vc-ai-prompt").focus();return;}
+  if(button.disabled)return;
+  const styles={cinematic:"cinematic lighting",photo:"realistic photography",illustration:"detailed illustration",minimal:"minimalist composition"};
+  const colors={violet:"royal violet and restrained gold",gold:"matte black and gold",blue:"neon blue"};
+  const format=$("vc-format").value,theme=$("vc-theme").value;
+  const framing=format==="story"?"vertical portrait composition":format==="cover"?"wide landscape composition":"square composition";
+  const request=prompt+". "+styles[$("vc-ai-style").value]+", "+colors[theme]+", "+framing+". Keep the main subject centered.";
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),150000);
+  button.disabled=true;button.textContent="Se generează…";status.textContent="Generez imaginea AI. Poate dura câteva zeci de secunde.";
   try{
-   const response=await fetch("https://vortyx-ai-engine-2026.aquarium-reef12.workers.dev/api/image-create",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});
+   const response=await fetch("https://vortyx-ai-engine-2026.aquarium-reef12.workers.dev/api/image-create",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:request.slice(0,1500)}),signal:controller.signal});
    let result;try{result=await response.json();}catch{throw Error("Serviciul foto a returnat un răspuns nevalid ("+response.status+").");}
-   if(response.status===429)throw Error("Cota Cloudflare este epuizată. Editorul local rămâne disponibil.");
    if(!response.ok||!result.ok||!/^data:image\/(?:jpeg|png|webp);base64,/i.test(result.image||""))throw Error(result.error||"Generarea AI a eșuat.");
-   await loadImage(result.image);aiSource=result.image;$("vc-ai-image").src=aiSource;$("vc-ai-image").hidden=false;
-   $("vc-ai-save").href=aiSource;$("vc-ai-save").hidden=false;$("vc-add-ai").disabled=false;status.textContent="Imaginea AI este gata.";
-  }catch(e){status.textContent=e instanceof TypeError?"Serviciul foto nu poate fi contactat.":e.message;}
-  finally{button.disabled=false;}
+   const image=await loadImage(result.image);
+   const output=document.createElement("canvas");
+   const [w,h]=format==="story"?[1080,1920]:format==="cover"?[1280,720]:[1080,1080];
+   output.width=w;output.height=h;cover(output.getContext("2d"),image,w,h);
+   aiSource=output.toDataURL("image/png");
+   $("vc-ai-image").src=aiSource;$("vc-ai-image").hidden=false;
+   $("vc-ai-save").href=aiSource;$("vc-ai-save").hidden=false;$("vc-add-ai").disabled=false;
+   $("vc-tab-ai").disabled=false;previewMode("ai");
+   status.textContent="Imaginea AI este gata. Este adaptată formatului selectat și poate fi descărcată ca PNG.";
+   if(matchMedia("(max-width:760px)").matches)$("vc-ai-preview").scrollIntoView({block:"nearest",behavior:"smooth"});
+  }catch(e){status.textContent=e.name==="AbortError"?"Generarea a durat prea mult. Încearcă din nou.":e instanceof TypeError?"Serviciul foto nu poate fi contactat. Încearcă din nou.":e.message;}
+  finally{clearTimeout(timer);button.disabled=false;button.textContent="Generează cu AI";}
  };
  function clearGif(){
   if(gifUrl)URL.revokeObjectURL(gifUrl);gifUrl="";
@@ -1797,6 +1889,10 @@ async function vxGenerateText(){
    if(item.description)body.append(el("p","",item.description));
    if(item.goalTarget>0){const units={diamonds:"diamante",liveDays:"zile LIVE",activeCreators:"creatori activi"};body.append(el("p","","Obiectiv · "+Number(item.goalTarget).toLocaleString("ro-RO")+" "+(units[item.goalMetric]||"")));}
    if(item.result)body.append(el("p","","Rezultat · "+item.result));
+   if(item.status==="published")body.append(el("p","vx-live-state","● Publicat"));
+   if(item.status!=="cancelled"){
+    const link=el("a","vx-live-join","Înscriere creator →");link.href="#join";body.append(link);
+   }
    card.append(cover,body);host.append(card);
   }
  }
