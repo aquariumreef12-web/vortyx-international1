@@ -1829,8 +1829,7 @@ function vxGifBuilder(width,height,delayMs){
 <section id="vx-news"><div class="container"><div class="vx-kicker">VORTYX NEWS</div><h2 class="section-title">Newsroom</h2>
 <p class="section-sub">Noutățile oficiale vor fi publicate după verificarea sursei. Nu afișăm știri sau statistici inventate.</p>
 <div class="vx-premium-grid"><article class="vx-premium-card"><h3>OFFICIAL UPDATES</h3><p>VORTYX AGENCY announcements and verified creator updates.</p></article><article class="vx-premium-card"><h3>CREATOR EDUCATION</h3><p>Practical guidance for safer, stronger LIVE communities.</p></article></div></div></section>
-<section class="vx-premium" id="vx-testimonials"><div class="container"><div class="vx-kicker">COMMUNITY VOICES</div><h2 class="section-title">Experiențe reale. Voci autentice.</h2>
-<p class="section-sub">Publicăm testimoniale numai cu acordul creatorilor și cu declarații verificate.</p><p class="vx-coming" style="text-align:center">CREATOR STORIES · COMING SOON</p></div></section>
+
 <style id="vx-consent-style">.vx-consent{display:flex;align-items:flex-start;gap:10px;margin:18px 0;color:#c8bfd4;font-size:13px;line-height:1.55}.vx-consent input{margin-top:3px;accent-color:#a855f7;flex:0 0 auto;width:17px;height:17px}.vx-consent a{color:#d7b8ff;text-decoration:underline}</style>
 <section id="vx-apply"><div class="container"><div class="vx-kicker">START YOUR VORTYX JOURNEY</div><h2 class="section-title">Aplică pentru VORTYX</h2>
 <p class="section-sub">Trimite datele tale. Cererea ajunge în sistemul agenției pentru analiză.</p>
@@ -1860,9 +1859,9 @@ function vxGifBuilder(width,height,delayMs){
   <p>BEYOND LIMITS · CREATOR NETWORK</p>
   <p>© 2026 VORTYX AGENCY</p>
   <div class="legal-links">
-    <a href="terms.html">Terms of Service</a>
+    <a href="terms.html">Termeni de utilizare</a>
     <span>|</span>
-    <a href="privacy.html">Privacy Policy</a>
+    <a href="privacy.html">Politica de confidențialitate</a>
   </div>
 </footer>
 
@@ -2056,6 +2055,10 @@ async function vxGenerateText(){
   const username=String(data.get("tiktok_username")||"").trim().replace(/^@/,"");
   const payload={full_name:String(data.get("full_name")||"").trim(),tiktok_username:username,tiktok_url:String(data.get("tiktok_url")||"").trim()||("https://www.tiktok.com/@"+username),whatsapp:String(data.get("whatsapp")||"").trim()||null,country_code:String(data.get("country_code")||"RO"),application_type:String(data.get("application_type")||"creator"),language:String(data.get("language")||"ro"),status:"new",contact_consent:data.get("contact_consent")==="yes",contact_consent_version:"2026-12-31-v1"};
   if(!payload.full_name||username.length<2){status.textContent="Verifică numele și username-ul TikTok.";return;}
+   if(!/^[A-Za-z0-9._]{2,24}$/.test(username)){status.textContent="Username-ul TikTok trebuie să aibă 2–24 de caractere: litere, cifre, punct sau underscore.";return;}
+   if(!payload.contact_consent){status.textContent="Este necesar acordul pentru a fi contactat(ă) în legătură cu solicitarea.";return;}
+   try{const profile=new URL(payload.tiktok_url);if(!/(^|\.)tiktok\.com$/i.test(profile.hostname)||!profile.pathname.startsWith("/@"))throw new Error("invalid");}
+   catch{status.textContent="Introdu un link valid către profilul tău TikTok.";return;}
   const button=form.querySelector('button[type="submit"]');button.disabled=true;status.textContent="Se trimite aplicația...";
   try{const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","apikey":publishableKey,"Authorization":"Bearer "+publishableKey,"Prefer":"return=minimal"},body:JSON.stringify(payload)});
    if(!response.ok){const detail=await response.text();throw new Error(detail||"HTTP "+response.status);}
