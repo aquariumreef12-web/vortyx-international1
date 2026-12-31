@@ -1060,7 +1060,7 @@ async function vortyxAskAI(message) {
     <img id="vx-image-result" alt="Created image" style="width:100%;max-width:560px;border-radius:14px">
     <p><a id="vx-image-download" download="vortyx-creation.png">DOWNLOAD IMAGE</a></p>
   </div>
-<div class="vx-media-box"><h4>Lot foto AI</h4><p class="vx-media-help">Folosește descrierea și formatul de mai sus. Se pot solicita până la 90 de poze într-un lot. Limitele și costurile depind de serviciul AI.</p><label for="vx-batch-count">Număr poze</label><input id="vx-batch-count" type="number" min="1" max="90" value="10"><div class="vx-media-actions"><button type="button" id="vx-batch-start">Generează lotul</button><button type="button" id="vx-batch-stop" disabled>Oprește</button></div><p id="vx-batch-status" class="vx-media-status" aria-live="polite"></p><div id="vx-batch-list" class="vx-media-grid"></div></div>
+<div class="vx-media-box"><h4>Lot foto AI</h4><p class="vx-media-help">Folosește descrierea și formatul de mai sus. Se pot solicita până la 90 de poze într-un lot. Cererile sunt trimise pe rând. Poți pune lotul pe pauză și îl poți relua cât timp pagina rămâne deschisă. Limitele și costurile depind de Agnes.</p><label for="vx-batch-count">Număr poze</label><input id="vx-batch-count" type="number" min="1" max="90" value="90"><div class="vx-media-actions"><button type="button" id="vx-batch-start">Generează lotul</button><button type="button" id="vx-batch-resume" disabled>Reia</button><button type="button" id="vx-batch-stop" disabled>Oprește</button></div><p id="vx-batch-status" class="vx-media-status" aria-live="polite"></p><div id="vx-batch-list" class="vx-media-grid"></div></div>
 </article>
 
 <article class="vx-card"><h3>GIF animat</h3><p>Combină poze încărcate sau generate într-o animație GIF care se repetă.</p><label for="vx-gif-upload">Încarcă imagini</label><input id="vx-gif-upload" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple><div class="vx-media-actions"><button type="button" id="vx-gif-last">Adaugă ultima poză</button><button type="button" id="vx-gif-clear">Golește cadrele</button></div><p id="vx-gif-count" class="vx-media-help">0 / 90 cadre</p><div id="vx-gif-frames" class="vx-media-grid"></div><label for="vx-gif-ratio">Format</label><select id="vx-gif-ratio"><option value="square">Pătrat</option><option value="portrait">Portret</option><option value="wide">Lat</option></select><label for="vx-gif-delay">Durata unui cadru</label><select id="vx-gif-delay"><option value="100">0,1 secunde</option><option value="160" selected>0,16 secunde</option><option value="250">0,25 secunde</option><option value="500">0,5 secunde</option><option value="1000">1 secundă</option></select><button type="button" id="vx-gif-generate">Creează GIF</button><p id="vx-gif-status" class="vx-media-status" aria-live="polite"></p><img id="vx-gif-preview" class="vx-media-result" alt="Previzualizare GIF" hidden><p><a id="vx-gif-download" download="vortyx-animatie.gif" hidden>Descarcă GIF</a></p></article>
@@ -1180,28 +1180,57 @@ function vxMediaBoot(){
   batchList.appendChild(item);
  }
  $("vx-batch-stop").onclick=()=>{stop=true;batchStatus.textContent="Oprire după cererea curentă.";};
- $("vx-batch-start").onclick=async()=>{
-  if(running)return;
-  const prompt=$("vx-image-prompt").value.trim(),n=Number($("vx-batch-count").value),size=$("vx-image-size").value;
-  if(!prompt||!Number.isInteger(n)||n<1||n>90){batchStatus.textContent="Completează descrierea foto și alege 1–90 imagini.";return;}
-  if($("vx-image-submit").disabled){batchStatus.textContent="Așteaptă generarea foto curentă.";return;}
-  if(!confirm("Generezi "+n+" imagini? Serviciul AI poate percepe costuri pentru fiecare cerere."))return;
-  running=true;stop=false;$("vx-batch-start").disabled=true;$("vx-image-submit").disabled=true;$("vx-batch-stop").disabled=false;
-  batchList.replaceChildren();let done=0;
+async function vxRunPhotoQueue(queue,hooks){
+ while(queue.done<queue.total){
+  if(hooks.shouldStop())return {reason:"paused"};
+  const delay=Math.max(0,queue.nextAt-Date.now());
+  if(delay){hooks.status("Aștept "+Math.ceil(delay/1000)+" secunde înainte de următoarea cerere.");await hooks.wait(delay);}
+  if(hooks.shouldStop())return {reason:"paused"};
+  hooks.status("Generez "+(queue.done+1)+" din "+queue.total+"…");
+  let response;
+  try{response=await hooks.request(queue.done+1,queue.total);}catch{return {reason:"error",message:"Conexiunea a eșuat. Cererea poate fi încă în procesare."};}
+  if(response.status===429){
+   queue.nextAt=Date.now()+Math.max(60000,response.retryMs||0);
+   return {reason:"limit",message:"Serviciul a atins limita. Poți relua după perioada de așteptare indicată de serviciu."};
+  }
+  if(!response.ok||!response.image)return {reason:"error",message:response.error||"Imaginea nu a fost returnată."};
+  const index=queue.done+1;queue.done=index;queue.nextAt=Date.now()+12500;
+  hooks.image(response.image,index);
+ }
+ return {reason:"complete"};
+}
+ let queue90=null;
+ const resume90=$("vx-batch-resume");
+ async function run90(){
+  running=true;stop=false;$("vx-batch-start").disabled=true;$("vx-image-submit").disabled=true;$("vx-batch-stop").disabled=false;resume90.disabled=true;
   try{
-   for(let i=0;i<n&&!stop;i++){
-    batchStatus.textContent="Generez "+(i+1)+" din "+n+"…";
-    const response=await fetch(api+"/api/image-create",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:prompt+"\nVariation "+(i+1)+" of "+n+".",size})});
-    if(response.status===429)throw Error("Serviciul foto a atins limita de solicitări. Lotul s-a oprit.");
-    if(response.status===402)throw Error("Cota sau soldul serviciului foto nu permite continuarea.");
-    const result=await response.json();
-    if(!response.ok||!result.ok||typeof result.image!=="string"||!result.image)throw Error(result.error||"Generarea a eșuat.");
-    showImage(result.image,i+1);done++;
-    if(i+1<n&&!stop)await new Promise(r=>setTimeout(r,1500));
-   }
-   batchStatus.textContent=(stop?"Oprit. ":"Gata. ")+done+" / "+n+" imagini.";
-  }catch(e){batchStatus.textContent=done+" / "+n+" imagini. "+(e.message||"Serviciu indisponibil.");}
-  finally{running=false;$("vx-batch-start").disabled=false;$("vx-image-submit").disabled=false;$("vx-batch-stop").disabled=true;}
+   const outcome=await vxRunPhotoQueue(queue90,{
+    shouldStop:()=>stop,status:s=>{batchStatus.textContent=queue90.done+" / "+queue90.total+" · "+s;},
+    wait:async ms=>{const end=Date.now()+ms;while(!stop&&Date.now()<end)await new Promise(r=>setTimeout(r,Math.min(500,end-Date.now())));},
+    request:async(i,n)=>{
+     const response=await fetch(api+"/api/image-create",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:queue90.prompt+"\nVariation "+i+" of "+n+".",size:queue90.size})});
+     const retry=response.headers.get("Retry-After");
+     const retryMs=retry?(Number.isFinite(Number(retry))?Number(retry)*1000:Math.max(0,Date.parse(retry)-Date.now())):0;
+     let data={};try{data=await response.json();}catch{}
+     return {ok:response.ok&&data.ok,status:response.status,image:data.image,error:data.error,retryMs:Number.isFinite(retryMs)?retryMs:0};
+    },
+    image:(src,i)=>{let display=src;try{if(src.startsWith("data:image/")){const parts=src.split(","),mime=parts[0].match(/data:([^;]+)/)[1],raw=atob(parts[1]),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));display=URL.createObjectURL(new Blob([bytes],{type:mime}));}}catch{}showImage(display,i);}
+   });
+   batchStatus.textContent=queue90.done+" / "+queue90.total+" · "+(outcome.reason==="complete"?"Lot terminat.":outcome.reason==="paused"?"Lot pus pe pauză.":outcome.message);
+  }catch(e){batchStatus.textContent="Lot întrerupt: "+(e.message||"eroare.");}
+  finally{running=false;$("vx-batch-start").disabled=false;$("vx-image-submit").disabled=false;$("vx-batch-stop").disabled=true;resume90.disabled=!queue90||queue90.done>=queue90.total;}
+ }
+ $("vx-batch-start").onclick=async()=>{
+  if(running||$("vx-image-submit").disabled)return;
+  const prompt=$("vx-image-prompt").value.trim(),total=Number($("vx-batch-count").value),size=$("vx-image-size").value;
+  if(!prompt||!Number.isInteger(total)||total<1||total>90){batchStatus.textContent="Scrie descrierea și alege 1–90 de poze.";return;}
+  if(!confirm("Generezi "+total+" poze? Serviciul poate percepe costuri. Un lot anterior din pagină va fi înlocuit."))return;
+  queue90={prompt,total,size,done:0,nextAt:0};batchList.replaceChildren();await run90();
+ };
+ resume90.onclick=async()=>{
+  if(running||!queue90||queue90.done>=queue90.total)return;
+  if(!confirm("Reiei cele "+(queue90.total-queue90.done)+" poze rămase? O cerere anterioară poate fi încă procesată."))return;
+  await run90();
  };
  function loadImage(src){return new Promise((resolve,reject)=>{
   const img=new Image();if(/^https?:/i.test(src))img.crossOrigin="anonymous";
