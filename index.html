@@ -1055,7 +1055,7 @@ async function vortyxAskAI(message) {
   <select id="vx-image-size" hidden style="display:none"><option value="square">Square post</option><option value="portrait">Portrait</option><option value="story">Story / TikTok</option><option value="landscape">Landscape</option></select>
   <p>Formatul imaginii este stabilit de model. Studio foto din text.</p><label for="vx-image-upload" hidden>Photo to edit (optional)</label>
   <input id="vx-image-upload" hidden disabled type="file" accept="image/png,image/jpeg,image/webp">
-  <button id="vx-image-submit" type="button">GENEREAZĂ IMAGINE</button>
+  <button id="vx-image-submit" type="button">GENEREAZĂ IMAGINE</button><button id="vx-photo-check" type="button">Verifică serviciul foto</button>
   <div id="vx-image-output" style="display:none;margin-top:16px;text-align:center">
     <img id="vx-image-result" alt="Created image" style="width:100%;max-width:560px;border-radius:14px">
     <p><a id="vx-image-download" download="vortyx-creation.jpg">DOWNLOAD IMAGE</a></p>
@@ -1091,24 +1091,30 @@ Choose a tool and describe what you need.
 (()=>{
   const api="https://vortyx-ai-engine-2026.aquarium-reef12.workers.dev";
   const button=document.getElementById("vx-image-submit");if(!button)return;
-  const photoToDataUrl=file=>new Promise((resolve,reject)=>{
-    const objectUrl=URL.createObjectURL(file),img=new Image();
-    img.onload=()=>{const scale=Math.min(1,512/Math.max(img.naturalWidth,img.naturalHeight));const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(objectUrl);resolve(canvas.toDataURL("image/jpeg",.82));};
-    img.onerror=()=>{URL.revokeObjectURL(objectUrl);reject(new Error("Could not read the selected photo."));};img.src=objectUrl;
+  const status=document.getElementById("vx-studio-status");
+  const check=document.getElementById("vx-photo-check");
+  check.addEventListener("click",async()=>{
+    check.disabled=true;status.textContent="Verific serviciul foto…";
+    try{
+      const response=await fetch(api+"/api/image-create",{method:"GET",cache:"no-store"});
+      let data;try{data=await response.json();}catch{throw Error("Serviciul a returnat un răspuns nevalid (HTTP "+response.status+").");}
+      if(!response.ok||data.version!=="vortyx-photo-2")throw Error("Workerul foto nou nu este disponibil la adresa site-ului.");
+      status.textContent=data.available?"Versiunea foto este disponibilă. Apasă Generează pentru un test real.":"Serviciul de generare foto nu este disponibil în Worker.";
+    }catch(error){status.textContent=error instanceof TypeError?"Site-ul nu a putut contacta serviciul foto.":error.message;}
+    finally{check.disabled=false;}
   });
   button.addEventListener("click",async()=>{
-    const prompt=document.getElementById("vx-image-prompt").value.trim(),file=document.getElementById("vx-image-upload").files[0],status=document.getElementById("vx-studio-status");
-    if(!prompt){status.textContent="Describe the image or photo change first.";return;}
-    button.disabled=true;status.textContent="Creating image… this can take a little while.";
+    const prompt=document.getElementById("vx-image-prompt").value.trim();
+    if(!prompt){status.textContent="Scrie o descriere a imaginii.";return;}
+    button.disabled=true;status.textContent="Generez imaginea…";
     try{
-      const image=file?await photoToDataUrl(file):undefined;
-      const response=await fetch(api+"/api/image-create",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt,image,size:document.getElementById("vx-image-size").value})});
-      if(response.status===429)throw new Error("Serviciul foto a atins limita de solicitări. Încearcă mai târziu.");
-      if(response.status===402)throw new Error("Serviciul foto a refuzat cererea din cauza cotei sau soldului.");
-      let result;try{result=await response.json();}catch{throw new Error("Serviciul foto a returnat un răspuns nevalid (HTTP "+response.status+").");}
-      if(!response.ok||!result.ok||!result.image)throw new Error(result.error||"Imaginea nu a putut fi generată.");
-      const img=document.getElementById("vx-image-result"),link=document.getElementById("vx-image-download");img.src=result.image;link.href=result.image;document.getElementById("vx-image-output").style.display="block";status.textContent="Your image is ready. Download it or create another version.";
-    }catch(error){status.textContent=error.message||"Image studio is temporarily unavailable.";}finally{button.disabled=false;}
+      const response=await fetch(api+"/api/image-create",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});
+      let result;try{result=await response.json();}catch{throw Error("Serviciul foto a returnat un răspuns nevalid (HTTP "+response.status+").");}
+      if(!response.ok||!result.ok||!result.image)throw Error(result.error||("Generarea a eșuat (HTTP "+response.status+")."));
+      const img=document.getElementById("vx-image-result"),link=document.getElementById("vx-image-download");
+      img.src=result.image;link.href=result.image;document.getElementById("vx-image-output").style.display="block";status.textContent="Imaginea este gata.";
+    }catch(error){status.textContent=error instanceof TypeError?"Site-ul nu a putut contacta serviciul foto.":error.message;}
+    finally{button.disabled=false;}
   });
 })();
 </script>
