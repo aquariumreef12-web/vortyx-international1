@@ -618,13 +618,14 @@ document.addEventListener("DOMContentLoaded",()=>{
     </div>
   </div>
 </section>
+<style id="vx-creator-filter-style">.vx-creator-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:0 auto 24px}.vx-creator-filters button{border:1px solid #624b80;background:#17121f;color:#e8def6;border-radius:999px;padding:10px 16px;font:600 13px Inter,sans-serif;cursor:pointer}.vx-creator-filters button:hover,.vx-creator-filters button.is-active{background:#59358a;border-color:#c3a0f1;color:#fff}#vx-creators .vx-creator-card[hidden]{display:none!important}</style>
 <!-- FEATURED CREATOR GALLERY -->
 <section id="creators">
   <div class="container">
     <div class="creator-eyebrow">VORTYX TALENT</div>
     <h2 class="section-title" data-ro="CREATORI ÎN PRIM-PLAN" data-en="FEATURED CREATORS" data-de="CREATOR IM FOKUS">CREATORI ÎN PRIM-PLAN</h2>
     <p class="section-sub" data-ro="Creatorii care duc energia VORTYX mai departe. O selecție a celor mai activi membri ai comunității." data-en="Meet the creators shaping the VORTYX community. A curated showcase of our most active talent." data-de="Lerne die Creator kennen, die die VORTYX-Community prägen. Eine Auswahl unserer aktivsten Talente.">Creatorii care duc energia VORTYX mai departe. O selecție a celor mai activi membri ai comunității.</p>
-    <div id="vx-creators" class="cards"></div>
+    <div class="vx-creator-filters" role="group" aria-label="Filtrează creatorii"><button type="button" class="is-active" data-vx-filter="all" aria-pressed="true">Toți creatorii</button><button type="button" data-vx-filter="gaming" aria-pressed="false">Gaming</button><button type="button" data-vx-filter="rising" aria-pressed="false">Rising Stars</button><button type="button" data-vx-filter="live" aria-pressed="false">LIVE</button></div><div id="vx-creators" class="cards"></div>
   </div>
 </section>
 
@@ -930,13 +931,15 @@ const creators=isFeaturedList
         const key=String(c.username||c.profile||c.name||"").trim().toLowerCase().replace(/^@/,"");
         if(!key||seenFeatured.has(key))return false;
         seenFeatured.add(key);return true;
-      }).slice(0,3);
+      }).slice(0,isFeaturedList?100:3);
       topCreators.forEach((c,index) => {
         const username=String(c.username||"").replace(/^@/,"").trim();
         const creatorName=String(c.name||username||"").trim();
         if(!creatorName)return;
         const item=document.createElement("article");
         item.className="card vx-creator-card";
+        const categoryText=[c.category,c.niche,c.contentType,c.activityHighlight,c.description,Array.isArray(c.tags)?c.tags.join(" "):c.tags,c.status].filter(Boolean).join(" ").toLowerCase();
+        item.dataset.vxCategory=/gaming|game|esport|battle/.test(categoryText)?"gaming":/rising|emerging|new creator|star/.test(categoryText)?"rising":/live|activ/.test(categoryText)?"live":"other";
 
         const photoWrap=document.createElement("div");
         photoWrap.className="vx-creator-photo";
@@ -989,6 +992,8 @@ const creators=isFeaturedList
         item.appendChild(copy);creatorsBox.appendChild(item);
       });
     }
+    const filterBar=document.querySelector(".vx-creator-filters");
+    if(filterBar&&!filterBar.dataset.bound){filterBar.dataset.bound="1";filterBar.addEventListener("click",event=>{const button=event.target.closest("[data-vx-filter]");if(!button)return;const filter=button.dataset.vxFilter;filterBar.querySelectorAll("[data-vx-filter]").forEach(b=>{const active=b===button;b.classList.toggle("is-active",active);b.setAttribute("aria-pressed",String(active));});creatorsBox?.querySelectorAll(".vx-creator-card").forEach(card=>{card.hidden=filter!=="all"&&card.dataset.vxCategory!==filter;});});}
 
     if (videosBox) {
       videosBox.innerHTML = "";
@@ -1741,6 +1746,7 @@ function vxGifBuilder(width,height,delayMs){
 <div class="vx-premium-grid"><article class="vx-premium-card"><h3>OFFICIAL UPDATES</h3><p>VORTYX AGENCY announcements and verified creator updates.</p></article><article class="vx-premium-card"><h3>CREATOR EDUCATION</h3><p>Practical guidance for safer, stronger LIVE communities.</p></article></div></div></section>
 <section class="vx-premium" id="vx-testimonials"><div class="container"><div class="vx-kicker">COMMUNITY VOICES</div><h2 class="section-title">Experiențe reale. Voci autentice.</h2>
 <p class="section-sub">Publicăm testimoniale numai cu acordul creatorilor și cu declarații verificate.</p><p class="vx-coming" style="text-align:center">CREATOR STORIES · COMING SOON</p></div></section>
+<style id="vx-consent-style">.vx-consent{display:flex;align-items:flex-start;gap:10px;margin:18px 0;color:#c8bfd4;font-size:13px;line-height:1.55}.vx-consent input{margin-top:3px;accent-color:#a855f7;flex:0 0 auto;width:17px;height:17px}.vx-consent a{color:#d7b8ff;text-decoration:underline}</style>
 <section id="vx-apply"><div class="container"><div class="vx-kicker">START YOUR VORTYX JOURNEY</div><h2 class="section-title">Aplică pentru VORTYX</h2>
 <p class="section-sub">Trimite datele tale. Cererea ajunge în sistemul agenției pentru analiză.</p>
 <form class="vx-form" id="vx-public-application"><div class="vx-form-grid">
@@ -1752,7 +1758,7 @@ function vxGifBuilder(width,height,delayMs){
 <label>Tip solicitare<select name="application_type" required><option value="creator">Creator</option><option value="manager">Manager / Agent</option></select></label>
 <label class="vx-full">Limba preferată<select name="language"><option value="ro">Română</option><option value="en">English</option><option value="de">Deutsch</option><option value="it">Italiano</option></select></label>
 <label class="vx-full" style="position:absolute;left:-10000px" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-</div><p style="font-size:12px;color:#b8adbf;line-height:1.6">Prin trimitere, confirmi că datele sunt corecte și accepți să fii contactat(ă) de VORTYX în legătură cu această solicitare.</p>
+</div><label class="vx-consent"><input type="checkbox" name="contact_consent" value="yes" required><span>Confirm că datele sunt corecte și sunt de acord să fiu contactat(ă) de VORTYX pentru această solicitare. Am citit <a href="privacy.html" target="_blank" rel="noopener">Politica de confidențialitate</a>.</span></label>
 <button class="vx-submit" type="submit">TRIMITE APLICAȚIA</button><div class="vx-form-status" id="vx-application-status" role="status" aria-live="polite"></div></form></div></section>
 <section class="vx-premium" id="vx-faq"><div class="container vx-faq"><div class="vx-kicker">HELP CENTER</div><h2 class="section-title">FAQ</h2>
 <details><summary>Cum pot deveni creator VORTYX?</summary><p>Completează formularul de aplicare. Echipa va analiza solicitarea și te va contacta.</p></details>
