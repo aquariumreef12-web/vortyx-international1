@@ -323,6 +323,8 @@ footer{
 .vc-frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}.vc-frame{min-width:0;background:#100c19;border:1px solid #503567;border-radius:9px;padding:5px}.vc-frame img{display:block;width:100%;height:72px;object-fit:cover;border-radius:5px}.vc-frame button{font-size:11px;padding:4px 6px;margin:4px 2px 0 0}
 @media(max-width:760px){.vc-grid{grid-template-columns:1fr}.vc-studio{padding:38px 14px}}
 </style>
+<style id="vc-live-style">.vc-live-kit{padding:16px!important;border:1px solid #aa7bd4!important;border-radius:14px;background:linear-gradient(140deg,#2c1840,#140e21)}.vc-live-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.vc-live-item{min-width:0;padding:9px;border:1px solid #65477d;border-radius:10px;background:#110c1b}.vc-live-item img{width:100%;height:130px;object-fit:contain;display:block;margin:0 0 8px}.vc-live-item strong{display:block;color:#e9d8b3;font-size:12px}.vc-live-item a,.vc-live-item button{font-size:11px!important;padding:7px!important;margin-top:6px!important}</style>
+
 </head>
 
 <body>
@@ -1054,6 +1056,16 @@ async function vortyxAskAI(message) {
     <canvas id="vc-canvas" aria-label="Previzualizare imagine"></canvas>
     <div class="vc-actions"><a id="vc-save" href="#" download="vortyx-imagine.png" hidden>Descarcă PNG</a><button id="vc-add-canvas" type="button" disabled>Adaugă la GIF</button></div>
     <p id="vc-image-status" class="vc-status" role="status"></p>
+    <details class="vc-live-kit" open><summary>Kit LIVE personalizat</summary>
+     <p>Creează trei materiale PNG pentru anunțul tău LIVE. Funcționează local, fără cotă AI.</p>
+     <label for="vc-live-name">Nume creator</label><input id="vc-live-name" maxlength="60" placeholder="Numele creatorului">
+     <label for="vc-live-handle">Nume TikTok</label><input id="vc-live-handle" maxlength="40" placeholder="@creator">
+     <label for="vc-live-time">Data și ora LIVE</label><input id="vc-live-time" type="datetime-local">
+     <label for="vc-live-topic">Tema LIVE</label><input id="vc-live-topic" maxlength="65" placeholder="De exemplu, sesiune Q&amp;A">
+     <p>Folosește culorile și fotografia de fundal opțională selectate mai sus.</p>
+     <button id="vc-live-create" type="button">Creează Kit LIVE</button>
+     <p id="vc-live-status" class="vc-status" role="status"></p><div id="vc-live-results" class="vc-live-results"></div>
+    </details>
     <details><summary>Generează o imagine AI din descriere</summary>
      <p>Necesită serviciul Cloudflare și cotă disponibilă. Editorul de mai sus funcționează local.</p>
      <label for="vc-ai-prompt">Descriere AI</label><textarea id="vc-ai-prompt" maxlength="1500" placeholder="Descrie imaginea dorită…"></textarea>
@@ -1136,11 +1148,11 @@ function vxGifBuilder(width,height,delayMs){
   }
   if(line)lines.push(line);return lines;
  }
- function drawDesign(bg){
-  const format=$("vc-format").value;
+ function drawDesign(bg,options={},target=canvas){
+  const format=options.format||$("vc-format").value;
   const [w,h]=format==="story"?[1080,1920]:format==="cover"?[1280,720]:[1080,1080];
-  canvas.width=w;canvas.height=h;
-  const ctx=canvas.getContext("2d"),p=palettes[$("vc-theme").value]||palettes.violet;
+  target.width=w;target.height=h;
+  const ctx=target.getContext("2d"),p=palettes[options.theme||$("vc-theme").value]||palettes.violet;
   const grad=ctx.createLinearGradient(0,0,w,h);grad.addColorStop(0,p[0]);grad.addColorStop(.55,p[1]);grad.addColorStop(1,p[0]);
   ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
   if(bg){cover(ctx,bg,w,h);const shade=ctx.createLinearGradient(0,0,0,h);shade.addColorStop(0,"rgba(0,0,0,.2)");shade.addColorStop(1,"rgba(0,0,0,.82)");ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);}
@@ -1156,7 +1168,8 @@ function vxGifBuilder(width,height,delayMs){
   ctx.strokeRect(margin*.48,margin*.48,w-margin*.96,h-margin*.96);ctx.globalAlpha=1;
   ctx.textAlign="left";ctx.textBaseline="top";ctx.fillStyle=p[3];
   ctx.font="700 "+Math.round(w*.027)+"px Arial";ctx.fillText("VORTYX  /  CREATOR STUDIO",margin,margin, w-margin*2);
-  const title=$("vc-title").value.trim()||"VORTYX CREATOR",sub=$("vc-subtitle").value.trim();
+  if(options.live){ctx.fillStyle=p[3];ctx.textAlign="right";ctx.font="800 "+Math.round(w*.045)+"px Arial";ctx.fillText("● LIVE",w-margin,margin);ctx.textAlign="left";}
+  const title=options.title||$("vc-title").value.trim()||"VORTYX CREATOR",sub=options.subtitle||$("vc-subtitle").value.trim();
   let size=Math.round(Math.min(w*.10,h*.16)),lines;
   do{ctx.font="800 "+size+"px Arial";lines=wrap(ctx,title,w-margin*2);if(lines.length*size*1.12<=h*.34&&lines.every(l=>ctx.measureText(l).width<=w-margin*2))break;size-=2;}while(size>18);
   const lineHeight=size*1.12,top=h*.76-lines.length*lineHeight;
@@ -1164,7 +1177,7 @@ function vxGifBuilder(width,height,delayMs){
   lines.forEach((line,i)=>ctx.fillText(line,margin,top+i*lineHeight,w-margin*2));ctx.shadowBlur=0;
   ctx.fillStyle=p[3];ctx.fillRect(margin,h*.78,w*.14,Math.max(3,h*.003));
   ctx.fillStyle="#ffffff";ctx.font="600 "+Math.round(w*.033)+"px Arial";ctx.fillText(sub,margin,h*.82,w-margin*2);
-  ctx.fillStyle=p[3];ctx.font="700 "+Math.round(w*.019)+"px Arial";ctx.fillText("BEYOND LIMITS",margin,h-margin*1.3);
+  ctx.fillStyle=p[3];ctx.font="700 "+Math.round(w*.019)+"px Arial";ctx.fillText(options.footer||"BEYOND LIMITS",margin,h-margin*1.3,w-margin*2);
  }
  async function render(){
   if(renderBusy)return;renderBusy=true;$("vc-render").disabled=true;
@@ -1250,6 +1263,35 @@ function vxGifBuilder(width,height,delayMs){
    $("vc-gif-save").href=gifUrl;$("vc-gif-save").hidden=false;status.textContent="GIF-ul este gata.";
   }catch(e){status.textContent=e.message||"GIF-ul nu a putut fi creat.";}
   finally{gifBusy=false;button.disabled=false;$("vc-clear").disabled=false;$("vc-frames-upload").disabled=false;$("vc-frame-list").inert=false;}
+ };
+ const liveUrls=[];
+ $("vc-live-create").onclick=async()=>{
+  const name=$("vc-live-name").value.trim(),rawHandle=$("vc-live-handle").value.trim().replace(/^@+/,""),time=$("vc-live-time").value,topic=$("vc-live-topic").value.trim();
+  const status=$("vc-live-status"),button=$("vc-live-create"),results=$("vc-live-results"),date=new Date(time);
+  if(!name||!time||Number.isNaN(date.getTime())){status.textContent="Completează numele și data cu ora LIVE.";return;}
+  const when=new Intl.DateTimeFormat("ro-RO",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}).format(date);
+  const file=$("vc-background").files[0],theme=$("vc-theme").value,staged=[];let source="";
+  button.disabled=true;status.textContent="Pregătesc cele trei materiale LIVE…";
+  try{
+   let bg=null;if(file){source=URL.createObjectURL(file);bg=await loadImage(source);}
+   const formats=[["cover","Copertă 16:9"],["story","Anunț vertical 9:16"],["post","Postare 1:1"]];
+   for(const [format,label] of formats){
+    const target=document.createElement("canvas");
+    drawDesign(bg,{format,theme,live:true,title:name,subtitle:(topic?topic+" · ":"")+when,footer:rawHandle?"@"+rawHandle:"VORTYX · LIVE"},target);
+    staged.push({format,label,blob:await blobOf(target)});
+   }
+   results.replaceChildren();liveUrls.splice(0).forEach(u=>URL.revokeObjectURL(u));
+   for(const item of staged){
+    const url=URL.createObjectURL(item.blob);liveUrls.push(url);
+    const card=document.createElement("div");card.className="vc-live-item";
+    const img=document.createElement("img");img.src=url;img.alt=item.label;card.appendChild(img);
+    const label=document.createElement("strong");label.textContent=item.label;card.appendChild(label);
+    const link=document.createElement("a");link.href=url;link.download="vortyx-live-"+item.format+".png";link.textContent="Descarcă PNG";card.appendChild(link);
+    const gif=document.createElement("button");gif.type="button";gif.textContent="Adaugă la GIF";gif.onclick=()=>add(URL.createObjectURL(item.blob),true);card.appendChild(gif);results.appendChild(card);
+   }
+   status.textContent="Kitul LIVE este gata. Descarcă fiecare material sau adaugă-l la GIF.";
+  }catch(e){status.textContent=e.message||"Kitul LIVE nu a putut fi creat.";}
+  finally{if(source)URL.revokeObjectURL(source);button.disabled=false;}
  };
  render();
 })();
