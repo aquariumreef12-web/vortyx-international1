@@ -617,6 +617,30 @@ document.addEventListener("DOMContentLoaded",()=>{
 @media(max-width:850px){.vx-value-grid,.vx-journey-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.vx-value-grid,.vx-journey-grid{grid-template-columns:1fr}.vx-ai-tools-shell>summary{padding:17px}.vx-ai-tools-intro{padding:12px 17px 0}}
 </style>
+<style id="vx-conversion-upgrade">
+.vx-trust-strip{padding:0 clamp(16px,4vw,60px);background:#0d0d12;border-bottom:1px solid #ffffff12}
+.vx-trust-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.vx-trust-inner>div{min-width:0;display:grid;grid-template-columns:36px 1fr;column-gap:12px;align-content:center;padding:18px 10px;border-right:1px solid #ffffff12}
+.vx-trust-inner>div:last-child{border-right:0}
+.vx-trust-mark{grid-row:span 2;display:grid;place-items:center;width:34px;height:34px;border:1px solid #c6a45c66;border-radius:50%;color:#d8bc7e;font-size:10px;font-weight:800}
+.vx-trust-inner strong{color:#f4f1f8;font-size:13px;letter-spacing:.02em}
+.vx-trust-inner small{color:#aaa4b5;font-size:11px;line-height:1.45}
+.vx-pathway-grid{align-items:stretch}
+.vx-pathway-card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:320px}
+.vx-pathway-card:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #a981ff22;border-radius:50%;right:-75px;top:-75px;box-shadow:0 0 0 22px #a981ff08,0 0 0 44px #a981ff05;pointer-events:none}
+.vx-pathway-symbol{display:grid;place-items:center;width:54px;height:54px;margin:18px 0 2px;border-radius:14px;background:#7546c51c;border:1px solid #9a7ad455;color:#d9c6ff;font-size:12px;font-weight:800;letter-spacing:.08em}
+.vx-pathway-card h3{margin:12px 0 8px}
+.vx-pathway-card p{flex:1}
+.vx-pathway-card>a{display:inline-flex;align-self:flex-start;margin-top:12px;color:#d7c2ff;font-weight:700}
+.vx-event-community{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 24px;padding:22px 24px;border:1px solid #c6a45c44;border-radius:14px;background:linear-gradient(110deg,#21182c,#141419)}
+.vx-event-community strong{color:#f5efff;font-size:18px}
+.vx-event-community p{margin:4px 0 0;color:#bdb5c8;font-size:13px}
+.vx-event-community .btn{flex:0 0 auto;margin:0}
+.vx-form-assurance{margin:16px 0;padding:13px 15px;border-left:2px solid #c6a45c;background:#ffffff08;color:#bdb5c8;font-size:12px;line-height:1.55}
+.vx-mobile-join{display:none}
+@media(max-width:760px){.vx-trust-inner{grid-template-columns:1fr;gap:0}.vx-trust-inner>div{border-right:0;border-bottom:1px solid #ffffff12;padding:13px 2px}.vx-trust-inner>div:last-child{border-bottom:0}.vx-pathway-card{min-height:0}.vx-event-community{align-items:flex-start;flex-direction:column;padding:18px}.vx-mobile-join{display:block;position:fixed;z-index:999;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:0;pointer-events:none}.vx-mobile-join a{display:block;pointer-events:auto;text-align:center;padding:14px 18px;border:1px solid #a98ae8;border-radius:12px;background:linear-gradient(100deg,#6236aa,#7548c8);box-shadow:0 8px 30px #000b;color:#fff;font-size:14px;font-weight:800;letter-spacing:.02em}.legal-links{padding-bottom:76px}}
+@media(prefers-reduced-motion:reduce){.vx-mobile-join a{transition:none}}
+</style>
 </head>
 
 <body>
@@ -672,6 +696,13 @@ document.addEventListener("DOMContentLoaded",()=>{
     <div class="vx-cover-art vx-emblem vx-original-emblem"><img src="./vortyx-logo.jpeg" alt="Emblema originală VORTYX AGENCY" width="640" height="640"></div>
   </div>
 </section>
+<section class="vx-trust-strip" aria-label="VORTYX creator advantages">
+ <div class="vx-trust-inner">
+  <div><span class="vx-trust-mark">01</span><strong data-ro="Aplicare gratuită" data-en="Free application" data-de="Kostenlose Bewerbung" data-it="Candidatura gratuita">Aplicare gratuită</strong><small data-ro="Fără taxă pentru trimiterea cererii" data-en="No fee to submit an application" data-de="Keine Gebühr für die Bewerbung" data-it="Nessun costo per inviare la candidatura">Fără taxă pentru trimiterea cererii</small></div>
+  <div><span class="vx-trust-mark">02</span><strong data-ro="Analiză individuală" data-en="Individual review" data-de="Individuelle Prüfung" data-it="Valutazione individuale">Analiză individuală</strong><small data-ro="Fiecare profil este evaluat separat" data-en="Every profile is reviewed individually" data-de="Jedes Profil wird einzeln geprüft" data-it="Ogni profilo viene valutato individualmente">Fiecare profil este evaluat separat</small></div>
+  <div><span class="vx-trust-mark">03</span><strong data-ro="Comunitate internațională" data-en="International community" data-de="Internationale Community" data-it="Community internazionale">Comunitate internațională</strong><small data-ro="România și Germania" data-en="Romania and Germany" data-de="Rumänien und Deutschland" data-it="Romania e Germania">România și Germania</small></div>
+ </div>
+</section>
 <section id="vx-creator-value" class="vx-creator-value">
  <div class="vx-value-wrap">
   <div class="vx-kicker">MAI MULT DECÂT O ÎNSCRIERE</div>
@@ -690,16 +721,16 @@ document.addEventListener("DOMContentLoaded",()=>{
 <div id="vx-live-campaigns" class="vx-live-campaigns" aria-live="polite">
  <p class="vx-live-message">Se încarcă activitățile VORTYX…</p>
 </div>
-<div class="vx-premium-grid"><article class="vx-premium-card"><h3>VORTYX BATTLEZONE</h3><p data-ro="Anunțurile battle-urilor și înscrierile vor fi publicate în comunitatea oficială." data-en="Battle announcements and registrations will be published in the official community." data-de="Battle-Ankündigungen und Anmeldungen werden in der offiziellen Community veröffentlicht." data-it="Gli annunci dei battle e le iscrizioni saranno pubblicati nella community ufficiale.">Anunțurile battle-urilor și înscrierile vor fi publicate în comunitatea oficială.</p></article>
+<div class="vx-event-community"><div><strong data-ro="Fii aproape de comunitate" data-en="Stay close to the community" data-de="Bleib mit der Community verbunden" data-it="Resta vicino alla community">Fii aproape de comunitate</strong><p data-ro="Urmărește anunțurile și noutățile din comunitatea oficială VORTYX." data-en="Follow announcements and updates in the official VORTYX community." data-de="Verfolge Ankündigungen und Neuigkeiten in der offiziellen VORTYX-Community." data-it="Segui annunci e aggiornamenti nella community ufficiale VORTYX.">Urmărește anunțurile și noutățile din comunitatea oficială VORTYX.</p></div><a class="btn secondary" href="https://t.me/+iPa-carEpP9jMjY8" target="_blank" rel="noopener noreferrer" data-ro="Alătură-te pe Telegram →" data-en="Join us on Telegram →" data-de="Auf Telegram beitreten →" data-it="Unisciti su Telegram →">Alătură-te pe Telegram →</a></div><div class="vx-premium-grid"><article class="vx-premium-card"><h3>VORTYX BATTLEZONE</h3><p data-ro="Anunțurile battle-urilor și înscrierile vor fi publicate în comunitatea oficială." data-en="Battle announcements and registrations will be published in the official community." data-de="Battle-Ankündigungen und Anmeldungen werden in der offiziellen Community veröffentlicht." data-it="Gli annunci dei battle e le iscrizioni saranno pubblicati nella community ufficiale.">Anunțurile battle-urilor și înscrierile vor fi publicate în comunitatea oficială.</p></article>
 <article class="vx-premium-card"><h3>VORTYX RISING STARS</h3><p data-ro="Program de dezvoltare pentru creatorii aflați la început de drum." data-en="A growth programme for creators who are just getting started." data-de="Ein Entwicklungsprogramm für Creator am Anfang ihres Weges." data-it="Un programma di crescita per i creator agli inizi.">Program de dezvoltare pentru creatorii aflați la început de drum.</p></article></div></div></section>
 <section id="vx-programs" class="vx-programs">
   <div class="vx-programs-inner">
     <div class="vx-cover-eyebrow">THE VORTYX NETWORK</div>
     <h2 data-ro="O platformă pentru fiecare creator." data-en="A platform for every creator." data-de="Eine Plattform für jeden Creator.">O platformă pentru fiecare creator.</h2>
-    <div class="vx-program-grid">
-      <article><span>01 / AGENCY</span><h3 data-ro="Despre agenție" data-en="About the agency" data-de="Über die Agentur">Despre agenție</h3><p data-ro="Sprijin pentru LIVE, strategie și dezvoltarea comunității tale." data-en="LIVE support, strategy and community development." data-de="LIVE Unterstützung, Strategie und Community Entwicklung.">Sprijin pentru LIVE, strategie și dezvoltarea comunității tale.</p><a href="#about" data-ro="Descoperă →" data-en="Discover →" data-de="Entdecken →">Descoperă →</a></article>
-      <article><span>02 / GAMING</span><h3 data-ro="Gaming &amp; LIVE" data-en="Gaming &amp; LIVE" data-de="Gaming &amp; LIVE">Gaming &amp; LIVE</h3><p data-ro="Explorează comunitatea de gaming și activitățile creatorilor." data-en="Explore the gaming community and creator activities." data-de="Entdecke die Gaming Community und Creator Aktivitäten.">Explorează comunitatea de gaming și activitățile creatorilor.</p><a href="#vx-events" data-ro="Vezi evenimentele →" data-en="View events →" data-de="Events ansehen →">Vezi evenimentele →</a></article>
-      <article><span>03 / JOIN</span><h3 data-ro="Recrutare" data-en="Recruitment" data-de="Recruiting">Recrutare</h3><p data-ro="Alege România sau Germania pentru a accesa invitația de înscriere." data-en="Choose Romania or Germany to access your invitation." data-de="Wähle Rumänien oder Deutschland für deine Einladung.">Alege România sau Germania pentru a accesa invitația de înscriere.</p><a href="#join" data-ro="Alege țara →" data-en="Choose country →" data-de="Land wählen →">Alege țara →</a></article>
+    <div class="vx-program-grid vx-pathway-grid">
+      <article class="vx-pathway-card"><span>01 / CREATOR</span><div class="vx-pathway-symbol">LIVE</div><h3 data-ro="VORTYX Creator" data-en="VORTYX Creator" data-de="VORTYX Creator" data-it="VORTYX Creator">VORTYX Creator</h3><p data-ro="Pentru creatorii care vor să înceapă sau să-și dezvolte activitatea LIVE, cu îndrumare și un plan adaptat obiectivelor lor." data-en="For creators starting out or developing their LIVE activity with guidance and a plan shaped around their goals." data-de="Für Creator, die mit LIVE beginnen oder sich weiterentwickeln möchten – mit Orientierung und einem passenden Plan." data-it="Per creator che vogliono iniziare o sviluppare la propria attività LIVE con supporto e un piano adatto ai loro obiettivi.">Pentru creatorii care vor să înceapă sau să-și dezvolte activitatea LIVE, cu îndrumare și un plan adaptat obiectivelor lor.</p><a href="creator.html" data-ro="Descoperă programul →" data-en="Explore the programme →" data-de="Programm entdecken →" data-it="Scopri il programma →">Descoperă programul →</a></article>
+      <article class="vx-pathway-card"><span>02 / GAMING</span><div class="vx-pathway-symbol">GAME</div><h3 data-ro="VORTYX Gaming" data-en="VORTYX Gaming" data-de="VORTYX Gaming" data-it="VORTYX Gaming">VORTYX Gaming</h3><p data-ro="Pentru streameri și comunități de gaming interesate de colaborări, competiții și evenimente." data-en="For streamers and gaming communities interested in collaborations, competitions and events." data-de="Für Streamer und Gaming-Communities, die an Kooperationen, Wettbewerben und Events interessiert sind." data-it="Per streamer e community gaming interessate a collaborazioni, competizioni ed eventi.">Pentru streameri și comunități de gaming interesate de colaborări, competiții și evenimente.</p><a href="gaming.html" data-ro="Intră în Gaming Hub →" data-en="Enter Gaming Hub →" data-de="Gaming Hub öffnen →" data-it="Entra nel Gaming Hub →">Intră în Gaming Hub →</a></article>
+      <article class="vx-pathway-card"><span>03 / PREMIUM</span><div class="vx-pathway-symbol">PRO</div><h3 data-ro="VORTYX Premium" data-en="VORTYX Premium" data-de="VORTYX Premium" data-it="VORTYX Premium">VORTYX Premium</h3><p data-ro="Pentru creatorii cu experiență care caută un parteneriat strategic și oportunități de dezvoltare." data-en="For experienced creators looking for a strategic partnership and development opportunities." data-de="Für erfahrene Creator, die eine strategische Partnerschaft und Entwicklungsmöglichkeiten suchen." data-it="Per creator esperti che cercano una partnership strategica e opportunità di sviluppo.">Pentru creatorii cu experiență care caută un parteneriat strategic și oportunități de dezvoltare.</p><a href="premium.html" data-ro="Explorează Premium →" data-en="Explore Premium →" data-de="Premium entdecken →" data-it="Scopri Premium →">Explorează Premium →</a></article>
     </div>
   </div>
 </section>
@@ -722,8 +753,8 @@ document.addEventListener("DOMContentLoaded",()=>{
 <section id="creators">
   <div class="container">
     <div class="creator-eyebrow">VORTYX TALENT</div>
-    <h2 class="section-title" data-ro="CREATORI ÎN PRIM-PLAN" data-en="FEATURED CREATORS" data-de="CREATOR IM FOKUS">CREATORI ÎN PRIM-PLAN</h2>
-    <p class="section-sub" data-ro="Descoperă membrii comunității, profilurile și conținutul publicat. Selecția și etichetele reflectă informațiile disponibile în profilurile prezentate." data-en="Discover community members, their profiles and published content. Labels reflect the information available in each profile." data-de="Entdecke Mitglieder der Community, ihre Profile und Inhalte. Die Kennzeichnungen basieren auf den verfügbaren Profilinformationen.">Creatorii care duc energia VORTYX mai departe. O selecție a celor mai activi membri ai comunității.</p>
+    <h2 class="section-title" data-ro="CREATOR SPOTLIGHT" data-en="CREATOR SPOTLIGHT" data-de="CREATOR SPOTLIGHT" data-it="CREATOR SPOTLIGHT">CREATOR SPOTLIGHT</h2>
+    <p class="section-sub" data-ro="Descoperă membrii comunității, profilurile și conținutul publicat. Selecția și etichetele reflectă informațiile disponibile în profilurile prezentate." data-en="Discover community members, their profiles and published content. Labels reflect the information available in each profile." data-de="Entdecke Mitglieder der Community, ihre Profile und Inhalte. Die Kennzeichnungen basieren auf den verfügbaren Profilinformationen.">Descoperă membrii comunității, profilurile și conținutul publicat. Selecția și etichetele reflectă informațiile disponibile în profilurile prezentate.</p>
 
     <div class="vx-featured-paths" aria-label="Descoperă creatorii VORTYX">
       <button type="button" class="vx-featured-path" data-vx-filter="live"><span class="vx-path-icon">LIVE</span><strong>Creatorii LIVE</strong><small>Descoperă gazdele și comunitățile active.</small><b>Vezi creatorii →</b></button>
@@ -1934,6 +1965,7 @@ function vxGifBuilder(width,height,delayMs){
 <label class="vx-full" data-ro="Limba preferată" data-en="Preferred language" data-de="Bevorzugte Sprache" data-it="Lingua preferita">Limba preferată<select name="language"><option value="ro">Română</option><option value="en">English</option><option value="de">Deutsch</option><option value="it">Italiano</option></select></label>
 <label class="vx-full" style="position:absolute;left:-10000px" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><input type="hidden" name="referral_code"><input type="hidden" name="referral_source"><input type="hidden" name="campaign_tag">
 </div><label class="vx-consent"><input type="checkbox" name="contact_consent" value="yes" required><span><span data-ro="Confirm că datele sunt corecte și sunt de acord să fiu contactat(ă) de VORTYX pentru această solicitare. " data-en="I confirm that my details are accurate and agree to be contacted by VORTYX about this application. " data-de="Ich bestätige die Richtigkeit meiner Angaben und bin damit einverstanden, von VORTYX zu dieser Bewerbung kontaktiert zu werden. " data-it="Confermo che i miei dati sono corretti e acconsento a essere contattato da VORTYX in merito a questa candidatura. ">Confirm că datele sunt corecte și sunt de acord să fiu contactat(ă) de VORTYX pentru această solicitare. </span><a href="privacy.html" target="_blank" rel="noopener" data-ro="Am citit Politica de confidențialitate." data-en="I have read the Privacy Notice." data-de="Ich habe die Datenschutzhinweise gelesen." data-it="Ho letto l'informativa sulla privacy.">Am citit Politica de confidențialitate.</a></span></label>
+<p class="vx-form-assurance" data-ro="Aplicarea este gratuită. Fiecare solicitare este analizată individual; trimiterea formularului nu garantează acceptarea în agenție sau rezultate financiare." data-en="Applying is free. Every request is reviewed individually; submitting the form does not guarantee acceptance into the agency or financial results." data-de="Die Bewerbung ist kostenlos. Jede Anfrage wird einzeln geprüft; das Absenden garantiert weder die Aufnahme in die Agentur noch finanzielle Ergebnisse." data-it="La candidatura è gratuita. Ogni richiesta viene valutata individualmente; l’invio del modulo non garantisce l’ammissione all’agenzia né risultati finanziari.">Aplicarea este gratuită. Fiecare solicitare este analizată individual; trimiterea formularului nu garantează acceptarea în agenție sau rezultate financiare.</p>
 <button class="vx-submit" type="submit" data-ro="TRIMITE APLICAȚIA" data-en="SUBMIT APPLICATION" data-de="BEWERBUNG SENDEN" data-it="INVIA LA CANDIDATURA">TRIMITE APLICAȚIA</button><div class="vx-form-status" id="vx-application-status" role="status" aria-live="polite"></div></form></div></section>
 <section class="vx-premium" id="vx-faq"><div class="container vx-faq"><div class="vx-kicker">HELP CENTER</div><h2 class="section-title" data-ro="Întrebări frecvente" data-en="Frequently asked questions" data-de="Häufige Fragen" data-it="Domande frequenti">Întrebări frecvente</h2>
 <details><summary data-ro="Cum pot deveni creator VORTYX?" data-en="How can I become a VORTYX creator?" data-de="Wie kann ich VORTYX-Creator werden?" data-it="Come posso diventare un creator VORTYX?">Cum pot deveni creator VORTYX?</summary><p data-ro="Completează formularul de aplicare. Echipa va analiza solicitarea și te va contacta." data-en="Submit the application form. Our team will review your request and contact you." data-de="Fülle das Bewerbungsformular aus. Unser Team prüft deine Anfrage und meldet sich bei dir." data-it="Compila il modulo di candidatura. Il nostro team valuterà la richiesta e ti contatterà.">Completează formularul de aplicare. Echipa va analiza solicitarea și te va contacta.</p></details>
@@ -2002,6 +2034,8 @@ function vxGifBuilder(width,height,delayMs){
  </div>
 </section>
 </main>
+
+<div class="vx-mobile-join" aria-label="Înscriere VORTYX"><a href="#vx-apply" data-ro="Aplică acum" data-en="Apply now" data-de="Jetzt bewerben" data-it="Candidati ora">Aplică acum</a></div>
 
 <footer>
   <div class="logo">VORTYX AGENCY</div>
