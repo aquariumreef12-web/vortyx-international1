@@ -1103,7 +1103,10 @@ Choose a tool and describe what you need.
     try{
       const image=file?await photoToDataUrl(file):undefined;
       const response=await fetch(api+"/api/image-create",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt,image,size:document.getElementById("vx-image-size").value})});
-      const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||"Image creation failed.");
+      if(response.status===429)throw new Error("Serviciul foto a atins limita de solicitări. Încearcă mai târziu.");
+      if(response.status===402)throw new Error("Serviciul foto a refuzat cererea din cauza cotei sau soldului.");
+      let result;try{result=await response.json();}catch{throw new Error("Serviciul foto a returnat un răspuns nevalid (HTTP "+response.status+").");}
+      if(!response.ok||!result.ok||!result.image)throw new Error(result.error||"Imaginea nu a putut fi generată.");
       const img=document.getElementById("vx-image-result"),link=document.getElementById("vx-image-download");img.src=result.image;link.href=result.image;document.getElementById("vx-image-output").style.display="block";status.textContent="Your image is ready. Download it or create another version.";
     }catch(error){status.textContent=error.message||"Image studio is temporarily unavailable.";}finally{button.disabled=false;}
   });
@@ -1189,7 +1192,8 @@ function vxMediaBoot(){
    for(let i=0;i<n&&!stop;i++){
     batchStatus.textContent="Generez "+(i+1)+" din "+n+"…";
     const response=await fetch(api+"/api/image-create",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:prompt+"\nVariation "+(i+1)+" of "+n+".",size})});
-    if(response.status===429)throw Error("Serviciul a atins limita de solicitări. Lotul s-a oprit.");
+    if(response.status===429)throw Error("Serviciul foto a atins limita de solicitări. Lotul s-a oprit.");
+    if(response.status===402)throw Error("Cota sau soldul serviciului foto nu permite continuarea.");
     const result=await response.json();
     if(!response.ok||!result.ok||typeof result.image!=="string"||!result.image)throw Error(result.error||"Generarea a eșuat.");
     showImage(result.image,i+1);done++;
