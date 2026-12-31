@@ -291,6 +291,7 @@ footer{
 }
 </style>
 <style id="vx-country-invitations">.vx-country-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.vx-country-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.vx-country-flag{width:48px;height:30px;border-radius:6px;border:1px solid #ffffff30;box-shadow:0 3px 12px #0004}.vx-ro{background:linear-gradient(90deg,#1649a6 0 33.3%,#f6d341 33.3% 66.6%,#ce3440 66.6%)}.vx-de{background:linear-gradient(#171717 0 33.3%,#db343b 33.3% 66.6%,#f5cb3a 66.6%)}.vx-country-card .btn{margin-top:8px}@media(max-width:650px){.vx-country-cards{grid-template-columns:1fr}}</style>
+<style id="vx-media-style">#vortyx-studio .vx-media-box{border-top:1px solid #6b468c;margin-top:18px;padding-top:15px}#vortyx-studio .vx-media-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#vortyx-studio .vx-media-actions button{width:auto;flex:1;min-width:110px}#vortyx-studio button:disabled{opacity:.5;cursor:wait}#vortyx-studio .vx-media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:7px;max-height:300px;overflow:auto;margin:12px 0}#vortyx-studio .vx-media-thumb{position:relative;min-width:0;background:#241733;border:1px solid #694d88;border-radius:8px;overflow:hidden;text-align:center}#vortyx-studio .vx-media-thumb img{width:100%;height:72px;object-fit:cover;display:block}#vortyx-studio .vx-media-thumb button{margin:0;padding:4px;width:100%;font-size:11px;border-radius:0}#vortyx-studio .vx-media-thumb a{display:inline-block;color:#e5c4ff;padding:3px 8px}#vortyx-studio .vx-media-status{color:#d8c6e8;font-size:13px;line-height:1.5;overflow-wrap:anywhere}#vortyx-studio .vx-media-help{font-size:12px;color:#b9a9c8;line-height:1.5}#vortyx-studio .vx-media-result{max-width:100%;max-height:360px;border-radius:12px}</style>
 </head>
 
 <body>
@@ -1059,8 +1060,10 @@ async function vortyxAskAI(message) {
     <img id="vx-image-result" alt="Created image" style="width:100%;max-width:560px;border-radius:14px">
     <p><a id="vx-image-download" download="vortyx-creation.png">DOWNLOAD IMAGE</a></p>
   </div>
+<div class="vx-media-box"><h4>Lot foto AI</h4><p class="vx-media-help">Folosește descrierea și formatul de mai sus. Se pot solicita până la 90 de poze într-un lot. Limitele și costurile depind de serviciul AI.</p><label for="vx-batch-count">Număr poze</label><input id="vx-batch-count" type="number" min="1" max="90" value="10"><div class="vx-media-actions"><button type="button" id="vx-batch-start">Generează lotul</button><button type="button" id="vx-batch-stop" disabled>Oprește</button></div><p id="vx-batch-status" class="vx-media-status" aria-live="polite"></p><div id="vx-batch-list" class="vx-media-grid"></div></div>
 </article>
 
+<article class="vx-card"><h3>GIF animat</h3><p>Combină poze încărcate sau generate într-o animație GIF care se repetă.</p><label for="vx-gif-upload">Încarcă imagini</label><input id="vx-gif-upload" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple><div class="vx-media-actions"><button type="button" id="vx-gif-last">Adaugă ultima poză</button><button type="button" id="vx-gif-clear">Golește cadrele</button></div><p id="vx-gif-count" class="vx-media-help">0 / 90 cadre</p><div id="vx-gif-frames" class="vx-media-grid"></div><label for="vx-gif-ratio">Format</label><select id="vx-gif-ratio"><option value="square">Pătrat</option><option value="portrait">Portret</option><option value="wide">Lat</option></select><label for="vx-gif-delay">Durata unui cadru</label><select id="vx-gif-delay"><option value="100">0,1 secunde</option><option value="160" selected>0,16 secunde</option><option value="250">0,25 secunde</option><option value="500">0,5 secunde</option><option value="1000">1 secundă</option></select><button type="button" id="vx-gif-generate">Creează GIF</button><p id="vx-gif-status" class="vx-media-status" aria-live="polite"></p><img id="vx-gif-preview" class="vx-media-result" alt="Previzualizare GIF" hidden><p><a id="vx-gif-download" download="vortyx-animatie.gif" hidden>Descarcă GIF</a></p></article>
 </div>
 
 <p id="vx-studio-status" class="vx-status">
@@ -1109,6 +1112,122 @@ Choose a tool and describe what you need.
 
 
 </div>
+<script id="vx-media-generator">function vxGifBuilder(width,height,delayMs){
+ const parts=[];let buf=new Uint8Array(65536),pos=0,finished=false;
+ function byte(v){if(pos===buf.length){parts.push(buf);buf=new Uint8Array(65536);pos=0;}buf[pos++]=v&255;}
+ function bytes(a){for(const v of a)byte(v);}
+ function word(v){byte(v);byte(v>>8);}
+ function ascii(s){for(let i=0;i<s.length;i++)byte(s.charCodeAt(i));}
+ ascii("GIF89a");word(width);word(height);bytes([0xf7,0,0]);
+ for(let i=0;i<256;i++)bytes([Math.round(((i>>5)&7)*255/7),Math.round(((i>>2)&7)*255/7),Math.round((i&3)*255/3)]);
+ bytes([0x21,0xff,11]);ascii("NETSCAPE2.0");bytes([3,1,0,0,0]);
+ return {
+  add(rgba){
+   if(finished||rgba.length!==width*height*4)throw Error("Cadru GIF invalid.");
+   bytes([0x21,0xf9,4,4]);word(Math.max(2,Math.round(delayMs/10)));bytes([0,0,0x2c]);word(0);word(0);word(width);word(height);byte(0);byte(8);
+   let block=[],bits=0,bitCount=0;
+   function emitByte(v){block.push(v&255);if(block.length===255){byte(255);bytes(block);block=[];}}
+   function code(v){bits|=v<<bitCount;bitCount+=9;while(bitCount>=8){emitByte(bits);bits>>>=8;bitCount-=8;}}
+   code(256);let count=0;
+   for(let i=0;i<rgba.length;i+=4){
+    if(count===200){code(256);count=0;}
+    code(((rgba[i]>>5)<<5)|((rgba[i+1]>>5)<<2)|(rgba[i+2]>>6));count++;
+   }
+   code(257);if(bitCount)emitByte(bits);
+   if(block.length){byte(block.length);bytes(block);}byte(0);
+  },
+  finish(){if(finished)throw Error("GIF deja finalizat.");finished=true;byte(0x3b);if(pos)parts.push(buf.slice(0,pos));return new Blob(parts,{type:"image/gif"});}
+ };
+}
+function vxMediaBoot(){
+ const $=id=>document.getElementById(id);
+ const api="https://vortyx-ai-engine-2026.aquarium-reef12.workers.dev";
+ const frames=[];let running=false,stop=false,gifUrl="";
+ const batchStatus=$("vx-batch-status"),batchList=$("vx-batch-list"),frameList=$("vx-gif-frames"),gifStatus=$("vx-gif-status");
+ function frameRender(){
+  frameList.replaceChildren();
+  frames.forEach((f,i)=>{
+   const item=document.createElement("div");item.className="vx-media-thumb";
+   const img=document.createElement("img");img.src=f.src;img.alt="Cadru "+(i+1);item.appendChild(img);
+   const b=document.createElement("button");b.type="button";b.textContent="×";b.title="Elimină cadrul";
+   b.onclick=()=>{if(f.owned)URL.revokeObjectURL(f.src);frames.splice(i,1);frameRender();};
+   item.appendChild(b);frameList.appendChild(item);
+  });
+  $("vx-gif-count").textContent=frames.length+" / 90 cadre";
+ }
+ function addFrame(src,owned=false){
+  if(!src||frames.length>=90){if(owned&&src)URL.revokeObjectURL(src);return false;}
+  frames.push({src,owned});frameRender();return true;
+ }
+ $("vx-gif-upload").addEventListener("change",e=>{
+  for(const file of e.target.files){if(frames.length>=90)break;addFrame(URL.createObjectURL(file),true);}
+  e.target.value="";
+ });
+ $("vx-gif-last").onclick=()=>{
+  const img=$("vx-image-result");
+  if($("vx-image-output").style.display==="none"||!img.getAttribute("src")){gifStatus.textContent="Generează mai întâi o imagine.";return;}
+  gifStatus.textContent=addFrame(img.src)?"Imagine adăugată.":"Lista are deja 90 de cadre.";
+ };
+ $("vx-gif-clear").onclick=()=>{for(const f of frames)if(f.owned)URL.revokeObjectURL(f.src);frames.length=0;frameRender();};
+ function showImage(src,n){
+  const item=document.createElement("div");item.className="vx-media-thumb";
+  const img=document.createElement("img");img.src=src;img.alt="Poza "+n;img.loading="lazy";item.appendChild(img);
+  const a=document.createElement("a");a.href=src;a.download="vortyx-"+n+".png";a.textContent="↓";a.title="Descarcă";item.appendChild(a);
+  const b=document.createElement("button");b.type="button";b.textContent="+ GIF";b.onclick=()=>{gifStatus.textContent=addFrame(src)?"Cadru adăugat.":"Limita este 90 de cadre.";};item.appendChild(b);
+  batchList.appendChild(item);
+ }
+ $("vx-batch-stop").onclick=()=>{stop=true;batchStatus.textContent="Oprire după cererea curentă.";};
+ $("vx-batch-start").onclick=async()=>{
+  if(running)return;
+  const prompt=$("vx-image-prompt").value.trim(),n=Number($("vx-batch-count").value),size=$("vx-image-size").value;
+  if(!prompt||!Number.isInteger(n)||n<1||n>90){batchStatus.textContent="Completează descrierea foto și alege 1–90 imagini.";return;}
+  if($("vx-image-submit").disabled){batchStatus.textContent="Așteaptă generarea foto curentă.";return;}
+  if(!confirm("Generezi "+n+" imagini? Serviciul AI poate percepe costuri pentru fiecare cerere."))return;
+  running=true;stop=false;$("vx-batch-start").disabled=true;$("vx-image-submit").disabled=true;$("vx-batch-stop").disabled=false;
+  batchList.replaceChildren();let done=0;
+  try{
+   for(let i=0;i<n&&!stop;i++){
+    batchStatus.textContent="Generez "+(i+1)+" din "+n+"…";
+    const response=await fetch(api+"/api/image-create",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:prompt+"\nVariation "+(i+1)+" of "+n+".",size})});
+    if(response.status===429)throw Error("Serviciul a atins limita de solicitări. Lotul s-a oprit.");
+    const result=await response.json();
+    if(!response.ok||!result.ok||typeof result.image!=="string"||!result.image)throw Error(result.error||"Generarea a eșuat.");
+    showImage(result.image,i+1);done++;
+    if(i+1<n&&!stop)await new Promise(r=>setTimeout(r,1500));
+   }
+   batchStatus.textContent=(stop?"Oprit. ":"Gata. ")+done+" / "+n+" imagini.";
+  }catch(e){batchStatus.textContent=done+" / "+n+" imagini. "+(e.message||"Serviciu indisponibil.");}
+  finally{running=false;$("vx-batch-start").disabled=false;$("vx-image-submit").disabled=false;$("vx-batch-stop").disabled=true;}
+ };
+ function loadImage(src){return new Promise((resolve,reject)=>{
+  const img=new Image();if(/^https?:/i.test(src))img.crossOrigin="anonymous";
+  img.onload=()=>resolve(img);img.onerror=()=>reject(Error("Un cadru nu poate fi citit. Încarcă poza local în format JPG, PNG sau WebP."));img.src=src;
+ });}
+ $("vx-gif-generate").onclick=async()=>{
+  if(frames.length<2){gifStatus.textContent="Adaugă cel puțin două cadre.";return;}
+  const selected=frames.map(f=>f.src),ratio=$("vx-gif-ratio").value,delay=Number($("vx-gif-delay").value);
+  const [w,h]=ratio==="portrait"?[400,500]:ratio==="wide"?[480,270]:[400,400];
+  const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
+  const ctx=canvas.getContext("2d",{willReadFrequently:true});
+  $("vx-gif-generate").disabled=true;
+  try{
+   const gif=vxGifBuilder(w,h,delay);
+   for(let i=0;i<selected.length;i++){
+    gifStatus.textContent="Pregătesc cadrul "+(i+1)+" / "+selected.length+"…";
+    const img=await loadImage(selected[i]);ctx.fillStyle="#15111d";ctx.fillRect(0,0,w,h);
+    const scale=Math.min(w/img.naturalWidth,h/img.naturalHeight),dw=img.naturalWidth*scale,dh=img.naturalHeight*scale;
+    ctx.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh);gif.add(ctx.getImageData(0,0,w,h).data);
+    await new Promise(r=>setTimeout(r,0));
+   }
+   const blob=gif.finish();if(gifUrl)URL.revokeObjectURL(gifUrl);gifUrl=URL.createObjectURL(blob);
+   $("vx-gif-preview").src=gifUrl;$("vx-gif-preview").hidden=false;
+   const a=$("vx-gif-download");a.href=gifUrl;a.hidden=false;gifStatus.textContent="GIF creat. Descarcă-l înainte de a închide pagina.";
+  }catch(e){gifStatus.textContent=e.message||"GIF-ul nu a putut fi creat.";}
+  finally{$("vx-gif-generate").disabled=false;}
+ };
+}
+vxMediaBoot();
+</script>
 </section>
 
 </main>
