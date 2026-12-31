@@ -5,6 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080510">
+<meta name="description" content="VORTYX AGENCY — creator network pentru TikTok LIVE. Sprijin, strategie și dezvoltare pentru creatori din România și Germania.">
+<meta property="og:title" content="VORTYX AGENCY | Your Talent. Your Stage.">
+<meta property="og:description" content="Descoperă comunitatea VORTYX și aplică pentru a deveni creator.">
 <title>VORTYX INTERNATIONAL | Beyond Limits</title>
 
 <style>
@@ -331,7 +334,7 @@ footer{
 
 <header>
 <nav>
-<a class="logo" href="#home">VORTYX</a>
+<a class="logo" href="#home">VORTYX AGENCY</a>
 
 <div class="navlinks">
 <a href="#about">ABOUT</a>
@@ -339,11 +342,16 @@ footer{
 <a href="#managers">INVITAȚII</a>
  <a href="#join">JOIN</a>
  <a href="#birthdays">BIRTHDAYS</a>
+ <a href="#vx-video-wall">VIDEO</a>
+ <a href="#vx-ranking-section">TOP 10</a>
+ <a href="#vx-experience">EXPERIENCE</a>
+ <a href="#vx-apply">APPLY</a>
 
 <select id="language" onchange="setLanguage(this.value)">
 <option value="ro">RO</option>
 <option value="en">EN</option>
 <option value="de">DE</option>
+<option value="it">IT</option>
 </select>
 </div>
 </nav>
@@ -550,9 +558,9 @@ VORTYX INTERNATIONAL este o re&#539;ea dedicat&#259; creatorilor TikTok LIVE. Co
 <script>
 function setLanguage(lang){
  document.documentElement.lang=lang;
-
  document.querySelectorAll('[data-'+lang+']').forEach(el=>{
-  el.textContent=el.getAttribute('data-'+lang);
+  const value=el.getAttribute('data-'+lang);
+  if(value!==null) el.textContent=value;
  });
 }
 </script>
@@ -732,6 +740,25 @@ const creators=isFeaturedList
 
         videosBox.appendChild(item);
       });
+    }
+
+
+    const rankingBox=document.getElementById("vx-public-ranking");
+    if(rankingBox){
+      const ranked=creators.filter(x=>x&&x.name&&Number.isFinite(Number(x.activityScore))&&Number(x.activityScore)>0).sort((a,b)=>Number(b.activityScore)-Number(a.activityScore)).slice(0,10);
+      rankingBox.innerHTML="";
+      if(!ranked.length){rankingBox.innerHTML='<p class="section-sub">Clasamentul va apărea când sistemul va furniza scoruri reale de activitate.</p>';}
+      ranked.forEach((x,i)=>{const el=document.createElement("article");el.className="vx-rank";const num=document.createElement("span");num.className="vx-rank-num";num.textContent=String(i+1).padStart(2,"0");const info=document.createElement("div");const name=document.createElement("strong");name.textContent=x.name;const score=document.createElement("small");score.textContent="Activity score: "+Number(x.activityScore).toLocaleString();info.append(name,score);el.append(num,info);rankingBox.appendChild(el);});
+    }
+    const stage=document.getElementById("vx-auto-video");
+    if(stage){
+      const creatorKeys=new Map();creators.forEach(x=>{const u=String(x.username||"").replace(/^@/,"").toLowerCase().trim();const n=String(x.name||"").trim().toLowerCase();if(u)creatorKeys.set(u,String(x.name||u));if(n)creatorKeys.set(n,String(x.name||n));});
+      const clips=new Map();videos.forEach(v=>{const link=String(v.link||v.url||"");const id=link.match(/video\/(\d+)/)?.[1];const raw=String(v.username||v.creatorUsername||v.creator||v.creator_name||v.creatorName||v.name||"").replace(/^@/,"").toLowerCase().trim();if(id&&raw&&creatorKeys.has(raw)&&!clips.has(raw))clips.set(raw,{id,name:creatorKeys.get(raw),url:link,username:raw});});
+      const list=Array.from(clips.values());let active=0,timer=null;
+      const showClip=index=>{if(!list.length){stage.innerHTML='<p class="section-sub">Videoclipurile vor apărea aici după asocierea clipurilor publice cu creatorii VORTYX.</p>';document.getElementById("vx-video-counter").textContent="0 / 0";return;}
+       active=(index+list.length)%list.length;const clip=list[active];stage.innerHTML="";const frame=document.createElement("iframe");frame.src="https://www.tiktok.com/player/v1/"+encodeURIComponent(clip.id)+"?autoplay=1&muted=1";frame.title="VORTYX video - "+clip.name;frame.loading="lazy";frame.allow="autoplay; encrypted-media; fullscreen; picture-in-picture";frame.allowFullscreen=true;
+       const meta=document.createElement("div");meta.className="vx-auto-meta";meta.textContent=clip.name+" · @"+clip.username+" ";const link=document.createElement("a");link.href=clip.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="OPEN ON TIKTOK ↗";meta.appendChild(link);stage.append(frame,meta);document.getElementById("vx-video-counter").textContent=(active+1)+" / "+list.length;};
+      document.getElementById("vx-video-prev")?.addEventListener("click",()=>showClip(active-1));document.getElementById("vx-video-next")?.addEventListener("click",()=>showClip(active+1));showClip(0);if(list.length>1)timer=setInterval(()=>showClip(active+1),18000);window.addEventListener("pagehide",()=>{if(timer)clearInterval(timer);},{once:true});
     }
 
     console.log("VORTYX FIREBASE DATA LOADED");
@@ -1297,6 +1324,85 @@ function vxGifBuilder(width,height,delayMs){
 })();
 </script>
 
+
+<!-- VORTYX PREMIUM EXPERIENCE -->
+<style>
+:root{--vx-gold:#c9aa68;--vx-purple:#8653df}
+.vx-premium{background:linear-gradient(180deg,#0a0810,#100b19 55%,#09070e);border-top:1px solid #c9aa6822;border-bottom:1px solid #c9aa6822}
+.vx-premium .container{max-width:1120px}.vx-kicker{color:var(--vx-gold);font-size:11px;letter-spacing:2.6px;font-weight:800;text-align:center;margin-bottom:10px}
+.vx-premium-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.vx-premium-card{background:linear-gradient(145deg,#191323,#0e0b14);border:1px solid #c9aa6840;border-radius:16px;padding:22px;box-shadow:0 12px 30px #0005}
+.vx-premium-card h3{color:#ead9b5;margin:0 0 8px;font-size:16px}.vx-premium-card p{color:#c8bfd2;margin:0;line-height:1.7;font-size:14px}
+.vx-auto-stage{max-width:430px;margin:22px auto 0;background:#100b18;border:1px solid #a87be855;border-radius:18px;overflow:hidden;padding:14px;text-align:center}
+.vx-auto-stage iframe{display:block;width:100%;height:590px;border:0;border-radius:12px;background:#050505}
+.vx-auto-meta{padding:10px 6px 2px;color:#e9ddf5}.vx-auto-meta a{color:#d9bd82;font-weight:700}
+.vx-auto-controls{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:12px}
+.vx-auto-controls button,.vx-submit{border:1px solid #c9aa68;background:#21182a;color:#fff;border-radius:999px;padding:10px 18px;font-weight:700}
+.vx-ranking{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.vx-rank{display:flex;gap:12px;align-items:center;background:#17111f;border:1px solid #a27a4b55;padding:14px;border-radius:13px}
+.vx-rank-num{font:900 20px Orbitron,Arial;color:#d4b879;min-width:32px}.vx-rank small{display:block;color:#a99db6}
+.vx-form{max-width:760px;margin:auto;background:#15101d;border:1px solid #a783cf66;border-radius:18px;padding:24px}
+.vx-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.vx-form label{display:block;color:#e8ddf2;font-size:13px;font-weight:700}
+.vx-form input,.vx-form select{display:block;width:100%;margin-top:6px;padding:12px;border-radius:9px;border:1px solid #51405f;background:#0b0810;color:#fff}
+.vx-form .vx-full{grid-column:1/-1}.vx-form-status{min-height:24px;color:#ddc78e;margin-top:12px;font-size:14px}
+.vx-form button:disabled{opacity:.55;cursor:wait}.vx-faq details{background:#17111f;border:1px solid #ffffff1a;border-radius:12px;padding:16px 18px;margin:10px 0}
+.vx-faq summary{cursor:pointer;color:#f0e5fa;font-weight:700}.vx-faq details p{color:#c9bfd2;line-height:1.7}
+.vx-coming{color:#c9aa68;font-size:12px;letter-spacing:1.5px;font-weight:800}.vx-country-soon{opacity:.78}
+@media(max-width:620px){.vx-form-grid{grid-template-columns:1fr}.vx-form{padding:17px}.vx-auto-stage iframe{height:540px}}
+</style>
+<section class="vx-premium" id="vx-experience"><div class="container">
+<div class="vx-kicker">VORTYX EXPERIENCE</div>
+<h2 class="section-title" data-ro="Talentul tău. Scena ta. VORTYX." data-en="Your talent. Your stage. VORTYX." data-de="Dein Talent. Deine Bühne. VORTYX." data-it="Il tuo talento. Il tuo palco. VORTYX.">Talentul tău. Scena ta. VORTYX.</h2>
+<p class="section-sub" data-ro="Un parteneriat construit în jurul dezvoltării creatorilor." data-en="A partnership built around creator growth." data-de="Eine Partnerschaft, die auf Creator-Wachstum ausgerichtet ist." data-it="Una collaborazione pensata per la crescita dei creator.">Un parteneriat construit în jurul dezvoltării creatorilor.</p>
+<div class="vx-premium-grid">
+<article class="vx-premium-card"><h3>01 · CREATOR SUPPORT</h3><p>Îndrumare personală, comunicare și sprijin pentru activitatea LIVE.</p></article>
+<article class="vx-premium-card"><h3>02 · GROWTH STRATEGY</h3><p>Planuri de dezvoltare, analiză și recomandări practice.</p></article>
+<article class="vx-premium-card"><h3>03 · LIVE COACHING</h3><p>Idei pentru conținut, interacțiune, consecvență și experiența LIVE.</p></article>
+<article class="vx-premium-card"><h3>04 · GLOBAL COMMUNITY</h3><p>O comunitate internațională în care creatorii pot învăța și evolua împreună.</p></article>
+</div></div></section>
+<section id="vx-video-wall"><div class="container"><div class="vx-kicker">VORTYX VIDEO</div>
+<h2 class="section-title">Scena creatorilor noștri</h2><p class="section-sub">Un clip public pentru fiecare creator prezent în biblioteca video VORTYX. Redarea automată este fără sunet, conform regulilor browserului.</p>
+<div id="vx-auto-video" class="vx-auto-stage" aria-live="polite"><p class="section-sub">Se încarcă videoclipurile creatorilor...</p></div>
+<div class="vx-auto-controls"><button type="button" id="vx-video-prev" aria-label="Videoclipul anterior">‹</button><span id="vx-video-counter">—</span><button type="button" id="vx-video-next" aria-label="Videoclipul următor">›</button></div></div></section>
+<section class="vx-premium" id="vx-ranking-section"><div class="container"><div class="vx-kicker">VORTYX LEADERBOARD</div>
+<h2 class="section-title">Creatorii în prim-plan</h2><p class="section-sub">Clasamentul este afișat numai când există date reale de activitate furnizate de sistem.</p>
+<div id="vx-public-ranking" class="vx-ranking"><p class="section-sub">Clasamentul se actualizează după încărcarea datelor creatorilor.</p></div></div></section>
+<section id="vx-global"><div class="container"><div class="vx-kicker">VORTYX GLOBAL</div><h2 class="section-title">One network. Multiple stages.</h2>
+<div class="vx-premium-grid"><article class="vx-premium-card"><h3>🇷🇴 ROMÂNIA</h3><p>VORTYX AGENCY · Piața activă</p></article>
+<article class="vx-premium-card"><h3>🇩🇪 GERMANY</h3><p>VORTYX AGENCY · Piața activă</p></article>
+<article class="vx-premium-card vx-country-soon"><h3>🇮🇹 ITALY</h3><p class="vx-coming">COMING SOON</p></article>
+<article class="vx-premium-card vx-country-soon"><h3>🇬🇧 UNITED KINGDOM</h3><p class="vx-coming">COMING SOON</p></article></div></div></section>
+<section class="vx-premium" id="vx-events"><div class="container"><div class="vx-kicker">VORTYX COMMUNITY</div><h2 class="section-title">Evenimente și battle-uri</h2>
+<p class="section-sub">Calendarul oficial va afișa aici doar evenimente confirmate de echipa VORTYX.</p>
+<div class="vx-premium-grid"><article class="vx-premium-card"><h3>VORTYX BATTLEZONE</h3><p>Anunțurile battle-urilor și înscrierile vor fi publicate în comunitatea oficială.</p></article>
+<article class="vx-premium-card"><h3>VORTYX RISING STARS</h3><p>Program de dezvoltare pentru creatorii aflați la început de drum.</p></article></div></div></section>
+<section id="vx-news"><div class="container"><div class="vx-kicker">VORTYX NEWS</div><h2 class="section-title">Newsroom</h2>
+<p class="section-sub">Noutățile oficiale vor fi publicate după verificarea sursei. Nu afișăm știri sau statistici inventate.</p>
+<div class="vx-premium-grid"><article class="vx-premium-card"><h3>OFFICIAL UPDATES</h3><p>VORTYX AGENCY announcements and verified creator updates.</p></article><article class="vx-premium-card"><h3>CREATOR EDUCATION</h3><p>Practical guidance for safer, stronger LIVE communities.</p></article></div></div></section>
+<section class="vx-premium" id="vx-testimonials"><div class="container"><div class="vx-kicker">COMMUNITY VOICES</div><h2 class="section-title">Experiențe reale. Voci autentice.</h2>
+<p class="section-sub">Publicăm testimoniale numai cu acordul creatorilor și cu declarații verificate.</p><p class="vx-coming" style="text-align:center">CREATOR STORIES · COMING SOON</p></div></section>
+<section id="vx-apply"><div class="container"><div class="vx-kicker">START YOUR VORTYX JOURNEY</div><h2 class="section-title">Aplică pentru VORTYX</h2>
+<p class="section-sub">Trimite datele tale. Cererea ajunge în sistemul agenției pentru analiză.</p>
+<form class="vx-form" id="vx-public-application"><div class="vx-form-grid">
+<label>Nume complet<input name="full_name" required minlength="2" maxlength="100" autocomplete="name"></label>
+<label>TikTok username<input name="tiktok_username" required minlength="2" maxlength="50" placeholder="@username"></label>
+<label>Link profil TikTok<input name="tiktok_url" type="url" placeholder="https://www.tiktok.com/@username"></label>
+<label>WhatsApp<input name="whatsapp" maxlength="40" autocomplete="tel"></label>
+<label>Țara<select name="country_code" required><option value="RO">România</option><option value="DE">Germany</option><option value="IT">Italia</option><option value="GB">United Kingdom</option></select></label>
+<label>Tip solicitare<select name="application_type" required><option value="creator">Creator</option><option value="manager">Manager / Agent</option></select></label>
+<label class="vx-full">Limba preferată<select name="language"><option value="ro">Română</option><option value="en">English</option><option value="de">Deutsch</option><option value="it">Italiano</option></select></label>
+<label class="vx-full" style="position:absolute;left:-10000px" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+</div><p style="font-size:12px;color:#b8adbf;line-height:1.6">Prin trimitere, confirmi că datele sunt corecte și accepți să fii contactat(ă) de VORTYX în legătură cu această solicitare.</p>
+<button class="vx-submit" type="submit">TRIMITE APLICAȚIA</button><div class="vx-form-status" id="vx-application-status" role="status" aria-live="polite"></div></form></div></section>
+<section class="vx-premium" id="vx-faq"><div class="container vx-faq"><div class="vx-kicker">HELP CENTER</div><h2 class="section-title">FAQ</h2>
+<details><summary>Cum pot deveni creator VORTYX?</summary><p>Completează formularul de aplicare. Echipa va analiza solicitarea și te va contacta.</p></details>
+<details><summary>Trebuie să plătesc pentru a aplica?</summary><p>Nu. Formularul de aplicare VORTYX este gratuit.</p></details>
+<details><summary>În ce țări este disponibilă agenția?</summary><p>În prezent, România și Germania. Extinderea în Italia și Regatul Unit va fi anunțată oficial.</p></details>
+<details><summary>Ce suport primesc ca creator?</summary><p>Îndrumare, recomandări de dezvoltare, suport pentru activitatea LIVE și acces la comunitatea VORTYX.</p></details>
+</div></section>
+<!-- END VORTYX PREMIUM EXPERIENCE -->
+
 </main>
 
 <footer>
@@ -1487,6 +1593,28 @@ async function vxGenerateText(){
 </script>
 <!-- END VORTYX AI CREATIVE STUDIO -->
 
+
+
+<script>
+(function(){
+ const form=document.getElementById("vx-public-application");if(!form)return;
+ const status=document.getElementById("vx-application-status");
+ const endpoint="https://ujtqbksmdzgllhxrznrc.supabase.co/rest/v1/applications";
+ const publishableKey="sb_publishable_KNs6EChUczb73DkIPDYsLg_ucOZveRY";
+ form.addEventListener("submit",async function(event){
+  event.preventDefault();status.textContent="";const data=new FormData(form);if(String(data.get("website")||"").trim())return;
+  const username=String(data.get("tiktok_username")||"").trim().replace(/^@/,"");
+  const payload={full_name:String(data.get("full_name")||"").trim(),tiktok_username:username,tiktok_url:String(data.get("tiktok_url")||"").trim()||("https://www.tiktok.com/@"+username),whatsapp:String(data.get("whatsapp")||"").trim()||null,country_code:String(data.get("country_code")||"RO"),application_type:String(data.get("application_type")||"creator"),language:String(data.get("language")||"ro"),status:"new"};
+  if(!payload.full_name||username.length<2){status.textContent="Verifică numele și username-ul TikTok.";return;}
+  const button=form.querySelector('button[type="submit"]');button.disabled=true;status.textContent="Se trimite aplicația...";
+  try{const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","apikey":publishableKey,"Authorization":"Bearer "+publishableKey,"Prefer":"return=minimal"},body:JSON.stringify(payload)});
+   if(!response.ok){const detail=await response.text();throw new Error(detail||"HTTP "+response.status);}
+   form.reset();status.textContent="Aplicația a fost trimisă. Echipa VORTYX te va contacta după analiză.";
+  }catch(error){console.error("VORTYX application:",error);status.textContent="Nu am putut trimite aplicația acum. Verifică datele și încearcă din nou.";}
+  finally{button.disabled=false;}
+ });
+})();
+</script>
 
 </body>
 </html>
