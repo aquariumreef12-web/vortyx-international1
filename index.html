@@ -370,13 +370,44 @@ a:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(
 @media(max-width:760px){header nav{flex-wrap:wrap!important;gap:10px!important}header .navlinks{overflow-x:auto;flex-wrap:nowrap!important;width:100%;padding-bottom:5px;white-space:nowrap}.vx-cover .vx-cover-inner{grid-template-columns:1fr!important}.vx-cover .vx-emblem{aspect-ratio:1.65/1;max-height:300px}.vx-emblem-word{font-size:105px}.vx-program-grid{grid-template-columns:1fr}.vx-cover h1{font-size:clamp(44px,12vw,76px)!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+<style id="vx-compact-studio">
+.vx-brand{display:inline-flex!important;align-items:center;gap:10px}
+.vx-brand img{width:42px;height:42px;object-fit:cover;border-radius:50%}
+.vx-cover .vx-original-emblem{padding:clamp(12px,2vw,28px);aspect-ratio:1;max-width:510px;width:100%;justify-self:center;background:#09090d!important}
+.vx-original-emblem:before{display:none!important}
+.vx-original-emblem img{display:block;width:100%;height:auto;max-height:460px;object-fit:contain;border-radius:50%}
+.vc-studio{padding:clamp(28px,4vw,60px) clamp(14px,3vw,40px)!important;background:#101014!important}
+.vc-wrap{max-width:1160px!important}.vc-studio h2{font-size:clamp(28px,3.8vw,46px)!important;margin:6px 0!important;letter-spacing:-.04em}
+.vc-intro{margin:0 0 18px;font-size:15px}
+.vc-workspace{display:grid;gap:14px}
+.vc-studio .vc-panel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;padding:clamp(14px,2vw,24px)!important;border:1px solid #ffffff20!important;border-radius:14px!important;background:#18171e!important;box-shadow:none!important;align-items:start}
+.vc-editor-controls,.vc-preview,.vc-control-group,.vc-fields>div{min-width:0}
+.vc-panel-heading h3{font-size:22px!important;margin:4px 0 12px!important;letter-spacing:-.03em}
+.vc-control-group{padding:12px;background:#111116;border:1px solid #ffffff13;border-radius:10px;margin-bottom:12px}
+.vc-control-group h4{font-size:14px;margin:0 0 8px;color:#e5d7ff}
+.vc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vc-studio .vc-panel label{font-size:12px!important;margin:8px 0 4px!important}
+.vc-studio .vc-panel input:not([type=color]),.vc-studio .vc-panel select,.vc-studio .vc-panel textarea{padding:8px 10px!important;border-radius:7px!important;border-color:#514562!important;font-size:14px!important;min-width:0}
+.vc-studio .vc-panel button,.vc-studio .vc-panel a:not([hidden]){padding:8px 12px!important;border-radius:7px!important;font-size:13px!important;margin-top:6px}
+.vc-studio .vc-panel details{margin-top:12px;padding:10px 12px!important;border:1px solid #ffffff20!important;border-radius:9px!important;background:#141219}
+.vc-panel summary{font-size:14px;cursor:pointer}
+.vc-panel details p{font-size:13px;margin:8px 0}
+.vc-preview{padding:12px;border:1px solid #ffffff16;border-radius:10px;background:#101015;min-height:120px}
+.vc-preview-stage{display:grid;place-items:center;min-height:100px;margin-top:8px;background:#0a0a0e;border-radius:8px;overflow:hidden}
+.vc-studio .vc-preview canvas,.vc-studio .vc-preview img{max-width:100%!important;max-height:440px!important;width:auto;height:auto;margin:8px auto 0!important;object-fit:contain}
+.vc-studio .vc-preview canvas{margin:0!important}
+.vc-status:empty{display:none}.vc-actions{gap:7px!important;margin-top:5px!important}
+.vc-frames{grid-template-columns:repeat(auto-fill,minmax(62px,1fr))!important}
+@media(max-width:760px){.vc-studio .vc-panel{grid-template-columns:1fr!important;gap:12px}.vc-fields{grid-template-columns:1fr 1fr}.vx-cover .vx-original-emblem{max-width:280px;aspect-ratio:1!important;max-height:none!important}.vx-brand img{width:34px;height:34px}}
+@media(max-width:420px){.vc-fields{grid-template-columns:1fr}}
+</style>
 </head>
 
 <body>
 
 <header>
 <nav>
-<a class="logo" href="#home">VORTYX AGENCY</a>
+<a class="logo vx-brand" href="#home"><img src="./vortyx-logo.jpeg" alt="" width="42" height="42">VORTYX AGENCY</a>
 
 <div class="navlinks">
 <a href="#about">ABOUT</a>
@@ -412,7 +443,7 @@ a:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(
       <div class="vx-cover-actions"><a class="btn primary" href="#join" data-ro="Înscrie-te ca creator" data-en="Join as a creator" data-de="Als Creator beitreten">Înscrie-te ca creator</a><a class="btn secondary" href="#vx-programs" data-ro="Explorează programele" data-en="Explore programs" data-de="Programme entdecken">Explorează programele</a></div>
       <div class="vx-cover-markets"><span>ROMÂNIA</span><i></i><span>DEUTSCHLAND</span></div>
     </div>
-    <div class="vx-cover-art vx-emblem" aria-hidden="true"><div class="vx-emblem-ring"></div><div class="vx-emblem-word">V<span>X</span></div><div class="vx-emblem-caption">VORTYX · CREATOR NETWORK</div></div>
+    <div class="vx-cover-art vx-emblem vx-original-emblem"><img src="./vortyx-logo.jpeg" alt="Emblema originală VORTYX AGENCY" width="640" height="640"></div>
   </div>
 </section>
 <section id="vx-programs" class="vx-programs">
@@ -1119,55 +1150,70 @@ async function vortyxAskAI(message) {
 <section id="vortyx-studio" class="vc-studio">
  <div class="vc-wrap">
   <div class="vc-eyebrow">VORTYX CREATOR STUDIO</div>
-  <h2>Studio vizual</h2>
+  <h2>Video · Creare imagini</h2>
   <p class="vc-intro">Creează postări, coperți și animații pentru comunitatea ta.</p>
-  <div class="vc-grid">
-   <article class="vc-panel">
-    <div class="vc-eyebrow">01 · IMAGINE</div>
-    <h3>Creare imagine</h3>
-    <p>Construiește o imagine cu text și culori proprii. Poți folosi și o fotografie personală.</p>
-    <label for="vc-format">Format</label>
-    <select id="vc-format"><option value="story">Story / TikTok · 9:16</option><option value="post">Postare · 1:1</option><option value="cover">Copertă · 16:9</option></select>
-    <label for="vc-theme">Culori</label>
-    <select id="vc-theme"><option value="violet">Mov VORTYX</option><option value="gold">Aur și negru</option><option value="blue">Albastru neon</option></select>
-    <label for="vc-title">Titlu</label><input id="vc-title" maxlength="70" value="VORTYX CREATOR">
-    <label for="vc-subtitle">Text secundar</label><input id="vc-subtitle" maxlength="90" value="LIVE · COMMUNITY">
-    <label for="vc-background">Fotografie de fundal, opțional</label><input id="vc-background" type="file" accept="image/*">
-    <button id="vc-render" type="button">Creează imaginea</button>
-    <canvas id="vc-canvas" aria-label="Previzualizare imagine"></canvas>
-    <div class="vc-actions"><a id="vc-save" href="#" download="vortyx-imagine.png" hidden>Descarcă PNG</a><button id="vc-add-canvas" type="button" disabled>Adaugă la GIF</button></div>
-    <p id="vc-image-status" class="vc-status" role="status"></p>
-    <details class="vc-live-kit" open><summary>Kit LIVE personalizat</summary>
-     <p>Creează trei materiale PNG pentru anunțul tău LIVE. Funcționează local, fără cotă AI.</p>
-     <label for="vc-live-name">Nume creator</label><input id="vc-live-name" maxlength="60" placeholder="Numele creatorului">
-     <label for="vc-live-handle">Nume TikTok</label><input id="vc-live-handle" maxlength="40" placeholder="@creator">
-     <label for="vc-live-time">Data și ora LIVE</label><input id="vc-live-time" type="datetime-local">
-     <label for="vc-live-topic">Tema LIVE</label><input id="vc-live-topic" maxlength="65" placeholder="De exemplu, sesiune Q&amp;A">
-     <p>Folosește culorile și fotografia de fundal opțională selectate mai sus.</p>
-     <button id="vc-live-create" type="button">Creează Kit LIVE</button>
-     <p id="vc-live-status" class="vc-status" role="status"></p><div id="vc-live-results" class="vc-live-results"></div>
-    </details>
-    <details><summary>Generează o imagine AI din descriere</summary>
-     <p>Necesită serviciul Cloudflare și cotă disponibilă. Editorul de mai sus funcționează local.</p>
-     <label for="vc-ai-prompt">Descriere AI</label><textarea id="vc-ai-prompt" maxlength="1500" placeholder="Descrie imaginea dorită…"></textarea>
-     <button id="vc-ai" type="button">Generează cu AI</button>
+  <div class="vc-workspace">
+   <article class="vc-panel vc-editor">
+    <div class="vc-editor-controls">
+     <div class="vc-panel-heading"><div class="vc-eyebrow">01 · IMAGINE</div><h3>Creare imagine</h3></div>
+     <div class="vc-control-group">
+      <h4>Format și stil</h4>
+      <div class="vc-fields">
+       <div><label for="vc-format">Format</label><select id="vc-format"><option value="story">Story / TikTok · 9:16</option><option value="post">Postare · 1:1</option><option value="cover">Copertă · 16:9</option></select></div>
+       <div><label for="vc-theme">Culori</label><select id="vc-theme"><option value="violet">Mov VORTYX</option><option value="gold">Aur și negru</option><option value="blue">Albastru neon</option></select></div>
+      </div>
+     </div>
+     <div class="vc-control-group">
+      <h4>Conținut</h4>
+      <div class="vc-fields">
+       <div><label for="vc-title">Titlu</label><input id="vc-title" maxlength="70" value="VORTYX CREATOR"></div>
+       <div><label for="vc-subtitle">Text secundar</label><input id="vc-subtitle" maxlength="90" value="LIVE · COMMUNITY"></div>
+      </div>
+      <label for="vc-background">Fotografie de fundal, opțional</label><input id="vc-background" type="file" accept="image/*">
+     </div>
+     <button id="vc-render" type="button">Creează imaginea</button>
+     <details class="vc-live-kit"><summary>Kit LIVE personalizat</summary>
+      <p>Creează trei materiale PNG local, fără cotă AI. Sunt folosite culorile și fotografia de fundal selectate mai sus.</p>
+      <div class="vc-fields">
+       <div><label for="vc-live-name">Nume creator</label><input id="vc-live-name" maxlength="60" placeholder="Numele creatorului"></div>
+       <div><label for="vc-live-handle">Nume TikTok</label><input id="vc-live-handle" maxlength="40" placeholder="@creator"></div>
+       <div><label for="vc-live-time">Data și ora LIVE</label><input id="vc-live-time" type="datetime-local"></div>
+       <div><label for="vc-live-topic">Tema LIVE</label><input id="vc-live-topic" maxlength="65" placeholder="De exemplu, sesiune Q&amp;A"></div>
+      </div>
+      <button id="vc-live-create" type="button">Creează Kit LIVE</button>
+      <p id="vc-live-status" class="vc-status" role="status"></p><div id="vc-live-results" class="vc-live-results"></div>
+     </details>
+     <details><summary>Generare AI din descriere</summary>
+      <p>Necesită serviciul Cloudflare și cotă disponibilă. Editorul local rămâne disponibil.</p>
+      <label for="vc-ai-prompt">Descriere AI</label><textarea id="vc-ai-prompt" maxlength="1500" placeholder="Descrie imaginea dorită…"></textarea>
+      <button id="vc-ai" type="button">Generează cu AI</button>
+      <p id="vc-ai-status" class="vc-status" role="status"></p>
+     </details>
+    </div>
+    <aside class="vc-preview" aria-label="Previzualizare imagini">
+     <div class="vc-eyebrow">PREVIZUALIZARE</div>
+     <div class="vc-preview-stage"><canvas id="vc-canvas" aria-label="Previzualizare imagine"></canvas></div>
+     <div class="vc-actions"><a id="vc-save" href="#" download="vortyx-imagine.png" hidden>Descarcă PNG</a><button id="vc-add-canvas" type="button" disabled>Adaugă la GIF</button></div>
+     <p id="vc-image-status" class="vc-status" role="status"></p>
      <img id="vc-ai-image" alt="Imagine generată cu AI" hidden>
      <div class="vc-actions"><a id="vc-ai-save" download="vortyx-ai.jpg" hidden>Descarcă imaginea AI</a><button id="vc-add-ai" type="button" disabled>Adaugă la GIF</button></div>
-     <p id="vc-ai-status" class="vc-status" role="status"></p>
-    </details>
+    </aside>
    </article>
-   <article class="vc-panel">
-    <div class="vc-eyebrow">02 · ANIMAȚIE</div>
-    <h3>Creare GIF</h3>
-    <p>Încarcă fotografii sau adaugă imaginile din editor. Aranjează cadrele în ordinea dorită.</p>
-    <label for="vc-frames-upload">Fotografii pentru GIF</label><input id="vc-frames-upload" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple>
-    <label for="vc-gif-format">Format GIF</label><select id="vc-gif-format"><option value="square">Pătrat</option><option value="portrait">Portret</option><option value="wide">Lat</option></select>
-    <label for="vc-delay">Durata unui cadru</label><select id="vc-delay"><option value="100">0,1 secunde</option><option value="200" selected>0,2 secunde</option><option value="500">0,5 secunde</option><option value="1000">1 secundă</option></select>
-    <p id="vc-frame-count">0 / 30 cadre</p><div id="vc-frame-list" class="vc-frames"></div>
-    <div class="vc-actions"><button id="vc-gif-create" type="button">Creează GIF</button><button id="vc-clear" type="button">Golește cadrele</button></div>
-    <p id="vc-gif-status" class="vc-status" role="status"></p>
-    <img id="vc-gif-preview" alt="Previzualizare GIF" hidden>
-    <a id="vc-gif-save" download="vortyx-animatie.gif" hidden>Descarcă GIF</a>
+   <article class="vc-panel vc-gif-editor">
+    <div>
+     <div class="vc-panel-heading"><div class="vc-eyebrow">02 · ANIMAȚIE</div><h3>Creare GIF</h3></div>
+     <div class="vc-control-group">
+      <label for="vc-frames-upload">Fotografii pentru GIF</label><input id="vc-frames-upload" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple>
+      <div class="vc-fields">
+       <div><label for="vc-gif-format">Format GIF</label><select id="vc-gif-format"><option value="square">Pătrat</option><option value="portrait">Portret</option><option value="wide">Lat</option></select></div>
+       <div><label for="vc-delay">Durata unui cadru</label><select id="vc-delay"><option value="100">0,1 secunde</option><option value="200" selected>0,2 secunde</option><option value="500">0,5 secunde</option><option value="1000">1 secundă</option></select></div>
+      </div>
+     </div>
+     <p id="vc-frame-count">0 / 30 cadre</p><div id="vc-frame-list" class="vc-frames"></div>
+     <div class="vc-actions"><button id="vc-gif-create" type="button">Creează GIF</button><button id="vc-clear" type="button">Golește cadrele</button></div>
+     <p id="vc-gif-status" class="vc-status" role="status"></p>
+    </div>
+    <aside class="vc-preview"><div class="vc-eyebrow">PREVIZUALIZARE GIF</div><img id="vc-gif-preview" alt="Previzualizare GIF" hidden><a id="vc-gif-save" download="vortyx-animatie.gif" hidden>Descarcă GIF</a></aside>
    </article>
   </div>
  </div>
