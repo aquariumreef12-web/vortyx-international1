@@ -5,6 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080510">
+<meta name="description" content="VORTYX AGENCY — creator network pentru TikTok LIVE. Sprijin, strategie și dezvoltare pentru creatori din România și Germania.">
+<meta property="og:title" content="VORTYX AGENCY | Your Talent. Your Stage.">
+<meta property="og:description" content="Descoperă comunitatea VORTYX și aplică pentru a deveni creator.">
 <title>VORTYX INTERNATIONAL | Beyond Limits</title>
 
 <style>
@@ -331,7 +334,7 @@ footer{
 
 <header>
 <nav>
-<a class="logo" href="#home">VORTYX</a>
+<a class="logo" href="#home">VORTYX AGENCY</a>
 
 <div class="navlinks">
 <a href="#about">ABOUT</a>
@@ -339,6 +342,10 @@ footer{
 <a href="#managers">INVITAȚII</a>
  <a href="#join">JOIN</a>
  <a href="#birthdays">BIRTHDAYS</a>
+ <a href="#vx-video-wall">VIDEO</a>
+ <a href="#vx-ranking-section">TOP 10</a>
+ <a href="#vx-experience">EXPERIENCE</a>
+ <a href="#vx-apply">APPLY</a>
 
 <select id="language" onchange="setLanguage(this.value)">
 <option value="ro">RO</option>
@@ -551,9 +558,9 @@ VORTYX INTERNATIONAL este o re&#539;ea dedicat&#259; creatorilor TikTok LIVE. Co
 <script>
 function setLanguage(lang){
  document.documentElement.lang=lang;
-
  document.querySelectorAll('[data-'+lang+']').forEach(el=>{
-  el.textContent=el.getAttribute('data-'+lang);
+  const value=el.getAttribute('data-'+lang);
+  if(value!==null) el.textContent=value;
  });
 }
 </script>
@@ -745,8 +752,8 @@ const creators=isFeaturedList
     }
     const stage=document.getElementById("vx-auto-video");
     if(stage){
-      const creatorKeys=new Map();creators.forEach(x=>{const u=String(x.username||"").replace(/^@/,"").toLowerCase().trim();if(u)creatorKeys.set(u,String(x.name||u));});
-      const clips=new Map();videos.forEach(v=>{const link=String(v.link||v.url||"");const id=link.match(/video\/(\d+)/)?.[1];const raw=String(v.username||v.creatorUsername||v.creator||v.creator_name||"").replace(/^@/,"").toLowerCase().trim();if(id&&raw&&creatorKeys.has(raw)&&!clips.has(raw))clips.set(raw,{id,name:creatorKeys.get(raw),url:link,username:raw});});
+      const creatorKeys=new Map();creators.forEach(x=>{const u=String(x.username||"").replace(/^@/,"").toLowerCase().trim();const n=String(x.name||"").trim().toLowerCase();if(u)creatorKeys.set(u,String(x.name||u));if(n)creatorKeys.set(n,String(x.name||n));});
+      const clips=new Map();videos.forEach(v=>{const link=String(v.link||v.url||"");const id=link.match(/video\/(\d+)/)?.[1];const raw=String(v.username||v.creatorUsername||v.creator||v.creator_name||v.creatorName||v.name||"").replace(/^@/,"").toLowerCase().trim();if(id&&raw&&creatorKeys.has(raw)&&!clips.has(raw))clips.set(raw,{id,name:creatorKeys.get(raw),url:link,username:raw});});
       const list=Array.from(clips.values());let active=0,timer=null;
       const showClip=index=>{if(!list.length){stage.innerHTML='<p class="section-sub">Videoclipurile vor apărea aici după asocierea clipurilor publice cu creatorii VORTYX.</p>';document.getElementById("vx-video-counter").textContent="0 / 0";return;}
        active=(index+list.length)%list.length;const clip=list[active];stage.innerHTML="";const frame=document.createElement("iframe");frame.src="https://www.tiktok.com/player/v1/"+encodeURIComponent(clip.id)+"?autoplay=1&muted=1";frame.title="VORTYX video - "+clip.name;frame.loading="lazy";frame.allow="autoplay; encrypted-media; fullscreen; picture-in-picture";frame.allowFullscreen=true;
