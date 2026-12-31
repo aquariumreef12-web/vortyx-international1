@@ -1,10 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://aquariumreef12-web.github.io/vortyx-international1/</loc></url>
-  <url><loc>https://aquariumreef12-web.github.io/vortyx-international1/privacy.html</loc></url>
-  <url><loc>https://aquariumreef12-web.github.io/vortyx-international1/terms.html</loc></url>
-  <url><loc>https://aquariumreef12-web.github.io/vortyx-international1/creator.html</loc></url>
-  <url><loc>https://aquariumreef12-web.github.io/vortyx-international1/gaming.html</loc></url>
-  <url><loc>https://aquariumreef12-web.github.io/vortyx-international1/premium.html</loc></url>
-  <url><loc>https://aquariumreef12-web.github.io/vortyx-international1/partners.html</loc></url>
+  <url>
+    <loc>https://aquariumreef12-web.github.io/vortyx-international1/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://aquariumreef12-web.github.io/vortyx-international1/privacy.html</loc>
+  </url>
+  <url>
+    <loc>https://aquariumreef12-web.github.io/vortyx-international1/terms.html</loc>
+  </url>
+  <url>
+    <loc>https://aquariumreef12-web.github.io/vortyx-international1/creator.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://aquariumreef12-web.github.io/vortyx-international1/gaming.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://aquariumreef12-web.github.io/vortyx-international1/premium.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://aquariumreef12-web.github.io/vortyx-international1/partners.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
 </urlset>
