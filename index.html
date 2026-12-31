@@ -718,6 +718,7 @@ VORTYX INTERNATIONAL este o re&#539;ea dedicat&#259; creatorilor TikTok LIVE. Co
   <h2 class="section-title">La mulți ani, creatori!</h2>
   <p class="section-sub">Sărbătorim creatorii agenției în ziua lor. Descoperă clipurile și trimite o felicitare personalizată.</p>
   <div id="vx-birthday-gallery" class="vx-birthday-gallery" aria-live="polite"><p class="section-sub">Se încarcă aniversările…</p></div>
+  <h3 class="section-title" style="font-size:clamp(20px,3vw,28px);margin-top:34px">Următoarele aniversări</h3><div id="vx-birthday-upcoming" class="vx-birthday-gallery" aria-live="polite"><p class="section-sub">Se încarcă…</p></div>
  </div>
 </section>
 <dialog id="vx-birthday-dialog" aria-labelledby="vx-birthday-dialog-title">
@@ -791,6 +792,8 @@ VORTYX INTERNATIONAL este o re&#539;ea dedicat&#259; creatorilor TikTok LIVE. Co
    const actions=el("div","vx-birthday-actions"),button=el("button","","Felicită");button.type="button";button.onclick=()=>congratulate(person);actions.append(button);copy.append(actions);card.append(media,copy);host.append(card);
   });
  }
+ const upcomingHost=document.getElementById("vx-birthday-upcoming");
+ if(upcomingHost)fetch("https://vortyx-ai-engine-2026.aquarium-reef12.workers.dev/api/public-creator-birthdays/upcoming",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("feed");return r.json();}).then(data=>{upcomingHost.replaceChildren();if(!data.ok||!Array.isArray(data.birthdays))throw Error("feed");if(!data.birthdays.length){upcomingHost.append(el("p","section-sub","Nu sunt aniversări publicate în următoarele 30 de zile."));return;}data.birthdays.forEach(person=>{const card=el("article","vx-birthday-card"),copy=el("div","vx-birthday-copy"),when=person.daysUntil===0?"Astăzi":person.daysUntil===1?"Mâine":"Peste "+person.daysUntil+" zile";copy.append(el("div","vx-birthday-date",when),el("h3","",person.name));if(person.username)copy.append(el("p","vx-birthday-date","@"+String(person.username).replace(/^@/,"")));copy.append(el("p","vx-birthday-message",String(person.day)+"/"+String(person.month)));if(person.message)copy.append(el("p","vx-birthday-message",person.message.replaceAll("{nume}",person.name)));card.append(copy);upcomingHost.append(card);});}).catch(()=>upcomingHost.replaceChildren(el("p","section-sub","Aniversările viitoare nu pot fi încărcate momentan.")));
  fetch("https://vortyx-ai-engine-2026.aquarium-reef12.workers.dev/api/public-creator-birthdays",{cache:"no-store"})
   .then(r=>{if(!r.ok)throw Error("feed");return r.json();})
   .then(data=>{if(!data.ok||!Array.isArray(data.birthdays))throw Error("feed");render(data.birthdays);})
