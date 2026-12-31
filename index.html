@@ -1596,6 +1596,29 @@ async function vortyxAskAI(message) {
   <div class="vc-eyebrow">VORTYX CREATOR STUDIO</div>
   <h2>Video · Creare imagini</h2>
   <p class="vc-intro">Creează postări, coperți și animații pentru comunitatea ta.</p>
+  <div class="vc-panel" id="vx-creator-ai-access" style="margin:22px 0;border-color:#c6a45c">
+   <div class="vc-eyebrow">ACCES VORTYX CREATOR AI</div>
+   <h3>Verifică apartenența la agenție</h3>
+   <p>Generarea AI foto și video este disponibilă creatorilor activi VORTYX. Folosim username-ul TikTok și o verificare manuală a profilului, fără cont pe site.</p>
+   <label for="vx-ai-access-username">Username TikTok</label>
+   <input id="vx-ai-access-username" maxlength="24" autocomplete="off" placeholder="username, fără @">
+   <div class="vc-actions">
+    <button id="vx-ai-access-request" type="button">Solicită verificarea</button>
+    <button id="vx-ai-access-submit" type="button" hidden>Am adăugat codul în bio</button>
+   </div>
+   <div id="vx-ai-access-challenge" hidden>
+    <p><strong>Cod public pentru bio TikTok</strong></p><code id="vx-ai-access-code"></code>
+    <p><strong>PIN privat de activare — nu îl publica</strong></p><code id="vx-ai-access-pin"></code>
+    <p>Adaugă codul public în bio, apoi apasă „Am adăugat codul”. Administratorul verifică manual profilul și aprobă accesul.</p>
+   </div>
+   <div id="vx-ai-access-activate" hidden>
+    <label for="vx-ai-access-pin-input">PIN privat</label>
+    <input id="vx-ai-access-pin-input" maxlength="10" autocomplete="off" placeholder="PIN primit la solicitare">
+    <button id="vx-ai-access-activate-button" type="button">Activează accesul AI</button>
+   </div>
+   <p id="vx-ai-access-status" class="vc-status" role="status" aria-live="polite">Introdu username-ul TikTok pentru a începe.</p>
+   <p id="vx-creator-ai-access-enabled" hidden>Acces activ. Poți folosi generarea foto și video. Sesiunea expiră după 30 de zile.</p>
+  </div>
   <div class="vc-workspace">
    <article class="vc-panel vc-editor">
     <div class="vc-editor-controls">
@@ -1635,7 +1658,7 @@ async function vortyxAskAI(message) {
       <select id="vc-ai-style"><option value="cinematic">Cinematic</option><option value="photo">Fotografie realistă</option><option value="illustration">Ilustrație</option><option value="minimal">Minimalist</option></select>
       <label for="vc-ai-prompt">Descriere AI</label>
       <textarea id="vc-ai-prompt" maxlength="1300" placeholder="Exemplu: fundal violet și auriu, lumină cinematică, fără text…"></textarea>
-      <button id="vc-ai" type="button">Generează cu AI</button>
+      <button id="vc-ai" type="button" disabled>Generează cu AI</button>
       <p id="vc-ai-status" class="vc-status" role="status" aria-live="polite"></p>
       <button id="vc-local-fallback" type="button" hidden>Creează un design local</button>
      </section>
@@ -1680,7 +1703,7 @@ async function vortyxAskAI(message) {
     <p>Descrie un clip vertical de 5 secunde. Generarea folosește serviciul Agnes și depinde de disponibilitatea acestuia.</p>
     <label for="vx-text-prompt">Descriere video</label>
     <textarea id="vx-text-prompt" maxlength="3000" placeholder="Descrie scena, mișcarea camerei și lumina…"></textarea>
-    <button type="button" onclick="vxPrepare('text')">Generează / reia verificarea</button>
+    <button id="vx-video-generate" type="button" onclick="vxPrepare('text')" disabled>Generează / reia verificarea</button>
     <p id="vx-studio-status" class="vc-status" role="status" aria-live="polite"></p>
     <div id="vx-video-result" style="display:none">
      <video id="vx-generated-video" controls playsinline preload="metadata"></video>
@@ -1828,7 +1851,7 @@ function vxGifBuilder(width,height,delayMs){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),150000);
   button.disabled=true;$("vc-local-fallback").hidden=true;button.textContent="Se generează…";status.textContent="Generez imaginea AI. Poate dura câteva zeci de secunde.";
   try{
-   const response=await fetch("https://vortyx-ai-engine-2026.aquarium-reef12.workers.dev/api/image-create",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:request.slice(0,1500)}),signal:controller.signal});
+   const response=await fetch("https://vortyx-ai-engine-2026.aquarium-reef12.workers.dev/api/image-create",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+(sessionStorage.getItem("vxCreatorAiToken")||"")},body:JSON.stringify({prompt:request.slice(0,1500)}),signal:controller.signal});
    let result;try{result=await response.json();}catch{throw Error("Serviciul foto a returnat un răspuns nevalid ("+response.status+").");}
    if(!response.ok||!result.ok||!/^data:image\/(?:jpeg|png|webp);base64,/i.test(result.image||""))throw Error(result.error||"Generarea AI a eșuat.");
    const image=await loadImage(result.image);
@@ -2143,7 +2166,7 @@ async function vxPrepare(type) {
       status.textContent = "Trimit cererea către Agnes…";
       const response = await fetch(VORTYX_AI_API + "/api/video-create", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        headers: { "Content-Type": "application/json", "Accept": "application/json", "Authorization": "Bearer " + (sessionStorage.getItem("vxCreatorAiToken") || "") },
         body: JSON.stringify({
           model: VX_VIDEO_MODEL, prompt: prompt.value.trim(), mode: "text",
           seconds: "5", size: "720P", aspect_ratio: "9:16", n: 1
@@ -2174,7 +2197,7 @@ async function vxPrepare(type) {
     for (let i = 0; i < 60; i++) {
       await new Promise(resolve => setTimeout(resolve, pollDelayMs));
       const check = await fetch(VORTYX_AI_API + "/api/video-status", {
-        method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json", "Authorization": "Bearer " + (sessionStorage.getItem("vxCreatorAiToken") || "") },
         body: JSON.stringify({ video_id: activeVideoId, model_name: VX_VIDEO_MODEL })
       });
       const rawProgress = await vxVideoRead(check), progress = vxVideoUnwrap(rawProgress);
@@ -2255,6 +2278,60 @@ async function vxGenerateText(){
 
 
 </script>
+
+<script id="vx-creator-ai-access-client">
+(function(){
+ const api="https://vortyx-ai-engine-2026.aquarium-reef12.workers.dev";
+ const $=id=>document.getElementById(id);
+ const username=()=>$("vx-ai-access-username").value.trim().replace(/^@+/,"").toLowerCase();
+ const status=msg=>{$("vx-ai-access-status").textContent=msg;};
+ function enableGenerators(enabled){
+  $("vc-ai").disabled=!enabled;
+  $("vx-video-generate").disabled=!enabled;
+  $("vx-creator-ai-access-enabled").hidden=!enabled;
+ }
+ async function call(path,payload){
+  const response=await fetch(api+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok||!data.ok)throw new Error(data.error||"Cererea nu a putut fi procesată.");
+  return data;
+ }
+ $("vx-ai-access-request").addEventListener("click",async()=>{
+  const name=username();if(!name){status("Introdu username-ul TikTok.");return;}
+  $("vx-ai-access-request").disabled=true;status("Verific dacă profilul este activ în registrul VORTYX…");
+  try{
+   const data=await call("/api/creator-ai/request",{username:name});
+   if(data.status==="approved"){status(data.message);$("vx-ai-access-activate").hidden=false;return;}
+   $("vx-ai-access-challenge").hidden=false;$("vx-ai-access-submit").hidden=false;
+   $("vx-ai-access-code").textContent=data.verification_code;$("vx-ai-access-pin").textContent=data.activation_pin;
+   status(data.message||"Codul a fost generat.");
+  }catch(error){status(error.message);}
+  finally{$("vx-ai-access-request").disabled=false;}
+ });
+ $("vx-ai-access-submit").addEventListener("click",async()=>{
+  const name=username(),code=$("vx-ai-access-code").textContent.trim();
+  if(!name||!code){status("Solicită mai întâi codul de verificare.");return;}
+  $("vx-ai-access-submit").disabled=true;status("Trimit cererea pentru verificarea administratorului…");
+  try{const data=await call("/api/creator-ai/submit",{username:name,code});$("vx-ai-access-activate").hidden=false;status(data.message);}
+  catch(error){status(error.message);}
+  finally{$("vx-ai-access-submit").disabled=false;}
+ });
+ $("vx-ai-access-activate-button").addEventListener("click",async()=>{
+  const name=username(),pin=$("vx-ai-access-pin-input").value.trim();
+  if(!name||!pin){status("Introdu username-ul și PIN-ul privat.");return;}
+  $("vx-ai-access-activate-button").disabled=true;status("Verific aprobarea…");
+  try{
+   const data=await call("/api/creator-ai/activate",{username:name,pin});
+   sessionStorage.setItem("vxCreatorAiToken",data.access_token);
+   enableGenerators(true);$("vx-ai-access-challenge").hidden=true;$("vx-ai-access-activate").hidden=true;
+   status(data.message);
+  }catch(error){status(error.message);}
+  finally{$("vx-ai-access-activate-button").disabled=false;}
+ });
+ if(sessionStorage.getItem("vxCreatorAiToken"))enableGenerators(true);
+})();
+</script>
+
 <!-- END VORTYX AI CREATIVE STUDIO -->
 
 
