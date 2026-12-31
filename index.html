@@ -618,7 +618,8 @@ document.addEventListener("DOMContentLoaded",()=>{
     </div>
   </div>
 </section>
-<style id="vx-creator-filter-style">.vx-creator-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:0 auto 24px}.vx-creator-filters button{border:1px solid #624b80;background:#17121f;color:#e8def6;border-radius:999px;padding:10px 16px;font:600 13px Inter,sans-serif;cursor:pointer}.vx-creator-filters button:hover,.vx-creator-filters button.is-active{background:#59358a;border-color:#c3a0f1;color:#fff}#vx-creators .vx-creator-card[hidden]{display:none!important}</style>
+<style id="vx-creator-filter-style">.vx-creator-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:0 auto 24px}.vx-creator-filters button{border:1px solid #624b80;background:#17121f;color:#e8def6;border-radius:999px;padding:10px 16px;font:600 13px Inter,sans-serif;cursor:pointer}.vx-creator-filters button:hover,.vx-creator-filters button.is-active{background:#59358a;border-color:#c3a0f1;color:#fff}#vx-creators .vx-creator-card[hidden]{display:none!important}.vx-creators-toggle{display:block;margin:18px auto 0;padding:11px 22px;border:1px solid #8661b1;border-radius:999px;background:#21172d;color:#f5edff;font:600 14px Inter,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}.vx-creators-toggle:hover{background:#59358a;border-color:#c3a0f1}.vx-creators-toggle[hidden]{display:none!important}#vx-creators .vx-creator-card[hidden]{display:none!important}
+</style>
 <!-- FEATURED CREATOR GALLERY -->
 <section id="creators">
   <div class="container">
@@ -994,7 +995,29 @@ const creators=isFeaturedList
       });
     }
     const filterBar=document.querySelector(".vx-creator-filters");
-    if(filterBar&&!filterBar.dataset.bound){filterBar.dataset.bound="1";filterBar.addEventListener("click",event=>{const button=event.target.closest("[data-vx-filter]");if(!button)return;const filter=button.dataset.vxFilter;filterBar.querySelectorAll("[data-vx-filter]").forEach(b=>{const active=b===button;b.classList.toggle("is-active",active);b.setAttribute("aria-pressed",String(active));});creatorsBox?.querySelectorAll(".vx-creator-card").forEach(card=>{card.hidden=filter!=="all"&&card.dataset.vxCategory!==filter;});});}
+    if(creatorsBox){
+      const creatorCards=Array.from(creatorsBox.querySelectorAll(".vx-creator-card"));
+      let showAllCreators=false;
+      const creatorToggle=document.createElement("button");
+      creatorToggle.type="button";
+      creatorToggle.className="vx-creators-toggle";
+      creatorToggle.textContent="Vezi toți creatorii ("+creatorCards.length+")";
+      creatorToggle.setAttribute("aria-expanded","false");
+      creatorToggle.hidden=creatorCards.length<=3;
+      const applyCreatorVisibility=()=>{
+        const activeFilter=filterBar?.querySelector("[data-vx-filter].is-active")?.dataset.vxFilter||"all";
+        const matches=creatorCards.filter(card=>activeFilter==="all"||card.dataset.vxCategory===activeFilter);
+        const visibleSet=new Set(showAllCreators?matches:matches.slice(0,3));
+        creatorCards.forEach(card=>{card.hidden=!visibleSet.has(card);});
+        creatorToggle.hidden=matches.length<=3;
+        creatorToggle.textContent=showAllCreators?"Restrânge lista":"Vezi toți creatorii ("+matches.length+")";
+        creatorToggle.setAttribute("aria-expanded",String(showAllCreators));
+      };
+      creatorToggle.addEventListener("click",()=>{showAllCreators=!showAllCreators;applyCreatorVisibility();});
+      creatorsBox.insertAdjacentElement("afterend",creatorToggle);
+      applyCreatorVisibility();
+      if(filterBar&&!filterBar.dataset.bound){filterBar.dataset.bound="1";filterBar.addEventListener("click",event=>{const button=event.target.closest("[data-vx-filter]");if(!button)return;const filter=button.dataset.vxFilter;filterBar.querySelectorAll("[data-vx-filter]").forEach(b=>{const active=b===button;b.classList.toggle("is-active",active);b.setAttribute("aria-pressed",String(active));});showAllCreators=false;applyCreatorVisibility();});}
+    }
 
     if (videosBox) {
       videosBox.innerHTML = "";
