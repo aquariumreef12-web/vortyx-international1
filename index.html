@@ -401,6 +401,20 @@ a:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(
 @media(max-width:760px){.vc-studio .vc-panel{grid-template-columns:1fr!important;gap:12px}.vc-fields{grid-template-columns:1fr 1fr}.vx-cover .vx-original-emblem{max-width:280px;aspect-ratio:1!important;max-height:none!important}.vx-brand img{width:34px;height:34px}}
 @media(max-width:420px){.vc-fields{grid-template-columns:1fr}}
 </style>
+<style id="vx-live-campaign-style">
+.vx-live-campaigns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin:0 0 28px}
+.vx-live-card{overflow:hidden;border:1px solid #ffffff20;background:#17151e;border-radius:16px;min-width:0}
+.vx-live-cover{aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 75% 30%,#503187,#1c132d 55%,#111016);position:relative}
+.vx-live-cover:before,.vx-live-cover:after{content:"";position:absolute;width:55%;aspect-ratio:1;border:1px solid #b08cfb55;border-radius:50%;transform:rotate(-30deg) scaleY(.65)}
+.vx-live-cover:after{width:75%;border-color:#c6a45c44}
+.vx-live-cover img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1}
+.vx-live-cover span{font-size:clamp(20px,4vw,36px);font-weight:800;letter-spacing:.14em;color:#e3d3ff;z-index:1}
+.vx-live-body{padding:18px}.vx-live-body h3{margin:8px 0;font-size:23px;line-height:1.2;color:#f5f0ff;overflow-wrap:anywhere}
+.vx-live-body p{color:#c3bdce;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.vx-live-tag{font-size:11px;font-weight:700;letter-spacing:.12em;color:#d4b775;text-transform:uppercase}
+.vx-live-dates{font-size:13px;color:#bfa6f3!important}
+.vx-live-message{grid-column:1/-1;color:#b5b1c0;text-align:center;padding:12px}
+</style>
 </head>
 
 <body>
@@ -1474,7 +1488,10 @@ function vxGifBuilder(width,height,delayMs){
 <article class="vx-premium-card vx-country-soon"><h3>🇮🇹 ITALY</h3><p class="vx-coming">COMING SOON</p></article>
 <article class="vx-premium-card vx-country-soon"><h3>🇬🇧 UNITED KINGDOM</h3><p class="vx-coming">COMING SOON</p></article></div></div></section>
 <section class="vx-premium" id="vx-events"><div class="container"><div class="vx-kicker">VORTYX COMMUNITY</div><h2 class="section-title">Evenimente și battle-uri</h2>
-<p class="section-sub">Calendarul oficial va afișa aici doar evenimente confirmate de echipa VORTYX.</p>
+<p class="section-sub">Campanii de gaming și evenimente confirmate de echipa VORTYX.</p>
+<div id="vx-live-campaigns" class="vx-live-campaigns" aria-live="polite">
+ <p class="vx-live-message">Se încarcă activitățile VORTYX…</p>
+</div>
 <div class="vx-premium-grid"><article class="vx-premium-card"><h3>VORTYX BATTLEZONE</h3><p>Anunțurile battle-urilor și înscrierile vor fi publicate în comunitatea oficială.</p></article>
 <article class="vx-premium-card"><h3>VORTYX RISING STARS</h3><p>Program de dezvoltare pentru creatorii aflați la început de drum.</p></article></div></div></section>
 <section id="vx-news"><div class="container"><div class="vx-kicker">VORTYX NEWS</div><h2 class="section-title">Newsroom</h2>
@@ -1716,6 +1733,43 @@ async function vxGenerateText(){
 })();
 </script>
 
+<script id="vx-live-campaign-script">
+(()=>{
+ const host=document.getElementById("vx-live-campaigns");if(!host)return;
+ const endpoint="https://vortyx-ai-engine-2026.aquarium-reef12.workers.dev/api/public-campaigns";
+ const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
+ const date=value=>{if(!value)return "";const d=new Date(value);return Number.isNaN(d.getTime())?"":d.toLocaleDateString("ro-RO",{timeZone:"Europe/Bucharest",day:"numeric",month:"long",year:"numeric"});};
+ let last="";
+ function render(items){
+  host.replaceChildren();
+  if(!items.length){host.append(el("p","vx-live-message","Nu sunt campanii sau evenimente publicate momentan."));return;}
+  for(const item of items){
+   const card=el("article","vx-live-card"),cover=el("div","vx-live-cover");
+   if(typeof item.coverImage==="string"&&item.coverImage.length<=550000&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(item.coverImage)){
+    const img=el("img");img.alt="Copertă "+item.title;img.src=item.coverImage;img.loading="lazy";cover.append(img);
+   }else cover.append(el("span","","VORTYX"));
+   const body=el("div","vx-live-body");
+   body.append(el("div","vx-live-tag",(item.type==="gaming"?"Gaming · Campanie":"Eveniment")+(item.status==="cancelled"?" · Anulat":"")));
+   body.append(el("h3","",item.title));
+   const dates=[date(item.start),date(item.end)].filter(Boolean);
+   if(dates.length)body.append(el("p","vx-live-dates",dates.join(" – ")));
+   if(item.description)body.append(el("p","",item.description));
+   if(item.goalTarget>0){const units={diamonds:"diamante",liveDays:"zile LIVE",activeCreators:"creatori activi"};body.append(el("p","","Obiectiv · "+Number(item.goalTarget).toLocaleString("ro-RO")+" "+(units[item.goalMetric]||"")));}
+   if(item.result)body.append(el("p","","Rezultat · "+item.result));
+   card.append(cover,body);host.append(card);
+  }
+ }
+ async function refresh(){
+  try{
+   const res=await fetch(endpoint,{cache:"no-store"});if(!res.ok)throw Error("feed");
+   const data=await res.json();if(!data.ok||!Array.isArray(data.campaigns))throw Error("feed");
+   const signature=JSON.stringify(data.campaigns);if(signature!==last){last=signature;render(data.campaigns);}
+  }catch{if(!last)host.replaceChildren(el("p","vx-live-message","Campaniile nu pot fi încărcate momentan. Reîncearcă în câteva minute."));}
+ }
+ refresh();setInterval(()=>{if(!document.hidden)refresh();},60000);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
+})();
+</script>
 </body>
 </html>
 
