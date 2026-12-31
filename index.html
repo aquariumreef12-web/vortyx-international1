@@ -718,6 +718,7 @@ VORTYX INTERNATIONAL este o re&#539;ea dedicat&#259; creatorilor TikTok LIVE. Co
 }
 </style>
 
+<style id="vx-video-gallery-dedupe">#videos[hidden]{display:none!important}</style>
 <!-- VORTYX VIDEOS -->
 <section id="videos">
   <div class="container">
@@ -1046,7 +1047,10 @@ const creators=isFeaturedList
     if(stage){
       const creatorKeys=new Map();creators.forEach(x=>{const u=String(x.username||"").replace(/^@/,"").toLowerCase().trim();const n=String(x.name||"").trim().toLowerCase();if(u)creatorKeys.set(u,String(x.name||u));if(n)creatorKeys.set(n,String(x.name||n));});
       const clips=new Map();videos.forEach(v=>{const link=String(v.link||v.url||"");const id=link.match(/video\/(\d+)/)?.[1];const raw=String(v.username||v.creatorUsername||v.creator||v.creator_name||v.creatorName||v.name||"").replace(/^@/,"").toLowerCase().trim();if(id&&raw&&creatorKeys.has(raw)&&!clips.has(raw))clips.set(raw,{id,name:creatorKeys.get(raw),url:link,username:raw});});
-      const list=Array.from(clips.values());let active=0,timer=null;
+      const list=Array.from(clips.values());
+      const legacyVideoSection=document.getElementById("videos");
+      if(legacyVideoSection&&list.length)legacyVideoSection.hidden=true;
+      let active=0,timer=null;
       const showClip=index=>{if(!list.length){stage.innerHTML='<p class="section-sub">Videoclipurile vor apărea aici după asocierea clipurilor publice cu creatorii VORTYX.</p>';document.getElementById("vx-video-counter").textContent="0 / 0";return;}
        active=(index+list.length)%list.length;const clip=list[active];stage.innerHTML="";const frame=document.createElement("iframe");frame.src="https://www.tiktok.com/player/v1/"+encodeURIComponent(clip.id)+"?autoplay=1&muted=1";frame.title="VORTYX video - "+clip.name;frame.loading="lazy";frame.allow="autoplay; encrypted-media; fullscreen; picture-in-picture";frame.allowFullscreen=true;
        const meta=document.createElement("div");meta.className="vx-auto-meta";meta.textContent=clip.name+" · @"+clip.username+" ";const link=document.createElement("a");link.href=clip.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="OPEN ON TIKTOK ↗";meta.appendChild(link);stage.append(frame,meta);document.getElementById("vx-video-counter").textContent=(active+1)+" / "+list.length;};
