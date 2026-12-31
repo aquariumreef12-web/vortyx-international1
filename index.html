@@ -5,10 +5,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b0b0e">
-<meta name="description" content="VORTYX AGENCY — creator network pentru TikTok LIVE. Sprijin, strategie și dezvoltare pentru creatori din România și Germania.">
+<meta name="description" content="VORTYX AGENCY — rețea de creatori TikTok LIVE din România și Germania. Sprijin, strategie, comunitate și oportunități de dezvoltare.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://aquariumreef12-web.github.io/vortyx-international1/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aquariumreef12-web.github.io/vortyx-international1/">
 <meta property="og:title" content="VORTYX AGENCY | Your Talent. Your Stage.">
 <meta property="og:description" content="Descoperă comunitatea VORTYX și aplică pentru a deveni creator.">
+<meta property="og:image" content="https://aquariumreef12-web.github.io/vortyx-international1/vortyx-logo.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VORTYX AGENCY | Your Talent. Your Stage.">
+<meta name="twitter:description" content="Rețea de creatori TikTok LIVE din România și Germania.">
+<meta name="twitter:image" content="https://aquariumreef12-web.github.io/vortyx-international1/vortyx-logo.jpeg">
 <title>VORTYX AGENCY | Talentul tău. Scena ta.</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"VORTYX AGENCY","alternateName":"VORTYX INTERNATIONAL","url":"https://aquariumreef12-web.github.io/vortyx-international1/","logo":"https://aquariumreef12-web.github.io/vortyx-international1/vortyx-logo.jpeg","description":"Rețea de creatori TikTok LIVE, cu sprijin, strategie și dezvoltare pentru creatori din România și Germania.","areaServed":[{"@type":"Country","name":"Romania"},{"@type":"Country","name":"Germany"}]}
+</script>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap');
@@ -553,6 +568,15 @@ document.addEventListener("DOMContentLoaded",()=>{
 #vx-writing-result{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border:1px solid #ffffff20;border-radius:9px;color:#e5dcef}
 @media(max-width:760px){.vc-extra-grid{grid-template-columns:1fr}}
 </style>
+<style id="vx-performance-accessibility">
+.vx-video-play{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 20px;border:1px solid #c5a36a;border-radius:999px;background:linear-gradient(110deg,#35263b,#211824);color:#f5e8c9;font:700 14px Inter,Arial,sans-serif;cursor:pointer}
+.vx-video-play:hover{background:#49334f;border-color:#ead29a}
+.vx-video-poster{display:flex;min-height:260px;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;border:1px solid #9a7abd55;border-radius:16px;background:radial-gradient(ellipse at 50% 25%,#382347,#100c16 72%)}
+.vx-video-poster p{margin:0;color:#cbbbd8}
+.vx-auto-stage iframe{display:block;width:100%;height:580px;border:0;border-radius:14px;background:#09080d}
+@media(max-width:620px){.vx-auto-stage iframe{height:540px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head>
 
 <body>
@@ -848,11 +872,32 @@ VORTYX INTERNATIONAL este o re&#539;ea dedicat&#259; creatorilor TikTok LIVE. Co
 
 <script>
 function setLanguage(lang){
- document.documentElement.lang=lang;
- document.querySelectorAll('[data-'+lang+']').forEach(el=>{
-  const value=el.getAttribute('data-'+lang);
-  if(value!==null) el.textContent=value;
+ const supported=["ro","en","de","it"];
+ if(!supported.includes(lang))lang="ro";
+ document.querySelectorAll("[data-ro],[data-en],[data-de],[data-it]").forEach(el=>{
+  if(!el.hasAttribute("data-ro")){
+   const original=Array.from(el.childNodes).filter(n=>n.nodeType===3).map(n=>n.nodeValue).join("").trim();
+   el.setAttribute("data-ro",original||el.textContent.trim());
+  }
+  const value=el.getAttribute("data-"+lang)||el.getAttribute("data-ro");
+  if(value!==null){
+   const textNode=Array.from(el.childNodes).find(n=>n.nodeType===3);
+   if(textNode)textNode.nodeValue=value;
+   else el.insertBefore(document.createTextNode(value),el.firstChild);
+  }
  });
+ document.documentElement.lang=lang;
+ const descriptions={
+  ro:"VORTYX AGENCY — rețea de creatori TikTok LIVE din România și Germania. Sprijin, strategie, comunitate și oportunități de dezvoltare.",
+  en:"VORTYX AGENCY — TikTok LIVE creator network in Romania and Germany. Support, strategy, community and growth opportunities.",
+  de:"VORTYX AGENCY — TikTok-LIVE-Creator-Netzwerk in Rumänien und Deutschland. Unterstützung, Strategie, Community und Entwicklungsmöglichkeiten.",
+  it:"VORTYX AGENCY — rete di creator TikTok LIVE in Romania e Germania. Supporto, strategia, community e opportunità di crescita."
+ };
+ const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=descriptions[lang];
+ const menu=document.querySelector(".vx-menu-toggle");
+ if(menu&&document.querySelector(".vx-site-header")?.classList.contains("vx-menu-open")){
+  const labels={ro:"Închide",en:"Close",de:"Schließen",it:"Chiudi"};menu.textContent=labels[lang];
+ }
 }
 </script>
 
@@ -1034,16 +1079,22 @@ const creators=isFeaturedList
         const match = videoLink.match(/video\/(\d+)/);
 
         if (match) {
-          const player = document.createElement("iframe");
-          player.src = "https://www.tiktok.com/player/v1/" +
-            match[1] + "?autoplay=1&muted=1";
-          player.width = "100%";
-          player.height = "580";
-          player.style.border = "0";
-          player.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
-          player.allowFullscreen = true;
-          item.appendChild(player);
-        }
+ const play = document.createElement("button");
+ play.type = "button";
+ play.className = "vx-video-play";
+ play.textContent = "▶ Redă clipul";
+ play.setAttribute("aria-label","Redă clipul TikTok: "+(v.title||"VORTYX"));
+ play.addEventListener("click",()=>{
+  const player = document.createElement("iframe");
+  player.src = "https://www.tiktok.com/player/v1/"+match[1]+"?autoplay=0";
+  player.title = v.title || "VORTYX TikTok video";
+  player.width = "100%"; player.height = "580"; player.loading = "lazy";
+  player.referrerPolicy = "strict-origin-when-cross-origin";
+  player.style.border = "0"; player.allow = "encrypted-media; fullscreen; picture-in-picture"; player.allowFullscreen = true;
+  play.replaceWith(player);
+ },{once:true});
+ item.appendChild(play);
+}
 
         if (videoLink) {
           const link = document.createElement("a");
@@ -1064,7 +1115,7 @@ const creators=isFeaturedList
       const ranked=creators.filter(x=>x&&x.name&&Number.isFinite(Number(x.activityScore))&&Number(x.activityScore)>0).sort((a,b)=>Number(b.activityScore)-Number(a.activityScore)).slice(0,10);
       rankingBox.innerHTML="";
       if(!ranked.length){rankingBox.innerHTML='<p class="section-sub">Clasamentul va apărea când sistemul va furniza scoruri reale de activitate.</p>';}
-      ranked.forEach((x,i)=>{const el=document.createElement("article");el.className="vx-rank";const num=document.createElement("span");num.className="vx-rank-num";num.textContent=String(i+1).padStart(2,"0");const info=document.createElement("div");const name=document.createElement("strong");name.textContent=x.name;const score=document.createElement("small");score.textContent="Activity score: "+Number(x.activityScore).toLocaleString();info.append(name,score);el.append(num,info);rankingBox.appendChild(el);});
+      ranked.forEach((x,i)=>{const el=document.createElement("article");el.className="vx-rank";const num=document.createElement("span");num.className="vx-rank-num";num.textContent=String(i+1).padStart(2,"0");const info=document.createElement("div");const name=document.createElement("strong");name.textContent=x.name;const label=document.createElement("small");label.textContent="VORTYX · Creator în prim-plan";info.append(name,label);el.append(num,info);rankingBox.appendChild(el);});
     }
     const stage=document.getElementById("vx-auto-video");
     if(stage){
@@ -1075,9 +1126,16 @@ const creators=isFeaturedList
       if(legacyVideoSection&&list.length)legacyVideoSection.hidden=true;
       let active=0,timer=null;
       const showClip=index=>{if(!list.length){stage.innerHTML='<p class="section-sub">Videoclipurile vor apărea aici după asocierea clipurilor publice cu creatorii VORTYX.</p>';document.getElementById("vx-video-counter").textContent="0 / 0";return;}
-       active=(index+list.length)%list.length;const clip=list[active];stage.innerHTML="";const frame=document.createElement("iframe");frame.src="https://www.tiktok.com/player/v1/"+encodeURIComponent(clip.id)+"?autoplay=1&muted=1";frame.title="VORTYX video - "+clip.name;frame.loading="lazy";frame.allow="autoplay; encrypted-media; fullscreen; picture-in-picture";frame.allowFullscreen=true;
-       const meta=document.createElement("div");meta.className="vx-auto-meta";meta.textContent=clip.name+" · @"+clip.username+" ";const link=document.createElement("a");link.href=clip.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="OPEN ON TIKTOK ↗";meta.appendChild(link);stage.append(frame,meta);document.getElementById("vx-video-counter").textContent=(active+1)+" / "+list.length;};
-      document.getElementById("vx-video-prev")?.addEventListener("click",()=>showClip(active-1));document.getElementById("vx-video-next")?.addEventListener("click",()=>showClip(active+1));showClip(0);if(list.length>1)timer=setInterval(()=>showClip(active+1),18000);window.addEventListener("pagehide",()=>{if(timer)clearInterval(timer);},{once:true});
+ active=(index+list.length)%list.length;const clip=list[active];stage.replaceChildren();
+ const poster=document.createElement("div");poster.className="vx-video-poster";
+ const title=document.createElement("strong");title.textContent=clip.name+" · @"+clip.username;
+ const hint=document.createElement("p");hint.textContent="Redarea pornește numai când alegi să deschizi clipul.";
+ const play=document.createElement("button");play.type="button";play.className="vx-video-play";play.textContent="▶ Redă clipul";
+ const meta=document.createElement("div");meta.className="vx-auto-meta";meta.textContent=clip.name+" · @"+clip.username+" ";
+ const link=document.createElement("a");link.href=clip.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="OPEN ON TIKTOK ↗";meta.appendChild(link);
+ play.addEventListener("click",()=>{const frame=document.createElement("iframe");frame.src="https://www.tiktok.com/player/v1/"+encodeURIComponent(clip.id)+"?autoplay=0";frame.title="VORTYX video - "+clip.name;frame.loading="lazy";frame.referrerPolicy="strict-origin-when-cross-origin";frame.allow="encrypted-media; fullscreen; picture-in-picture";frame.allowFullscreen=true;stage.replaceChildren(frame,meta);},{once:true});
+ poster.append(title,hint,play);stage.append(poster,meta);document.getElementById("vx-video-counter").textContent=(active+1)+" / "+list.length;};
+document.getElementById("vx-video-prev")?.addEventListener("click",()=>showClip(active-1));document.getElementById("vx-video-next")?.addEventListener("click",()=>showClip(active+1));showClip(0);
     }
 
     console.log("VORTYX FIREBASE DATA LOADED");
@@ -1785,7 +1843,7 @@ function vxGifBuilder(width,height,delayMs){
 <label>Tip solicitare<select name="application_type" required><option value="creator">Creator</option><option value="manager">Manager / Agent</option></select></label>
 <label class="vx-full">Limba preferată<select name="language"><option value="ro">Română</option><option value="en">English</option><option value="de">Deutsch</option><option value="it">Italiano</option></select></label>
 <label class="vx-full" style="position:absolute;left:-10000px" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-</div><label class="vx-consent"><input type="checkbox" name="contact_consent" value="yes" required><span>Confirm că datele sunt corecte și sunt de acord să fiu contactat(ă) de VORTYX pentru această solicitare. Am citit <a href="privacy.html" target="_blank" rel="noopener">Politica de confidențialitate</a>.</span></label>
+</div><label class="vx-consent"><input type="checkbox" name="contact_consent" value="yes" required><span><span data-ro="Confirm că datele sunt corecte și sunt de acord să fiu contactat(ă) de VORTYX pentru această solicitare. " data-en="I confirm that my details are accurate and agree to be contacted by VORTYX about this application. " data-de="Ich bestätige die Richtigkeit meiner Angaben und bin damit einverstanden, von VORTYX zu dieser Bewerbung kontaktiert zu werden. " data-it="Confermo che i miei dati sono corretti e acconsento a essere contattato da VORTYX in merito a questa candidatura. ">Confirm că datele sunt corecte și sunt de acord să fiu contactat(ă) de VORTYX pentru această solicitare. </span><a href="privacy.html" target="_blank" rel="noopener" data-ro="Am citit Politica de confidențialitate." data-en="I have read the Privacy Notice." data-de="Ich habe die Datenschutzhinweise gelesen." data-it="Ho letto l'informativa sulla privacy.">Am citit Politica de confidențialitate.</a></span></label>
 <button class="vx-submit" type="submit">TRIMITE APLICAȚIA</button><div class="vx-form-status" id="vx-application-status" role="status" aria-live="polite"></div></form></div></section>
 <section class="vx-premium" id="vx-faq"><div class="container vx-faq"><div class="vx-kicker">HELP CENTER</div><h2 class="section-title">FAQ</h2>
 <details><summary>Cum pot deveni creator VORTYX?</summary><p>Completează formularul de aplicare. Echipa va analiza solicitarea și te va contacta.</p></details>
@@ -1798,9 +1856,9 @@ function vxGifBuilder(width,height,delayMs){
 </main>
 
 <footer>
-  <div class="logo">VORTYX INTERNATIONAL</div>
+  <div class="logo">VORTYX AGENCY</div>
   <p>BEYOND LIMITS · CREATOR NETWORK</p>
-  <p>© 2026 VORTYX INTERNATIONAL</p>
+  <p>© 2026 VORTYX AGENCY</p>
   <div class="legal-links">
     <a href="terms.html">Terms of Service</a>
     <span>|</span>
@@ -1996,7 +2054,7 @@ async function vxGenerateText(){
  form.addEventListener("submit",async function(event){
   event.preventDefault();status.textContent="";const data=new FormData(form);if(String(data.get("website")||"").trim())return;
   const username=String(data.get("tiktok_username")||"").trim().replace(/^@/,"");
-  const payload={full_name:String(data.get("full_name")||"").trim(),tiktok_username:username,tiktok_url:String(data.get("tiktok_url")||"").trim()||("https://www.tiktok.com/@"+username),whatsapp:String(data.get("whatsapp")||"").trim()||null,country_code:String(data.get("country_code")||"RO"),application_type:String(data.get("application_type")||"creator"),language:String(data.get("language")||"ro"),status:"new"};
+  const payload={full_name:String(data.get("full_name")||"").trim(),tiktok_username:username,tiktok_url:String(data.get("tiktok_url")||"").trim()||("https://www.tiktok.com/@"+username),whatsapp:String(data.get("whatsapp")||"").trim()||null,country_code:String(data.get("country_code")||"RO"),application_type:String(data.get("application_type")||"creator"),language:String(data.get("language")||"ro"),status:"new",contact_consent:data.get("contact_consent")==="yes",contact_consent_version:"2026-12-31-v1"};
   if(!payload.full_name||username.length<2){status.textContent="Verifică numele și username-ul TikTok.";return;}
   const button=form.querySelector('button[type="submit"]');button.disabled=true;status.textContent="Se trimite aplicația...";
   try{const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","apikey":publishableKey,"Authorization":"Bearer "+publishableKey,"Prefer":"return=minimal"},body:JSON.stringify(payload)});
