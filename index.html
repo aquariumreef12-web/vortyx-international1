@@ -2302,6 +2302,7 @@ async function vxGenerateText(){
   try{
    const data=await call("/api/creator-ai/request",{username:name});
    if(data.status==="approved"){status(data.message);$("vx-ai-access-activate").hidden=false;return;}
+   if(data.status==="pending_admin"){status(data.message);return;}
    $("vx-ai-access-challenge").hidden=false;$("vx-ai-access-submit").hidden=false;
    $("vx-ai-access-code").textContent=data.verification_code;$("vx-ai-access-pin").textContent=data.activation_pin;
    status(data.message||"Codul a fost generat.");
