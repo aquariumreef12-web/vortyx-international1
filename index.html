@@ -597,6 +597,10 @@ document.addEventListener("DOMContentLoaded",()=>{
     <a href="#vx-video-wall" data-ro="Video" data-en="Video" data-de="Video" data-it="Video">Video</a>
     <a href="#vx-ranking-section">Top 10</a>
     <a href="#vx-experience">VORTYX Experience</a>
+    <a href="#vx-growth-hub">Creator Academy</a>
+    <a href="#vx-gaming-hub">Gaming Hub</a>
+    <a href="#vx-rising-stars">Rising Stars</a>
+    <a href="#vx-referrals">Recomandă VORTYX</a>
     <a href="#vx-apply" data-ro="Formular de aplicare" data-en="Application form" data-de="Bewerbungsformular" data-it="Modulo di candidatura">Formular de aplicare</a>
    </div>
   </details>
@@ -1841,7 +1845,7 @@ function vxGifBuilder(width,height,delayMs){
 <label data-ro="Țara" data-en="Country" data-de="Land" data-it="Paese">Țara<select name="country_code" required><option value="RO" data-ro="România" data-en="Romania" data-de="Rumänien" data-it="Romania">România</option><option value="DE" data-ro="Germania" data-en="Germany" data-de="Deutschland" data-it="Germania">Germany</option><option value="IT" data-ro="Italia" data-en="Italy" data-de="Italien" data-it="Italia">Italia</option><option value="GB" data-ro="Regatul Unit" data-en="United Kingdom" data-de="Vereinigtes Königreich" data-it="Regno Unito">United Kingdom</option></select></label>
 <label data-ro="Tip solicitare" data-en="Application type" data-de="Art der Anfrage" data-it="Tipo di richiesta">Tip solicitare<select name="application_type" required><option value="creator" data-ro="Creator" data-en="Creator" data-de="Creator" data-it="Creator">Creator</option><option value="manager" data-ro="Manager / Agent" data-en="Manager / Agent" data-de="Manager / Agent" data-it="Manager / Agente">Manager / Agent</option></select></label>
 <label class="vx-full" data-ro="Limba preferată" data-en="Preferred language" data-de="Bevorzugte Sprache" data-it="Lingua preferita">Limba preferată<select name="language"><option value="ro">Română</option><option value="en">English</option><option value="de">Deutsch</option><option value="it">Italiano</option></select></label>
-<label class="vx-full" style="position:absolute;left:-10000px" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<label class="vx-full" style="position:absolute;left:-10000px" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><input type="hidden" name="referral_code"><input type="hidden" name="referral_source"><input type="hidden" name="campaign_tag">
 </div><label class="vx-consent"><input type="checkbox" name="contact_consent" value="yes" required><span><span data-ro="Confirm că datele sunt corecte și sunt de acord să fiu contactat(ă) de VORTYX pentru această solicitare. " data-en="I confirm that my details are accurate and agree to be contacted by VORTYX about this application. " data-de="Ich bestätige die Richtigkeit meiner Angaben und bin damit einverstanden, von VORTYX zu dieser Bewerbung kontaktiert zu werden. " data-it="Confermo che i miei dati sono corretti e acconsento a essere contattato da VORTYX in merito a questa candidatura. ">Confirm că datele sunt corecte și sunt de acord să fiu contactat(ă) de VORTYX pentru această solicitare. </span><a href="privacy.html" target="_blank" rel="noopener" data-ro="Am citit Politica de confidențialitate." data-en="I have read the Privacy Notice." data-de="Ich habe die Datenschutzhinweise gelesen." data-it="Ho letto l'informativa sulla privacy.">Am citit Politica de confidențialitate.</a></span></label>
 <button class="vx-submit" type="submit" data-ro="TRIMITE APLICAȚIA" data-en="SUBMIT APPLICATION" data-de="BEWERBUNG SENDEN" data-it="INVIA LA CANDIDATURA">TRIMITE APLICAȚIA</button><div class="vx-form-status" id="vx-application-status" role="status" aria-live="polite"></div></form></div></section>
 <section class="vx-premium" id="vx-faq"><div class="container vx-faq"><div class="vx-kicker">HELP CENTER</div><h2 class="section-title" data-ro="Întrebări frecvente" data-en="Frequently asked questions" data-de="Häufige Fragen" data-it="Domande frequenti">Întrebări frecvente</h2>
@@ -1852,6 +1856,64 @@ function vxGifBuilder(width,height,delayMs){
 </div></section>
 <!-- END VORTYX PREMIUM EXPERIENCE -->
 
+
+<style id="vx-growth-hub-style">
+#vx-growth-hub{padding:76px 22px;background:linear-gradient(180deg,#100b19,#09070d);border-top:1px solid #6c4a8b55}
+.vx-growth-wrap{max-width:1120px;margin:auto}.vx-growth-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:26px}
+.vx-growth-card{padding:22px;border:1px solid #75548c88;border-radius:18px;background:linear-gradient(145deg,#21172b,#100d16);min-width:0}
+.vx-growth-card h3{margin:8px 0;color:#f6eaff}.vx-growth-card p,.vx-growth-card li{color:#cbbbd8;font-size:14px;line-height:1.65}
+.vx-growth-card .vx-mini{font-size:11px;letter-spacing:2px;color:#d9bd82;font-weight:800}
+.vx-growth-card input,.vx-growth-card select{width:100%;margin:7px 0;padding:12px;border-radius:10px;border:1px solid #5f4b73;background:#0d0a12;color:#fff}
+.vx-growth-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.vx-growth-result{margin-top:12px;padding:12px;border-radius:12px;background:#100b18;border:1px solid #8e68b0;color:#eee}
+.vx-growth-lesson{padding:12px 0;border-top:1px solid #ffffff16}.vx-growth-lesson:first-of-type{border-top:0}
+@media(max-width:800px){.vx-growth-grid{grid-template-columns:1fr}.vx-growth-card{padding:19px}}
+</style>
+<section id="vx-growth-hub">
+ <div class="vx-growth-wrap">
+  <div class="vx-kicker">VORTYX CREATOR NETWORK</div>
+  <h2 class="section-title">Crește alături de VORTYX</h2>
+  <p class="section-sub">Un ecosistem pentru creatori LIVE, gaming și comunități care vor să evolueze constant.</p>
+  <div class="vx-growth-grid">
+   <article class="vx-growth-card" id="vx-fit-check">
+    <div class="vx-mini">01 / CREATOR MATCH</div><h3>Descoperă programul potrivit</h3>
+    <p>Răspunde la trei întrebări și primește o recomandare orientativă. Nu este o condiție de acceptare în agenție.</p>
+    <label>Ce tip de conținut creezi?<select id="vx-fit-type"><option value="live">LIVE / Entertainment</option><option value="gaming">Gaming</option><option value="variety">Varietate / Comunitate</option></select></label>
+    <label>Cât de des intri LIVE?<select id="vx-fit-frequency"><option value="new">Sunt la început</option><option value="weekly">De câteva ori pe săptămână</option><option value="daily">Aproape zilnic</option></select></label>
+    <label>Ce vrei să îmbunătățești?<select id="vx-fit-goal"><option value="growth">Creșterea comunității</option><option value="strategy">Strategie și consecvență</option><option value="gaming">Gaming și competiții</option></select></label>
+    <div class="vx-growth-actions"><button class="btn primary" type="button" id="vx-fit-submit">Vezi recomandarea</button></div><div class="vx-growth-result" id="vx-fit-result" aria-live="polite" hidden></div>
+   </article>
+   <article class="vx-growth-card" id="vx-academy-public">
+    <div class="vx-mini">02 / CREATOR ACADEMY</div><h3>Începe cu un plan practic</h3>
+    <div class="vx-growth-lesson"><strong>01 · Pregătește LIVE-ul</strong><p>Definește tema, titlul, obiectivul și primele minute ale sesiunii.</p></div>
+    <div class="vx-growth-lesson"><strong>02 · Construiește comunitatea</strong><p>Salută oamenii, pune întrebări și creează motive pentru revenire.</p></div>
+    <div class="vx-growth-lesson"><strong>03 · Analizează rezultatele</strong><p>Urmărește consecvența, retenția și interacțiunile, nu doar cadourile.</p></div>
+    <div class="vx-growth-lesson"><strong>04 · Îmbunătățește formatul</strong><p>Testează o schimbare pe rând și compară sesiunile.</p></div>
+   </article>
+   <article class="vx-growth-card" id="vx-gaming-hub">
+    <div class="vx-mini">03 / GAMING HUB</div><h3>Gaming, Battlezone și evenimente</h3>
+    <p>Un spațiu dedicat creatorilor de gaming: provocări, sesiuni colaborative, competiții și recomandări de dezvoltare.</p>
+    <ul><li>Participare la evenimente VORTYX.</li><li>Planuri de creștere pentru LIVE Gaming.</li><li>Promovarea creatorilor și a rezultatelor.</li></ul>
+    <div class="vx-growth-actions"><a class="btn secondary" href="#vx-events">Vezi campanii și evenimente</a><a class="btn primary" href="#vx-apply">Aplică pentru Gaming</a></div>
+   </article>
+   <article class="vx-growth-card" id="vx-rising-stars">
+    <div class="vx-mini">04 / VORTYX RISING STARS</div><h3>Progresul merită remarcat</h3>
+    <p>Program de dezvoltare cu obiective periodice, consecvență, progres individual și recunoașterea creatorilor care evoluează.</p>
+    <ul><li>Obiective săptămânale realiste.</li><li>Evaluare a progresului, nu doar a volumului.</li><li>Spotlight pentru creatorii remarcați.</li></ul>
+   </article>
+   <article class="vx-growth-card" id="vx-spotlight">
+    <div class="vx-mini">05 / CREATOR SPOTLIGHT</div><h3>Vocea ta poate inspira comunitatea</h3>
+    <p>Creatorii activi pot fi prezentați în galeria VORTYX, în materialele agenției și în comunicările comunității, cu acordul lor.</p>
+    <div class="vx-growth-actions"><a class="btn secondary" href="#creators">Descoperă creatorii</a><a class="btn primary" href="#vx-apply">Propune-ți profilul</a></div>
+   </article>
+   <article class="vx-growth-card" id="vx-referrals">
+    <div class="vx-mini">06 / VORTYX REFERRAL</div><h3>Invită un creator în comunitate</h3>
+    <p>Recomandă VORTYX unui creator și trimite-i un link personalizat. Recomandarea nu garantează acceptarea și nu implică recompense financiare automate.</p>
+    <label>Username-ul tău TikTok<input id="vx-referrer" maxlength="24" placeholder="username"></label>
+    <div class="vx-growth-actions"><button class="btn primary" type="button" id="vx-referral-create">Generează linkul meu</button></div><div class="vx-growth-result" id="vx-referral-result" aria-live="polite" hidden></div>
+   </article>
+  </div>
+ </div>
+</section>
 </main>
 
 <footer>
@@ -2108,6 +2170,39 @@ async function vxGenerateText(){
  }
  refresh();setInterval(()=>{if(!document.hidden)refresh();},60000);
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
+})();
+</script>
+
+<script id="vx-growth-hub-engine">
+(function(){
+ const $=id=>document.getElementById(id);
+ const clean=(v,max)=>String(v||"").replace(/[^A-Za-z0-9._-]/g,"").slice(0,max);
+ const params=new URLSearchParams(location.search);
+ const readAttribution=()=>{
+  let ref=clean(params.get("ref"),32),source=clean(params.get("utm_source")||document.referrer.split("/")[2]||"direct",40),campaign=clean(params.get("utm_campaign")||"site-organic",80);
+  try{const old=JSON.parse(localStorage.getItem("vx_ref_attribution")||"null");if(!ref&&old&&old.expires>Date.now())ref=clean(old.ref,32);if(source==="direct"&&old&&old.expires>Date.now())source=clean(old.source,40)||source;}catch(_){}
+  if(params.get("ref")||params.get("utm_source")||params.get("utm_campaign")){try{localStorage.setItem("vx_ref_attribution",JSON.stringify({ref,source,campaign,expires:Date.now()+30*86400000}));}catch(_){}}
+  return {ref,source,campaign};
+ };
+ const attr=readAttribution();
+ const form=$("vx-public-application");
+ if(form){["referral_code","referral_source","campaign_tag"].forEach(k=>{const el=form.querySelector('[name="'+k+'"]');if(el)el.value=attr[k==="referral_code"?"ref":k==="referral_source"?"source":"campaign"]||"";});}
+ $("vx-fit-submit")?.addEventListener("click",()=>{
+  const type=$("vx-fit-type").value,frequency=$("vx-fit-frequency").value,goal=$("vx-fit-goal").value;
+  const title=type==="gaming"||goal==="gaming"?"Gaming Hub & Battlezone":frequency==="new"?"Rising Stars – program pentru început":"Creator Growth – plan de dezvoltare";
+  const text="Recomandare orientativă: "+title+". La înscriere, menționează-ți obiectivele pentru ca echipa VORTYX să poată evalua potrivirea.";
+  const box=$("vx-fit-result");box.textContent=text;box.hidden=false;
+  const kind=type==="gaming"?"creator":"creator";const typeSelect=form?.querySelector('[name="application_type"]');if(typeSelect)typeSelect.value=kind;
+  const target=$("vx-apply");if(target){} 
+ });
+ $("vx-referral-create")?.addEventListener("click",()=>{
+  const name=clean($("vx-referrer").value,24).replace(/^@/,"");
+  const box=$("vx-referral-result");
+  if(name.length<2){box.textContent="Introdu username-ul TikTok (minimum 2 caractere).";box.hidden=false;return;}
+  const url=new URL(location.href);url.search="";url.hash="vx-apply";url.searchParams.set("ref",name);url.searchParams.set("utm_source","creator-referral");url.searchParams.set("utm_campaign","vortyx-network");
+  const link=url.toString();box.replaceChildren();const a=document.createElement("a");a.href=link;a.textContent=link;a.target="_blank";a.rel="noopener noreferrer";box.append("Linkul tău este gata: ",a);
+  const copy=document.createElement("button");copy.type="button";copy.className="btn secondary";copy.style.marginLeft="8px";copy.textContent="Copiază";copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(link);copy.textContent="Copiat";}catch(_){copy.textContent="Selectează linkul";}});box.appendChild(copy);box.hidden=false;
+ });
 })();
 </script>
 </body>
