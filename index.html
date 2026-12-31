@@ -713,66 +713,90 @@ VORTYX INTERNATIONAL este o re&#539;ea dedicat&#259; creatorilor TikTok LIVE. Co
 
 <!-- BIRTHDAY MESSAGES -->
 <section id="birthdays">
-  <div class="container">
-    <h2 class="section-title">BIRTHDAY WISHES</h2>
-    <p class="section-sub">A little VORTYX love for our creators on their special day.</p>
-    <div id="vx-birthday-gallery" class="cards" aria-live="polite">
-      <p class="section-sub">Birthday messages will appear here.</p>
-    </div>
-  </div>
+ <div class="container">
+  <div class="vx-kicker">VORTYX COMMUNITY</div>
+  <h2 class="section-title">La mulți ani, creatori!</h2>
+  <p class="section-sub">Sărbătorim creatorii agenției în ziua lor. Descoperă clipurile și trimite o felicitare personalizată.</p>
+  <div id="vx-birthday-gallery" class="vx-birthday-gallery" aria-live="polite"><p class="section-sub">Se încarcă aniversările…</p></div>
+ </div>
 </section>
-
-<style>
-#birthdays .vx-birthday-card{overflow:hidden;padding:0;text-align:left}
-#birthdays .vx-birthday-card img{display:block;width:100%;height:280px;object-fit:cover;background:#090711}
-#birthdays .vx-birthday-copy{padding:20px 22px 24px}
-#birthdays .vx-birthday-copy h3{margin:0 0 5px}
-#birthdays .vx-birthday-date{color:#c7a6e8;font-size:13px;margin:0 0 10px}
-#birthdays .vx-birthday-message{color:#f0e9f8;line-height:1.75;white-space:pre-wrap}
-@media(max-width:600px){#birthdays .vx-birthday-card img{height:230px}}
+<dialog id="vx-birthday-dialog" aria-labelledby="vx-birthday-dialog-title">
+ <form method="dialog"><button class="vx-birthday-close" aria-label="Închide">×</button></form>
+ <h2 id="vx-birthday-dialog-title">Felicită creatorul</h2>
+ <label for="vx-birthday-greeting">Mesajul tău</label>
+ <textarea id="vx-birthday-greeting" rows="5" maxlength="1000"></textarea>
+ <div class="vx-birthday-actions">
+  <button type="button" id="vx-birthday-copy">Copiază mesajul</button>
+  <a id="vx-birthday-profile" target="_blank" rel="noopener noreferrer">Deschide profilul TikTok ↗</a>
+ </div>
+ <p id="vx-birthday-copy-status" role="status"></p>
+</dialog>
+<style id="vx-birthday-style">
+.vx-birthday-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;max-width:1000px;margin:20px auto}
+.vx-birthday-card{background:linear-gradient(145deg,#241831,#131219);border:1px solid #8a64b366;border-radius:16px;overflow:hidden;text-align:left}
+.vx-birthday-copy{padding:18px}
+.vx-birthday-copy h3{margin:4px 0 8px;font-size:24px;color:#f8f2ff}
+.vx-birthday-date{color:#d7b87d;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.vx-birthday-message{color:#ddd3e8;line-height:1.55;white-space:pre-wrap}
+.vx-birthday-media{display:grid;place-items:center;min-height:110px;background:#100d17;overflow:hidden}
+.vx-birthday-media iframe{display:block;width:100%;height:460px;border:0}
+.vx-birthday-actions,.vx-birthday-clips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.vx-birthday-actions button,.vx-birthday-actions a,.vx-birthday-clips button,.vx-birthday-clips a,.vx-birthday-play{display:inline-block;padding:9px 13px;border:1px solid #8661b1;border-radius:9px;background:#39224f;color:#f8f1ff;font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}
+.vx-birthday-play{margin:18px}
+#vx-birthday-dialog{width:min(92vw,480px);padding:24px;background:#1a1422;color:#f5efff;border:1px solid #7955a0;border-radius:16px}
+#vx-birthday-dialog::backdrop{background:#0009}
+#vx-birthday-dialog textarea{display:block;width:100%;box-sizing:border-box;margin:8px 0;background:#100d17;border:1px solid #70528d;border-radius:8px;color:#fff;padding:10px;font:inherit}
+.vx-birthday-close{float:right;background:transparent;color:#fff;border:0;font-size:25px;cursor:pointer}
+#vx-birthday-copy-status{min-height:1.4em;font-size:13px;color:#d7b87d}
 </style>
-
-<script>
-(async function loadBirthdayMessages(){
-  const gallery=document.getElementById("vx-birthday-gallery");
-  if(!gallery)return;
-  try{
-    const response=await fetch("./birthdays.json",{cache:"no-store"});
-    if(!response.ok)throw new Error("Birthday messages file is not available");
-    const posts=await response.json();
-    if(!Array.isArray(posts)||!posts.length){
-      gallery.innerHTML='<p class="section-sub">Birthday messages will appear here soon.</p>';
-      return;
-    }
-    gallery.replaceChildren();
-    posts.slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))).forEach(post=>{
-      const card=document.createElement("article");
-      card.className="card vx-birthday-card";
-      const image=document.createElement("img");
-      image.src=String(post.image||"");
-      image.alt=post.name?"Birthday photo for "+post.name:"Birthday photo";
-      image.loading="lazy";
-      const copy=document.createElement("div");
-      copy.className="vx-birthday-copy";
-      const heading=document.createElement("h3");
-      heading.textContent=post.name||"Our creator";
-      const date=document.createElement("p");
-      date.className="vx-birthday-date";
-      date.textContent=post.date||"";
-      const message=document.createElement("p");
-      message.className="vx-birthday-message";
-      message.textContent=post.message||"Happy birthday from VORTYX INTERNATIONAL!";
-      copy.append(heading,date,message);
-      card.append(image,copy);
-      gallery.appendChild(card);
-    });
-  }catch(error){
-    gallery.innerHTML='<p class="section-sub">Birthday messages will appear here soon.</p>';
-    console.info("Birthday gallery is not published yet.",error.message);
-  }
+<script id="vx-birthday-feed">
+(()=>{
+ const host=document.getElementById("vx-birthday-gallery"),dialog=document.getElementById("vx-birthday-dialog");
+ if(!host||!dialog)return;
+ const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
+ const clipInfo=value=>{
+  try{const u=new URL(value);if(u.protocol!=="https:"||!["tiktok.com","www.tiktok.com","vm.tiktok.com","vt.tiktok.com"].includes(u.hostname))return null;
+   return {url:u.origin+u.pathname,id:u.pathname.match(/\/video\/(\d+)/)?.[1]||""};
+  }catch{return null;}
+ };
+ function congratulate(person){
+  const message=(person.message||"La mulți ani, {nume}! Mult succes și bucurii!").replaceAll("{nume}",person.name);
+  document.getElementById("vx-birthday-greeting").value=message;
+  document.getElementById("vx-birthday-copy-status").textContent="";
+  const profile=document.getElementById("vx-birthday-profile"),user=String(person.username||"").replace(/^@/,"");
+  profile.hidden=!/^[A-Za-z0-9._]{2,24}$/.test(user);
+  if(!profile.hidden)profile.href="https://www.tiktok.com/@"+encodeURIComponent(user);
+  dialog.showModal();
+ }
+ document.getElementById("vx-birthday-copy").onclick=async()=>{
+  const field=document.getElementById("vx-birthday-greeting"),status=document.getElementById("vx-birthday-copy-status");
+  try{await navigator.clipboard.writeText(field.value);status.textContent="Mesaj copiat. Îl poți trimite creatorului.";}
+  catch{field.focus();field.select();status.textContent="Selectează și copiază mesajul manual.";}
+ };
+ function render(items){
+  host.replaceChildren();
+  if(!items.length){host.append(el("p","section-sub","Astăzi nu sunt aniversări publicate. Revino pentru următoarele felicitări."));return;}
+  items.forEach(person=>{
+   const card=el("article","vx-birthday-card"),media=el("div","vx-birthday-media"),copy=el("div","vx-birthday-copy");
+   const clips=(Array.isArray(person.clips)?person.clips:[]).map(clipInfo).filter(Boolean);
+   function play(clip){
+    if(!clip.id){const a=el("a","vx-birthday-play","Deschide clipul pe TikTok ↗");a.href=clip.url;a.target="_blank";a.rel="noopener noreferrer";media.replaceChildren(a);return;}
+    const frame=el("iframe");frame.src="https://www.tiktok.com/player/v1/"+clip.id+"?autoplay=0";frame.title="Clip TikTok · "+person.name;frame.allow="encrypted-media; fullscreen; picture-in-picture";frame.allowFullscreen=true;media.replaceChildren(frame);
+   }
+   if(clips.length){const button=el("button","vx-birthday-play","▶ Vezi clipul");button.type="button";button.onclick=()=>play(clips[0]);media.append(button);}
+   copy.append(el("div","vx-birthday-date","Aniversare astăzi"),el("h3","",person.name));
+   if(person.username)copy.append(el("p","vx-birthday-date","@"+String(person.username).replace(/^@/,"")));
+   if(person.message)copy.append(el("p","vx-birthday-message",person.message.replaceAll("{nume}",person.name)));
+   if(clips.length>1){const list=el("div","vx-birthday-clips");clips.forEach((clip,i)=>{const b=el("button","","Clip "+(i+1));b.type="button";b.onclick=()=>play(clip);list.append(b);});copy.append(list);}
+   const actions=el("div","vx-birthday-actions"),button=el("button","","Felicită");button.type="button";button.onclick=()=>congratulate(person);actions.append(button);copy.append(actions);card.append(media,copy);host.append(card);
+  });
+ }
+ fetch("https://vortyx-ai-engine-2026.aquarium-reef12.workers.dev/api/public-creator-birthdays",{cache:"no-store"})
+  .then(r=>{if(!r.ok)throw Error("feed");return r.json();})
+  .then(data=>{if(!data.ok||!Array.isArray(data.birthdays))throw Error("feed");render(data.birthdays);})
+  .catch(()=>host.replaceChildren(el("p","section-sub","Aniversările nu pot fi încărcate momentan. Reîncearcă mai târziu.")));
 })();
 </script>
-
 
 <!-- JOIN -->
 
