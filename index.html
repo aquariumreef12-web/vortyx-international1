@@ -2238,6 +2238,10 @@ async function vxGenerateText(){
  });
 })();
 </script>
+
+<script id="vx-featured-paths-actions">
+(()=>{document.querySelectorAll("#creators .vx-featured-path[data-vx-filter]").forEach(card=>{card.addEventListener("click",()=>{const filter=card.dataset.vxFilter;const target=document.querySelector('#creators .vx-creator-filters [data-vx-filter="'+filter+'"]');if(target){target.click();document.getElementById("vx-creators")?.scrollIntoView({behavior:"smooth",block:"start"});}});});})();
+</script>
 </body>
 </html>
 
