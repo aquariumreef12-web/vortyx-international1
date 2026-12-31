@@ -1987,9 +1987,9 @@ function vxGifBuilder(width,height,delayMs){
 <p class="section-sub" data-ro="Trimite datele tale. Cererea ajunge în sistemul agenției pentru analiză." data-en="Submit your details. Your application will be sent to the agency team for review." data-de="Sende deine Angaben. Deine Bewerbung wird vom Agenturteam geprüft." data-it="Invia i tuoi dati. La richiesta sarà inoltrata al team dell’agenzia per la valutazione.">Trimite datele tale. Cererea ajunge în sistemul agenției pentru analiză.</p>
 <form class="vx-form" id="vx-public-application"><div class="vx-form-grid">
 <label data-ro="Nume complet" data-en="Full name" data-de="Vollständiger Name" data-it="Nome completo">Nume complet<input name="full_name" required minlength="2" maxlength="100" autocomplete="name"></label>
-<label data-ro="TikTok username" data-en="TikTok username" data-de="TikTok-Benutzername" data-it="Username TikTok">TikTok username<input name="tiktok_username" required minlength="2" maxlength="50" placeholder="@username"></label>
-<label data-ro="Link profil TikTok" data-en="TikTok profile link" data-de="TikTok-Profillink" data-it="Link del profilo TikTok">Link profil TikTok<input name="tiktok_url" type="url" placeholder="https://www.tiktok.com/@username"></label>
-<label data-ro="WhatsApp" data-en="WhatsApp" data-de="WhatsApp" data-it="WhatsApp">WhatsApp<input name="whatsapp" maxlength="40" autocomplete="tel"></label>
+<label data-ro="TikTok username" data-en="TikTok username" data-de="TikTok-Benutzername" data-it="Username TikTok">TikTok username<input name="tiktok_username" required minlength="2" maxlength="50" placeholder="@username" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="text"></label>
+<label data-ro="Link profil TikTok" data-en="TikTok profile link" data-de="TikTok-Profillink" data-it="Link del profilo TikTok">Link profil TikTok<input name="tiktok_url" type="url" placeholder="https://www.tiktok.com/@username" autocomplete="url" inputmode="url"></label>
+<label data-ro="WhatsApp" data-en="WhatsApp" data-de="WhatsApp" data-it="WhatsApp">WhatsApp<input name="whatsapp" maxlength="40" autocomplete="tel" inputmode="tel"></label>
 <label data-ro="Țara" data-en="Country" data-de="Land" data-it="Paese">Țara<select name="country_code" required><option value="RO" data-ro="România" data-en="Romania" data-de="Rumänien" data-it="Romania">România</option><option value="DE" data-ro="Germania" data-en="Germany" data-de="Deutschland" data-it="Germania">Germany</option></select></label>
 <label data-ro="Tip solicitare" data-en="Application type" data-de="Art der Anfrage" data-it="Tipo di richiesta">Tip solicitare<select name="application_type" required><option value="creator" data-ro="Creator" data-en="Creator" data-de="Creator" data-it="Creator">Creator</option><option value="manager" data-ro="Manager / Agent" data-en="Manager / Agent" data-de="Manager / Agent" data-it="Manager / Agente">Manager / Agent</option></select></label>
 <label class="vx-full" data-ro="Limba preferată" data-en="Preferred language" data-de="Bevorzugte Sprache" data-it="Lingua preferita">Limba preferată<select name="language"><option value="ro">Română</option><option value="en">English</option><option value="de">Deutsch</option><option value="it">Italiano</option></select></label>
@@ -2070,7 +2070,7 @@ function vxGifBuilder(width,height,delayMs){
 <footer>
   <div class="logo">VORTYX AGENCY</div>
   <p>BEYOND LIMITS · CREATOR NETWORK</p>
-  <p>© 2026 VORTYX AGENCY</p>
+  <p>© 2027 VORTYX AGENCY</p>
   <div class="legal-links">
     <a href="terms.html">Termeni de utilizare</a>
     <span>|</span>
@@ -2344,9 +2344,12 @@ async function vxGenerateText(){
   const type=$("vx-fit-type").value,frequency=$("vx-fit-frequency").value,goal=$("vx-fit-goal").value;
   const title=type==="gaming"||goal==="gaming"?"Gaming Hub & Battlezone":frequency==="new"?"Rising Stars – program pentru început":"Creator Growth – plan de dezvoltare";
   const text="Recomandare orientativă: "+title+". La înscriere, menționează-ți obiectivele pentru ca echipa VORTYX să poată evalua potrivirea.";
-  const box=$("vx-fit-result");box.textContent=text;box.hidden=false;
-  const kind=type==="gaming"?"creator":"creator";const typeSelect=form?.querySelector('[name="application_type"]');if(typeSelect)typeSelect.value=kind;
-  const target=$("vx-apply");if(target){} 
+  const box=$("vx-fit-result");box.replaceChildren();
+  const message=document.createElement("p");message.textContent=text;
+  const apply=document.createElement("a");apply.className="btn primary";apply.href="#vx-apply";apply.textContent="Aplică pentru program";
+  apply.addEventListener("click",()=>{const typeSelect=form?.querySelector('[name="application_type"]');if(typeSelect)typeSelect.value="creator";});
+  box.append(message,apply);box.hidden=false;
+  const typeSelect=form?.querySelector('[name="application_type"]');if(typeSelect)typeSelect.value="creator";
  });
  $("vx-referral-create")?.addEventListener("click",()=>{
   const name=clean($("vx-referrer").value,24).replace(/^@/,"");
