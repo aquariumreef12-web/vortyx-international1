@@ -577,6 +577,21 @@ document.addEventListener("DOMContentLoaded",()=>{
 @media(max-width:620px){.vx-auto-stage iframe{height:540px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
+
+<style id="vx-featured-paths-style">
+#creators .vx-featured-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 22px}
+#creators .vx-featured-path{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:155px;padding:20px;text-align:left;border:1px solid #76518f;border-radius:16px;background:linear-gradient(145deg,#24172f,#100b17);color:#f7efff;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+#creators .vx-featured-path:hover,#creators .vx-featured-path:focus-visible{transform:translateY(-3px);border-color:#d1a5ff;background:linear-gradient(145deg,#332044,#171020)}
+#creators .vx-featured-path strong{font-size:18px}#creators .vx-featured-path small{color:#cbbbd8;line-height:1.5}#creators .vx-featured-path b{margin-top:auto;color:#e3c88e;font-size:13px}
+#creators .vx-path-icon{font-size:10px;font-weight:900;letter-spacing:2px;color:#e3c88e}
+#vx-agency-film{margin:22px auto 30px;max-width:900px;padding:16px;border:1px solid #76518f;border-radius:18px;background:linear-gradient(145deg,#24172f,#100b17);box-shadow:0 16px 42px #0005}
+#vx-agency-film .vx-film-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+#vx-agency-film .vx-film-heading strong{color:#f7efff;letter-spacing:1px}#vx-agency-film .vx-film-heading span{font-size:11px;letter-spacing:2px;color:#e3c88e}
+#vx-agency-film iframe{display:block;width:100%;aspect-ratio:16/9;min-height:230px;border:0;border-radius:12px;background:#090610}
+#vx-agency-film .vx-film-link{display:inline-block;margin-top:10px;color:#d9bd82;font-size:13px}
+@media(max-width:720px){#creators .vx-featured-paths{grid-template-columns:1fr;gap:10px}#creators .vx-featured-path{min-height:0;padding:16px}#vx-agency-film{padding:10px}#vx-agency-film iframe{min-height:200px}}
+</style>
+
 </head>
 
 <body>
@@ -658,6 +673,12 @@ document.addEventListener("DOMContentLoaded",()=>{
     <div class="creator-eyebrow">VORTYX TALENT</div>
     <h2 class="section-title" data-ro="CREATORI ÎN PRIM-PLAN" data-en="FEATURED CREATORS" data-de="CREATOR IM FOKUS">CREATORI ÎN PRIM-PLAN</h2>
     <p class="section-sub" data-ro="Creatorii care duc energia VORTYX mai departe. O selecție a celor mai activi membri ai comunității." data-en="Meet the creators shaping the VORTYX community. A curated showcase of our most active talent." data-de="Lerne die Creator kennen, die die VORTYX-Community prägen. Eine Auswahl unserer aktivsten Talente.">Creatorii care duc energia VORTYX mai departe. O selecție a celor mai activi membri ai comunității.</p>
+
+    <div class="vx-featured-paths" aria-label="Descoperă creatorii VORTYX">
+      <button type="button" class="vx-featured-path" data-vx-filter="live"><span class="vx-path-icon">LIVE</span><strong>Creatorii LIVE</strong><small>Descoperă gazdele și comunitățile active.</small><b>Vezi creatorii →</b></button>
+      <button type="button" class="vx-featured-path" data-vx-filter="gaming"><span class="vx-path-icon">GAME</span><strong>Gaming Creators</strong><small>Creatori de gaming, battle-uri și entertainment.</small><b>Descoperă gaming →</b></button>
+      <button type="button" class="vx-featured-path" data-vx-filter="rising"><span class="vx-path-icon">RISING</span><strong>Rising Stars</strong><small>Talente în ascensiune din rețeaua VORTYX.</small><b>Vezi talentele →</b></button>
+    </div>
     <div class="vx-creator-filters" role="group" aria-label="Filtrează creatorii"><button type="button" class="is-active" data-vx-filter="all" aria-pressed="true">Toți creatorii</button><button type="button" data-vx-filter="gaming" aria-pressed="false">Gaming</button><button type="button" data-vx-filter="rising" aria-pressed="false">Rising Stars</button><button type="button" data-vx-filter="live" aria-pressed="false">LIVE</button></div><div id="vx-creators" class="cards"></div>
   </div>
 </section>
@@ -757,6 +778,12 @@ VORTYX INTERNATIONAL este o re&#539;ea dedicat&#259; creatorilor TikTok LIVE. Co
   <div class="container">
     <h2 class="section-title">VORTYX VIDEOS</h2>
     <p class="section-sub">DISCOVER OUR LATEST VIDEOS</p>
+
+    <div id="vx-agency-film">
+      <div class="vx-film-heading"><strong>VORTYX AGENCY · OFFICIAL VIDEO</strong><span>WELCOME TO VORTYX</span></div>
+      <iframe src="https://www.tiktok.com/player/v1/7705461297340517654?autoplay=1&muted=1" title="Clipul oficial VORTYX AGENCY" loading="eager" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <a class="vx-film-link" href="https://www.tiktok.com/@vortyx.agency/video/7705461297340517654" target="_blank" rel="noopener noreferrer">Deschide clipul oficial pe TikTok ↗</a>
+    </div>
     <div id="vx-videos" class="cards"></div>
   </div>
 </section>
