@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aquariumreef12-web.github.io/vortyx-international1/sitemap.xml
