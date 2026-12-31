@@ -597,6 +597,10 @@ document.addEventListener("DOMContentLoaded",()=>{
     <a href="#vx-video-wall" data-ro="Video" data-en="Video" data-de="Video" data-it="Video">Video</a>
     <a href="#vx-ranking-section">Top 10</a>
     <a href="#vx-experience">VORTYX Experience</a>
+    <a href="creator.html">Devino creator</a>
+    <a href="gaming.html">Gaming</a>
+    <a href="premium.html">Premium Partners</a>
+    <a href="partners.html">Manager / Agent</a>
     <a href="#vx-growth-hub">Creator Academy</a>
     <a href="#vx-gaming-hub">Gaming Hub</a>
     <a href="#vx-rising-stars">Rising Stars</a>
@@ -2186,6 +2190,8 @@ async function vxGenerateText(){
  };
  const attr=readAttribution();
  const form=$("vx-public-application");
+ const requestedType=params.get("type");
+ if(form&&["creator","manager"].includes(requestedType)){const typeField=form.querySelector('[name="application_type"]');if(typeField)typeField.value=requestedType;}
  if(form){["referral_code","referral_source","campaign_tag"].forEach(k=>{const el=form.querySelector('[name="'+k+'"]');if(el)el.value=attr[k==="referral_code"?"ref":k==="referral_source"?"source":"campaign"]||"";});}
  $("vx-fit-submit")?.addEventListener("click",()=>{
   const type=$("vx-fit-type").value,frequency=$("vx-fit-frequency").value,goal=$("vx-fit-goal").value;
