@@ -670,6 +670,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  <div class="navlinks vx-main-links" id="vx-main-menu">
   <a href="#about" data-ro="Agenția" data-en="Agency" data-de="Agentur" data-it="Agenzia">Agenția</a>
   <a href="#creators" data-ro="Creatori" data-en="Creators" data-de="Creator" data-it="Creator">Creatori</a>
+  <a href="./brands.html" data-ro="Pentru firme" data-en="For brands" data-de="Für Marken" data-it="Per i brand">Pentru firme</a>
   <a href="#vx-events" data-ro="Campanii" data-en="Campaigns" data-de="Kampagnen" data-it="Campagne">Campanii</a>
   <details class="vx-more"><summary data-ro="Mai multe" data-en="More" data-de="Mehr" data-it="Altro">Mai multe</summary>
    <div class="vx-more-panel">
@@ -2478,6 +2479,43 @@ async function vxGenerateText(){
 
 <script id="vx-featured-paths-actions">
 (()=>{document.querySelectorAll("#creators .vx-featured-path[data-vx-filter]").forEach(card=>{card.addEventListener("click",()=>{const filter=card.dataset.vxFilter;const target=document.querySelector('#creators .vx-creator-filters [data-vx-filter="'+filter+'"]');if(target){target.click();document.getElementById("vx-creators")?.scrollIntoView({behavior:"smooth",block:"start"});}});});})();
+</script>
+
+<script id="vx-brand-partnership-submit">
+(()=> {
+ const form=document.getElementById("vx-brand-partnership-form"); if(!form)return;
+ const status=document.getElementById("vx-brand-form-status");
+ const endpoint="https://ujtqbksmdzgllhxrznrc.supabase.co/rest/v1/brand_partnership_requests";
+ const key="sb_publishable_KNs6EChUczb73DkIPDYsLg_ucOZveRY";
+ form.addEventListener("submit",async e=>{
+  e.preventDefault(); status.textContent="";
+  const fd=new FormData(form); if(String(fd.get("website")||"").trim()) return;
+  const payload={
+   company_name:String(fd.get("company_name")||"").trim(),
+   website:String(fd.get("company_website")||"").trim()||null,
+   contact_name:String(fd.get("contact_name")||"").trim(),
+   contact_email:String(fd.get("contact_email")||"").trim(),
+   contact_phone:String(fd.get("contact_phone")||"").trim()||null,
+   industry:String(fd.get("industry")||"").trim()||null,
+   country_code:String(fd.get("country_code")||"RO"),
+   campaign_type:String(fd.get("campaign_type")||"other"),
+   product_service:String(fd.get("product_service")||"").trim(),
+   target_audience:String(fd.get("target_audience")||"").trim()||null,
+   budget_range:String(fd.get("budget_range")||"").trim()||null,
+   preferred_period:String(fd.get("preferred_period")||"").trim()||null,
+   brief:String(fd.get("brief")||"").trim()||null,
+   status:"new"
+  };
+  if(!fd.get("privacy_consent")){status.textContent="Te rugăm să confirmi acordul de contact.";return;}
+  const btn=form.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent="Se trimite…";
+  try{
+   const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","apikey":key,"Authorization":"Bearer "+key,"Prefer":"return=minimal"},body:JSON.stringify(payload)});
+   if(!r.ok){const t=await r.text();throw new Error(t||"Solicitarea nu a putut fi trimisă.");}
+   form.reset();status.textContent="Solicitarea a fost trimisă către echipa VORTYX. Revenim după analiză.";
+  }catch(err){status.textContent="Nu am putut trimite solicitarea. "+(err.message||"Încearcă din nou.");}
+  finally{btn.disabled=false;btn.textContent="Trimite solicitarea";}
+ });
+})();
 </script>
 </body>
 </html>
