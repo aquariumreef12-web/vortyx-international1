@@ -1841,7 +1841,7 @@ function vxGifBuilder(width,height,delayMs){
  };
  $("vc-ai").onclick=async()=>{
   const prompt=$("vc-ai-prompt").value.trim(),status=$("vc-ai-status"),button=$("vc-ai");
-  if(!prompt){status.textContent="Scrie descrierea imaginii."; $("vc-ai-prompt").focus();return;}
+  if(!prompt&&!sessionStorage.getItem("vxCreatorAiPendingPhoto")){status.textContent="Scrie descrierea imaginii."; $("vc-ai-prompt").focus();return;}
   if(button.disabled)return;
   const styles={cinematic:"cinematic lighting",photo:"realistic photography",illustration:"detailed illustration",minimal:"minimalist composition"};
   const colors={violet:"royal violet and restrained gold",gold:"matte black and gold",blue:"neon blue"};
@@ -1849,11 +1849,41 @@ function vxGifBuilder(width,height,delayMs){
   const framing=format==="story"?"vertical portrait composition":format==="cover"?"wide landscape composition":"square composition";
   const request=prompt+". "+styles[$("vc-ai-style").value]+", "+colors[theme]+", "+framing+". Keep the main subject centered.";
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),150000);
-  button.disabled=true;$("vc-local-fallback").hidden=true;button.textContent="Se generează…";status.textContent="Generez imaginea AI. Poate dura câteva zeci de secunde.";
+  button.disabled=true;$("vc-local-fallback").hidden=true;
+  const pendingId=sessionStorage.getItem("vxCreatorAiPendingPhoto");
+  button.textContent=pendingId?"Se verifică cererea…":"Se generează…";
+  status.textContent=pendingId?"Verific dacă imaginea din coadă este gata.":"Generez imaginea AI. Poate dura câteva zeci de secunde.";
   try{
-   const response=await fetch("https://vortyx-ai-engine-2026.aquarium-reef12.workers.dev/api/image-create",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+(sessionStorage.getItem("vxCreatorAiToken")||"")},body:JSON.stringify({prompt:request.slice(0,1500)}),signal:controller.signal});
-   let result;try{result=await response.json();}catch{throw Error("Serviciul foto a returnat un răspuns nevalid ("+response.status+").");}
-   if(!response.ok||!result.ok||!/^data:image\/(?:jpeg|png|webp);base64,/i.test(result.image||""))throw Error(result.error||"Generarea AI a eșuat.");
+   let result;
+   if(pendingId){
+    const response=await fetch("https://vortyx-ai-engine-2026.aquarium-reef12.workers.dev/api/image-status?id="+encodeURIComponent(pendingId),{
+     method:"GET",headers:{"Authorization":"Bearer "+(sessionStorage.getItem("vxCreatorAiToken")||"")},signal:controller.signal
+    });
+    try{result=await response.json();}catch{throw Error("Nu am putut citi starea cererii foto ("+response.status+").");}
+    if(response.ok&&result.ok&&["pending","processing"].includes(result.status)){
+     status.textContent=result.status==="pending"?"Cererea este în coada foto. Worker-ul o va relua automat; revino și apasă «Verifică cererea în coadă».":"Imaginea este în curs de generare. Revino și verifică din nou în scurt timp.";
+     return;
+    }
+    if(!response.ok||!result.ok||result.status!=="completed"){
+     sessionStorage.removeItem("vxCreatorAiPendingPhoto");
+     throw Error(result.error||"Cererea foto nu a putut fi recuperată.");
+    }
+    sessionStorage.removeItem("vxCreatorAiPendingPhoto");
+   }else{
+    const response=await fetch("https://vortyx-ai-engine-2026.aquarium-reef12.workers.dev/api/image-create",{
+     method:"POST",
+     headers:{"Content-Type":"application/json","Authorization":"Bearer "+(sessionStorage.getItem("vxCreatorAiToken")||"")},
+     body:JSON.stringify({prompt:request.slice(0,1500)}),signal:controller.signal
+    });
+    try{result=await response.json();}catch{throw Error("Serviciul foto a returnat un răspuns nevalid ("+response.status+").");}
+    if(response.status===202&&result.ok&&result.queued&&result.queue_id){
+     sessionStorage.setItem("vxCreatorAiPendingPhoto",result.queue_id);
+     status.textContent="Cota foto este temporar epuizată. Cererea a fost salvată în coadă și se va relua automat; nu o trimite din nou. Apasă «Verifică cererea în coadă» mai târziu.";
+     return;
+    }
+    if(!response.ok||!result.ok)throw Error(result.error||"Generarea AI a eșuat.");
+   }
+   if(!/^data:image\/(?:jpeg|png|webp);base64,/i.test(result.image||""))throw Error("Imaginea generată nu este disponibilă.");
    const image=await loadImage(result.image);
    const output=document.createElement("canvas");
    const [w,h]=format==="story"?[1080,1920]:format==="cover"?[1280,720]:[1080,1080];
@@ -1864,8 +1894,11 @@ function vxGifBuilder(width,height,delayMs){
    $("vc-tab-ai").disabled=false;previewMode("ai");
    status.textContent="Imaginea AI este gata. Este adaptată formatului selectat și poate fi descărcată ca PNG.";
    $("vc-ai-preview").scrollIntoView({block:"nearest",behavior:"smooth"});
-  }catch(e){$("vc-local-fallback").hidden=false;status.textContent=e.name==="AbortError"?"Generarea a durat prea mult. Încearcă din nou.":e instanceof TypeError?"Serviciul foto nu poate fi contactat. Încearcă din nou.":e.message;}
-  finally{clearTimeout(timer);button.disabled=false;button.textContent="Generează cu AI";}
+  }catch(e){$("vc-local-fallback").hidden=false;status.textContent=e.name==="AbortError"?"Verificarea/generarea a durat prea mult. Încearcă din nou.":e instanceof TypeError?"Serviciul foto nu poate fi contactat. Încearcă din nou.":e.message;}
+  finally{
+   clearTimeout(timer);button.disabled=false;
+   button.textContent=sessionStorage.getItem("vxCreatorAiPendingPhoto")?"Verifică cererea în coadă":"Generează cu AI";
+  }
  };
  function clearGif(){
   if(gifUrl)URL.revokeObjectURL(gifUrl);gifUrl="";
