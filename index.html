@@ -1900,6 +1900,7 @@ function vxGifBuilder(width,height,delayMs){
    button.textContent=sessionStorage.getItem("vxCreatorAiPendingPhoto")?"Verifică cererea în coadă":"Generează cu AI";
   }
  };
+ if(sessionStorage.getItem("vxCreatorAiPendingPhoto")) $("vc-ai").textContent="Verifică cererea în coadă";
  function clearGif(){
   if(gifUrl)URL.revokeObjectURL(gifUrl);gifUrl="";
   $("vc-gif-preview").hidden=true;$("vc-gif-save").hidden=true;
