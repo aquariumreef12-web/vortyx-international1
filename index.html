@@ -2783,7 +2783,7 @@ async function vxGenerateText(){
 <script>
 (function(){
  const root=document.getElementById("vx-live-partner-list");if(!root)return;
- const endpoint="https://ujtqbksmdzgllhxrznrc.supabase.co/rest/v1/vortyx_partner_banners?select=id,partner_name,image_url,target_url,sort_order&active=eq.true&or=(starts_at.is.null,starts_at.lte."+encodeURIComponent(new Date().toISOString())+")&order=sort_order.asc,created_at.desc";
+ const endpoint="https://ujtqbksmdzgllhxrznrc.supabase.co/rest/v1/vortyx_partner_banners?select=id,partner_name,image_url,target_url,sort_order&active=eq.true&order=sort_order.asc,created_at.desc";
  const key="sb_publishable_KNs6EChUczb73DkIPDYsLg_ucOZveRY";
  fetch(endpoint,{headers:{apikey:key,Authorization:"Bearer "+key,Accept:"application/json"}}).then(response=>{if(!response.ok)throw new Error("Partner list unavailable");return response.json();}).then(rows=>{
   if(!Array.isArray(rows)||!rows.length)return;
