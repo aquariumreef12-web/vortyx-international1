@@ -849,6 +849,32 @@ footer .logo{color:#f2e8ff!important;font-size:20px}
     <div class="vx-cover-art vx-emblem vx-original-emblem"><img src="./vortyx-logo.jpeg" alt="Emblema originală VORTYX AGENCY" width="640" height="640" loading="eager" fetchpriority="high" decoding="async"></div>
   </div>
 </section>
+
+<section id="vx-live-partner-banner" aria-labelledby="vx-live-partner-title">
+ <div class="vx-live-partner-inner">
+  <div class="vx-live-partner-heading"><span data-ro="PARTENERI OFICIALI" data-en="OFFICIAL PARTNERS" data-de="OFFIZIELLE PARTNER" data-it="PARTNER UFFICIALI">PARTENERI OFICIALI</span><h2 id="vx-live-partner-title" data-ro="VORTYX AGENCY · PARTENERIATE" data-en="VORTYX AGENCY · PARTNERSHIPS" data-de="VORTYX AGENCY · PARTNERSCHAFTEN" data-it="VORTYX AGENCY · PARTNERSHIP">VORTYX AGENCY · PARTENERIATE</h2></div>
+  <div id="vx-live-partner-list" class="vx-live-partner-grid" aria-live="polite">
+   <div class="vx-live-partner-default"><img src="./vortyx-logo.jpeg" alt="Emblema VORTYX AGENCY" loading="lazy"><div><strong>VORTYX AGENCY</strong><span data-ro="Parteneriate și colaborări" data-en="Partnerships and collaborations" data-de="Partnerschaften und Kooperationen" data-it="Partnership e collaborazioni">Parteneriate și colaborări</span></div></div>
+  </div>
+ </div>
+</section>
+<style>
+#vx-live-partner-banner{padding:26px 20px;background:linear-gradient(110deg,#09090d,#171020 55%,#09090d);border-top:1px solid rgba(190,155,65,.25);border-bottom:1px solid rgba(190,155,65,.25)}
+.vx-live-partner-inner{max-width:1180px;margin:0 auto}
+.vx-live-partner-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.vx-live-partner-heading>span{font-size:10px;letter-spacing:2.4px;color:#c5a45a;font-weight:800}
+.vx-live-partner-heading h2{font-size:clamp(15px,2vw,21px);letter-spacing:1.5px;margin:0;color:#f5f1e8}
+.vx-live-partner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.vx-live-partner-card,.vx-live-partner-default{min-height:112px;display:flex;align-items:center;justify-content:center;gap:18px;padding:15px 20px;border:1px solid rgba(197,164,90,.25);border-radius:13px;background:rgba(255,255,255,.035);color:#fff;text-decoration:none;overflow:hidden}
+.vx-live-partner-card img{width:100%;height:100px;object-fit:contain;display:block}
+.vx-live-partner-card{padding:10px}
+.vx-live-partner-default img{width:84px;height:84px;object-fit:contain}
+.vx-live-partner-default div{display:grid;gap:5px}
+.vx-live-partner-default strong{letter-spacing:2px;color:#e3c36f}
+.vx-live-partner-default span{font-size:13px;color:#c9c4d0}
+a.vx-live-partner-card:hover{border-color:#c5a45a;transform:translateY(-1px)}
+@media(max-width:620px){#vx-live-partner-banner{padding:22px 15px}.vx-live-partner-heading{align-items:flex-start;flex-direction:column;gap:7px}.vx-live-partner-card img{height:82px}.vx-live-partner-default{min-height:92px}}
+</style>
 <section class="vx-trust-strip" aria-label="VORTYX creator advantages">
  <div class="vx-trust-inner">
   <div><span class="vx-trust-mark">01</span><strong data-ro="Aplicare gratuită" data-en="Free application" data-de="Kostenlose Bewerbung" data-it="Candidatura gratuita">Aplicare gratuită</strong><small data-ro="Fără taxă pentru trimiterea cererii" data-en="No fee to submit an application" data-de="Keine Gebühr für die Bewerbung" data-it="Nessun costo per inviare la candidatura">Fără taxă pentru trimiterea cererii</small></div>
@@ -2751,6 +2777,23 @@ async function vxGenerateText(){
   }catch(err){status.textContent="Nu am putut trimite solicitarea. "+(err.message||"Încearcă din nou.");}
   finally{btn.disabled=false;btn.textContent="Trimite solicitarea";}
  });
+})();
+</script>
+
+<script>
+(function(){
+ const root=document.getElementById("vx-live-partner-list");if(!root)return;
+ const endpoint="https://ujtqbksmdzgllhxrznrc.supabase.co/rest/v1/vortyx_partner_banners?select=id,partner_name,image_url,target_url,sort_order&active=eq.true&or=(starts_at.is.null,starts_at.lte."+encodeURIComponent(new Date().toISOString())+")&order=sort_order.asc,created_at.desc";
+ const key="sb_publishable_KNs6EChUczb73DkIPDYsLg_ucOZveRY";
+ fetch(endpoint,{headers:{apikey:key,Authorization:"Bearer "+key,Accept:"application/json"}}).then(response=>{if(!response.ok)throw new Error("Partner list unavailable");return response.json();}).then(rows=>{
+  if(!Array.isArray(rows)||!rows.length)return;
+  root.replaceChildren();
+  rows.forEach(partner=>{
+   const image=document.createElement("img");image.src=partner.image_url;image.alt="Banner partener "+partner.partner_name;image.loading="lazy";image.decoding="async";
+   if(partner.target_url){const link=document.createElement("a");link.className="vx-live-partner-card";link.href=partner.target_url;link.target="_blank";link.rel="noopener noreferrer sponsored";link.setAttribute("aria-label","Deschide site-ul partenerului "+partner.partner_name);link.append(image);root.append(link);}
+   else{const card=document.createElement("div");card.className="vx-live-partner-card";card.append(image);root.append(card);}
+  });
+ }).catch(()=>{/* Păstrează bannerul VORTYX implicit dacă serviciul nu este disponibil. */});
 })();
 </script>
 </body>
