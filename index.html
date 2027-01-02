@@ -835,6 +835,32 @@ footer .logo{color:#f2e8ff!important;font-size:20px}
 
 <main>
 
+
+<section class="vx-partner-strip" id="vx-partner-strip" aria-label="Partenerii VORTYX AGENCY">
+ <style>
+ #vx-partner-strip{padding:18px clamp(16px,4vw,48px);background:linear-gradient(110deg,#10091b,#1a0e2b 55%,#10091b);border-bottom:1px solid rgba(201,165,102,.28)}
+ #vx-partner-strip .vx-partner-inner{max-width:1240px;margin:0 auto}
+ #vx-partner-strip .vx-partner-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;color:#d9c39b;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+ #vx-partner-strip .vx-partner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+ #vx-partner-strip .vx-partner-card{display:flex;align-items:center;gap:20px;min-height:112px;padding:14px 20px;border:1px solid rgba(201,165,102,.25);border-radius:15px;background:linear-gradient(115deg,rgba(255,255,255,.055),rgba(255,255,255,.015));overflow:hidden}
+ #vx-partner-strip .vx-partner-card img{display:block;width:100%;height:100%;max-height:150px;min-height:80px;object-fit:contain;border-radius:9px}
+ #vx-partner-strip .vx-partner-card.vx-partner-default img{width:112px;height:90px;min-height:0;flex:0 0 112px}
+ #vx-partner-strip .vx-partner-copy{min-width:0}
+ #vx-partner-strip .vx-partner-name{font-family:Orbitron,Inter,sans-serif;font-weight:800;font-size:clamp(15px,2vw,21px);letter-spacing:1px;color:#fff}
+ #vx-partner-strip .vx-partner-sub{font-size:12px;color:#c9bdd8;margin-top:4px}
+ #vx-partner-strip .vx-partner-link{display:block;color:inherit;text-decoration:none}
+ #vx-partner-strip .vx-partner-link:focus-visible{outline:2px solid #e3c88e;outline-offset:3px}
+ @media(max-width:600px){#vx-partner-strip{padding:14px 12px}#vx-partner-strip .vx-partner-card{min-height:96px;padding:12px;gap:12px}#vx-partner-strip .vx-partner-card.vx-partner-default img{width:76px;height:76px;flex-basis:76px}}
+ </style>
+ <div class="vx-partner-inner">
+  <div class="vx-partner-heading"><span data-ro="PARTENERI VORTYX" data-en="VORTYX PARTNERS" data-de="VORTYX PARTNER" data-it="PARTNER VORTYX">PARTENERI VORTYX</span><span data-ro="Colaborări selectate" data-en="Selected collaborations" data-de="Ausgewählte Kooperationen" data-it="Collaborazioni selezionate">Colaborări selectate</span></div>
+  <div class="vx-partner-grid" id="vx-partner-banner-list" aria-live="polite">
+   <div class="vx-partner-card vx-partner-default"><img src="./vortyx-logo.jpeg" alt="Emblema VORTYX AGENCY"><div class="vx-partner-copy"><div class="vx-partner-name">VORTYX AGENCY</div><div class="vx-partner-sub" data-ro="Parteneriate și colaborări · Spațiu dedicat brandurilor care ni se alătură." data-en="Partnerships and collaborations · A dedicated space for brands joining us." data-de="Partnerschaften und Kooperationen · Platz für Marken, die sich uns anschließen." data-it="Partnership e collaborazioni · Uno spazio dedicato ai brand che collaborano con noi.">Parteneriate și colaborări · Spațiu dedicat brandurilor care ni se alătură.</div></div></div>
+  </div>
+ </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <!-- MAIN RECRUITMENT IMAGE -->
 
 <section class="vx-cover" id="home">
@@ -2757,3 +2783,22 @@ async function vxGenerateText(){
 </html>
 
 
+
+
+<script id="vx-public-partner-banners">
+(async()=>{
+ const host=document.getElementById("vx-partner-banner-list");
+ if(!host||!window.supabase?.createClient)return;
+ try{
+  const client=window.supabase.createClient("https://ujtqbksmdzgllhxrznrc.supabase.co","sb_publishable_KNs6EChUczb73DkIPDYsLg_ucOZveRY",{auth:{persistSession:false,autoRefreshToken:false}});
+  const {data,error}=await client.from("vortyx_partner_banners").select("id,partner_name,image_url,target_url,sort_order").eq("active",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
+  if(error)throw error;
+  if(!Array.isArray(data)||!data.length)return;
+  const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  host.innerHTML=data.map(row=>{
+   const card='<div class="vx-partner-card"><img src="'+esc(row.image_url)+'" alt="'+esc(row.partner_name)+'" loading="lazy" decoding="async"></div>';
+   return row.target_url?'<a class="vx-partner-link" href="'+esc(row.target_url)+'" target="_blank" rel="noopener noreferrer" aria-label="Partener: '+esc(row.partner_name)+'">'+card+'</a>':card;
+  }).join("");
+ }catch(error){console.warn("VORTYX partner banner feed unavailable; showing default agency banner.",error);}
+})();
+</script>
